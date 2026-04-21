@@ -1,0 +1,102 @@
+queries
+"PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { { SELECT  ?var5 ?var4 ?var6 ?var2
+      WHERE
+        { SERVICE <http://www.bigdata.com/rdf/gas#service>
+            { <http://www.bigdata.com/rdf/gas#program>
+                        <http://www.bigdata.com/rdf/gas#gasClass>  ""com.bigdata.rdf.graph.analytics.SSSP"" ;
+                        <http://www.bigdata.com/rdf/gas#in>  wde:Q186334 ;
+                        <http://www.bigdata.com/rdf/gas#traversalDirection>  ""Reverse"" ;
+                        <http://www.bigdata.com/rdf/gas#out>  ?var5 ;
+                        <http://www.bigdata.com/rdf/gas#out1>  ?var7 ;
+                        <http://www.bigdata.com/rdf/gas#maxIterations>  6 ;
+                        <http://www.bigdata.com/rdf/gas#linkType>  wdt:P171
+            }
+          ?var5  wdt:P171  ?var6
+        }
+    }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en"" .
+        ?var3     rdfs:label         ?var4 .
+        ?var1     rdfs:label         ?var2
+      }
+  }
+ORDER BY ASC(?var7)
+"
+"PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { BIND(?var3 AS ?var1)
+    BIND(?var4 AS ?var2)
+    { SELECT  ?var3 ?var5 ?var4 ?var6
+      WHERE
+        { SERVICE <http://www.bigdata.com/rdf/gas#service>
+            { <http://www.bigdata.com/rdf/gas#program>
+                        <http://www.bigdata.com/rdf/gas#gasClass>  ""com.bigdata.rdf.graph.analytics.SSSP"" ;
+                        <http://www.bigdata.com/rdf/gas#in>  wde:Q186334 ;
+                        <http://www.bigdata.com/rdf/gas#traversalDirection>  ""Reverse"" ;
+                        <http://www.bigdata.com/rdf/gas#out>  ?var3 ;
+                        <http://www.bigdata.com/rdf/gas#out1>  ?var7 ;
+                        <http://www.bigdata.com/rdf/gas#maxIterations>  6 ;
+                        <http://www.bigdata.com/rdf/gas#linkType>  wdt:P171
+            }
+          ?var3  wdt:P171  ?var4
+        }
+    }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en"" .
+        ?var1     rdfs:label         ?var5 .
+        ?var2     rdfs:label         ?var6
+      }
+  }
+ORDER BY ASC(?var7)
+"
+"PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { { SELECT  ?var5 ?var4 ?var6 ?var2
+      WHERE
+        { SERVICE <http://www.bigdata.com/rdf/gas#service>
+            { <http://www.bigdata.com/rdf/gas#program>
+                        <http://www.bigdata.com/rdf/gas#gasClass>  ""com.bigdata.rdf.graph.analytics.SSSP"" ;
+                        <http://www.bigdata.com/rdf/gas#in>  wde:Q186334 ;
+                        <http://www.bigdata.com/rdf/gas#traversalDirection>  ""Reverse"" ;
+                        <http://www.bigdata.com/rdf/gas#out>  ?var5 ;
+                        <http://www.bigdata.com/rdf/gas#out1>  ?var7 ;
+                        <http://www.bigdata.com/rdf/gas#maxIterations>  6 ;
+                        <http://www.bigdata.com/rdf/gas#linkType>  wdt:P171
+            }
+          ?var5  wdt:P171  ?var6
+        }
+    }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en"" .
+        ?var8     rdfs:label         ?var4 .
+        ?var9     rdfs:label         ?var2
+      }
+  }
+ORDER BY ASC(?var7)
+"

@@ -1,0 +1,1569 @@
+queries
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (AVG(?var2) AS ?var3)
+WHERE
+  { { SELECT  ?var1 ?var4 (COUNT(?var5) AS ?var2)
+      WHERE
+        { ?var4  wdt:P17   ?var1 ;
+                 wdt:P190  ?var5
+        }
+      GROUP BY ?var1 ?var4
+    }
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var4) >= 10 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P31  wde:Q11173 ;
+           wdt:P31  ?var2
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) = 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  (COUNT(?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P31  wde:Q11173 ;
+           wdt:P31  ?var3
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var3) = 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { { SELECT  ?var1 (count(*) AS ?var3)
+      WHERE
+        { _:b0  wdt:P106  ?var1 }
+      GROUP BY ?var1
+      HAVING ( count(*) > 1000 )
+    }
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var4) = ""en"" )
+      }
+    OPTIONAL
+      { ?var1  rdfs:label  ?var4
+        FILTER ( lang(?var4) = ""gd"" )
+      }
+    FILTER ( ! bound(?var4) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(DISTINCT ?var2) AS ?var3)
+WHERE
+  { BIND(lang(?var4Label) AS ?var2)
+    ?var1  wdt:P31     wde:Q39201 ;
+           rdfs:label  ?var4Label
+  }
+GROUP BY ?var1
+HAVING ( COUNT(DISTINCT ?var2) >= 0 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(DISTINCT ?var2) AS ?var3)
+WHERE
+  { BIND(lang(?var4Label) AS ?var2)
+    ?var1  wdt:P31     wde:Q729 ;
+           rdfs:label  ?var4Label
+  }
+GROUP BY ?var1
+HAVING ( COUNT(DISTINCT ?var2) >= 0 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(DISTINCT ?var2) AS ?var3)
+WHERE
+  { BIND(lang(?var4Label) AS ?var2)
+    ?var1  wdt:P279    wde:Q729 ;
+           rdfs:label  ?var4Label
+  }
+GROUP BY ?var1
+HAVING ( COUNT(DISTINCT ?var2) >= 0 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(DISTINCT ?var2) AS ?var3)
+WHERE
+  { BIND(lang(?var4Label) AS ?var2)
+    ?var1  wdt:P279    wde:Q39201 ;
+           rdfs:label  ?var4Label
+  }
+GROUP BY ?var1
+HAVING ( COUNT(DISTINCT ?var2) >= 0 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (count(*) AS ?var2)
+WHERE
+  { ?var1  wdt:P950  ?var3 }
+GROUP BY ?var1
+HAVING ( count(*) > 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(DISTINCT ?var2) AS ?var3)
+WHERE
+  { BIND(lang(?var4Label) AS ?var2)
+    ?var1  wdt:P279    wde:Q16390140 ;
+           rdfs:label  ?var4Label
+  }
+GROUP BY ?var1
+HAVING ( COUNT(DISTINCT ?var2) >= 0 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (count(*) AS ?var2)
+WHERE
+  { SELECT  *
+    WHERE
+      { ?var3  wdt:P31  wde:Q4167836 ;
+               ?var1    ?var4
+      }
+    LIMIT   1000000
+  }
+GROUP BY ?var1
+HAVING ( count(*) > 1000 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 (COUNT(?var2Label) AS ?var3)
+WHERE
+  { ?var1  wdt:P31     wde:Q5 ;
+           wdt:P106    wde:Q33999 ;
+           rdfs:label  ?var2Label
+  }
+GROUP BY ?var1 ?var1Label
+HAVING ( COUNT(?var2Label) > 20 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { { SELECT  ?var1 (count(*) AS ?var3)
+      WHERE
+        { _:b0  wdt:P106  ?var1 }
+      GROUP BY ?var1
+      HAVING ( count(*) > 1000 )
+    }
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""en"" )
+      }
+    OPTIONAL
+      { ?var1  rdfs:label  ?var4
+        FILTER ( lang(?var4) = ""gd"" )
+      }
+    FILTER ( ! bound(?var4) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P1566  ?var2
+    OPTIONAL
+      { ?var1  wdt:P17  ?var3 }
+    FILTER ( ! bound(?var3) )
+  }
+GROUP BY ?var1
+HAVING ( count(*) = 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var2  wdt:P268  ?var1 }
+GROUP BY ?var1
+HAVING ( count(*) >= 2 )
+ORDER BY ASC(?var1)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q5 ;
+           wdt:P31    ?var3 ;
+           wdt:P2048  ?var2
+    FILTER NOT EXISTS { ?var1  wdt:P1050  wde:Q501829 }
+  }
+GROUP BY ?var1 ?var2
+HAVING ( ( ?var2 > 2.5 ) && ( COUNT(?var3) = 1 ) )
+ORDER BY ASC(?var2)
+LIMIT   3000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  wdt:P734  ?var2 .
+    ?var2  wdt:P31   ?var4
+    OPTIONAL
+      { ?var1  wdt:P1559  ?var3 }
+  }
+GROUP BY ?var1 ?var2 ?var3
+HAVING ( COUNT(?var4) = 2 )
+LIMIT   200
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q5 ;
+           wdt:P31    ?var3 ;
+           wdt:P27    wde:Q142 ;
+           wdt:P2048  ?var2
+    FILTER NOT EXISTS { ?var1  wdt:P1050  wde:Q501829 }
+  }
+GROUP BY ?var1 ?var2
+HAVING ( ( ?var2 > 2.5 ) && ( COUNT(?var3) = 1 ) )
+ORDER BY ASC(?var2)
+LIMIT   3000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q101352 .
+    ?var1  wdt:P31    ?var3 ;
+           wdt:P1705  ?var2 ;
+           wdt:P1705  ?var4
+    FILTER NOT EXISTS { ?var1  wdt:P282  ?var5 }
+    FILTER ( lang(?var2) = ""fr"" )
+  }
+GROUP BY ?var1 ?var6Label ?var2
+HAVING ( ( COUNT(?var3) = 1 ) && ( COUNT(?var4) = 1 ) )
+ORDER BY ASC(?var6Label)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3 ?var4 ?var5 ?var6 ?var7
+WHERE
+  { SELECT  ?var1 (COUNT(?var8) AS ?var2)
+    WHERE
+      { ?var1  wdt:P31  wde:Q6256 ;
+               wdt:P37  ?var8
+      }
+    GROUP BY ?var1
+    HAVING ( COUNT(?var8) > 2 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P31  wde:Q11173 ;
+           wdt:P31  ?var2
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) = 1 )
+OFFSET  500000
+LIMIT   10000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 (SAMPLE(?var2) AS ?var3)
+WHERE
+  { ?var1  wdt:P1566  ?var4
+    OPTIONAL
+      { ?var1  wdt:P17  ?var5 }
+    FILTER ( ! bound(?var5) )
+    OPTIONAL
+      { ?var1  wdt:P30  ?var6 }
+    FILTER ( ( ! bound(?var6) ) || ( ?var6 != wde:Q51 ) )
+    ?var7  url:about  ?var1
+  }
+GROUP BY ?var1
+HAVING ( count(*) = 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q171634 .
+    ?var1  wdt:P17   wde:Q145 ;
+           wdt:P131  ?var2
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) = 2 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q15642541 .
+    ?var1  wdt:P17   wde:Q142 ;
+           wdt:P131  ?var2
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) >= 3 )
+LIMIT   20
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q5 ;
+           wdt:P31    ?var3 ;
+           wdt:P2048  ?var2
+  }
+GROUP BY ?var1 ?var2
+HAVING ( ( ?var2 > 2.5 ) && ( 1 = 1 ) )
+ORDER BY ASC(?var2)
+LIMIT   1000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(DISTINCT ?var2) AS ?var3)
+WHERE
+  { BIND(lang(?var4Label) AS ?var2)
+    ?var1  wdt:P279    wde:Q622852 ;
+           rdfs:label  ?var4Label
+  }
+GROUP BY ?var1
+HAVING ( COUNT(DISTINCT ?var2) >= 0 )
+"
+"PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { _:b0  wdt:P21  ?var1 }
+GROUP BY ?var1
+HAVING ( ! isBlank(?var1) )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P27  wde:Q30 ;
+           wdt:P40  ?var3 ;
+           wdt:P40  ?var4
+    FILTER ( ?var3 != ?var4 )
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var5 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var5) = 3 )
+    }
+    ?var6  url:about       ?var1 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P40  ?var3
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var4 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var4) = 1 )
+    }
+    ?var5  url:about       ?var1 ;
+           url:inLanguage  ""en"" .
+    ?var6  url:about       ?var3 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var1  wdt:P84  ?var2 }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) > 1 )
+ORDER BY ASC(?var1)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q5 ;
+           wdt:P31    ?var3 ;
+           wdt:P2048  ?var2
+  }
+GROUP BY ?var1 ?var2
+HAVING ( ?var2 > 2.5 )
+ORDER BY ASC(?var2)
+LIMIT   1000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  wdt:P734  ?var2 .
+    ?var2  wdt:P31   ?var4
+    OPTIONAL
+      { ?var1  wdt:P1559  ?var3 }
+  }
+GROUP BY ?var1 ?var2 ?var3
+HAVING ( COUNT(?var4) = 2 )
+LIMIT   2000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var2  wdt:P373  ?var1 }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) > 10 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P40  ?var3
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var4 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var4) = 1 )
+    }
+    ?var5  url:about       ?var1 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (GROUP_CONCAT(?var2 ; separator='|') AS ?var3)
+WHERE
+  { ?var1  wdt:P3762  ?var2 }
+GROUP BY ?var1
+HAVING ( COUNT(?var1) > 2 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P40  ?var3
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var4 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var1) = 1 )
+    }
+    ?var5  url:about       ?var1 ;
+           url:inLanguage  ""en"" .
+    ?var6  url:about       ?var3 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  (count(*) AS ?var1) ?var2
+WHERE
+  { ?var3  wdt:P3217  ?var2 }
+GROUP BY ?var2
+HAVING ( count(*) > 1 )
+ORDER BY DESC(?var1)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P31  wde:Q13406463 ;
+           wdt:P31  ?var2
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) = 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P31  wde:Q17329259 ;
+           wdt:P31  ?var2
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) = 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P3230  ?var2 ;
+           wdt:P804   ?var3
+    FILTER ( ?var1 != wde:Q571127 )
+  }
+GROUP BY ?var1
+HAVING ( count(*) > 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (count(*) AS ?var2)
+WHERE
+  { ?var1  wdt:P804   _:b0 ;
+           wdt:P1566  ?var3
+  }
+GROUP BY ?var1
+HAVING ( count(*) > 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3 ?var4 ?var5 ?var6 ?var7
+WHERE
+  { SELECT  ?var1
+    WHERE
+      { ?var1  wdt:P31  wde:Q6256 ;
+               wdt:P37  ?var8
+      }
+    GROUP BY ?var1
+    HAVING ( COUNT(?var8) > 2 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 (COUNT(?var2Label) AS ?var3)
+WHERE
+  { ?var1  wdt:P31     wde:Q5 ;
+           wdt:P106    wde:Q33999 ;
+           rdfs:label  ?var2Label
+  }
+GROUP BY ?var1 ?var1Label
+HAVING ( COUNT(?var2Label) > 100 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q5 ;
+           wdt:P31    ?var3 ;
+           wdt:P2048  ?var2
+    FILTER NOT EXISTS { ?var1  wdt:P1050  wde:Q501829 }
+  }
+GROUP BY ?var1 ?var2
+HAVING ( ( ?var2 > 2.5 ) && ( 1 = 1 ) )
+ORDER BY ASC(?var2)
+LIMIT   1000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(DISTINCT ?var2) AS ?var3)
+WHERE
+  { BIND(lang(?var4Label) AS ?var2)
+    ?var1  wdt:P31     wde:Q622852 ;
+           rdfs:label  ?var4Label
+  }
+GROUP BY ?var1
+HAVING ( COUNT(DISTINCT ?var2) >= 0 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (count(*) AS ?var2)
+WHERE
+  { ?var3  wdt:P106  ?var1 }
+GROUP BY ?var1
+HAVING ( count(*) > 1000 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var1  wdt:P84  ?var2 }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) > 1 )
+ORDER BY DESC(?var3)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var1  wdt:P84  ?var2 }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) > 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var1  wdt:P268  ?var2 }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) > 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(DISTINCT ?var2) AS ?var3)
+WHERE
+  { BIND(lang(?var4Label) AS ?var2)
+    ?var1  wdt:P279    wde:Q7239 ;
+           rdfs:label  ?var4Label
+  }
+GROUP BY ?var1
+HAVING ( COUNT(DISTINCT ?var2) >= 0 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P31   wde:Q16521 ;
+           wdt:P31   ?var2 ;
+           wdt:P105  wde:Q35409
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) = 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { { SELECT  ?var1 (count(*) AS ?var3)
+      WHERE
+        { _:b0  wdt:P106  ?var1 }
+      GROUP BY ?var1
+      HAVING ( count(*) > 1000 )
+    }
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var4) = ""en"" )
+      }
+    OPTIONAL
+      { ?var1  rdfs:label  ?var4
+        FILTER ( lang(?var4) = ""gd"" )
+      }
+    FILTER ( ! bound(?var4) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 (COUNT(?var2Label) AS ?var3)
+WHERE
+  { ?var1  wdt:P31     wde:Q5 ;
+           wdt:P106    wde:Q33999 ;
+           rdfs:label  ?var2Label
+  }
+GROUP BY ?var1 ?var1Label
+HAVING ( COUNT(?var2Label) > 13 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { { SELECT  ?var1 (count(*) AS ?var2)
+      WHERE
+        { _:b0  wdt:P106  ?var1 }
+      GROUP BY ?var1
+      HAVING ( count(*) > 1000 )
+    }
+    OPTIONAL
+      { ?var1  rdfs:label  ?var3
+        FILTER ( lang(?var3) = ""gd"" )
+      }
+    FILTER ( ! bound(?var3) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var1  rdf:type  owl:Class .
+    ?var2  rdf:type  ?var1
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) > 1000 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 (count(*) AS ?var3)
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var4  wdt:P3373  ?var5 }
+      GROUP BY ?var4
+      HAVING ( COUNT(DISTINCT ?var5) = 1 )
+    }
+    { SELECT  ?var6
+      WHERE
+        { ?var6  wdt:P3373  ?var5 }
+      GROUP BY ?var6
+      HAVING ( COUNT(DISTINCT ?var5) = 1 )
+    }
+    BIND(if(( ?var7 <= ?var8 ), ""string1"", ""string2"") AS ?var1)
+    BIND(if(( ?var9 <= ?var10 ), ""string3"", ""string4"") AS ?var2)
+    ?var4   wdt:P26    ?var6 .
+    ?var6   wdt:P26    ?var4 .
+    ?var4   wdt:P3373  ?var11 .
+    ?var6   wdt:P3373  ?var12 .
+    ?var4   wdt:P569   ?var7 .
+    ?var6   wdt:P569   ?var9 .
+    ?var11  wdt:P569   ?var8 .
+    ?var12  wdt:P569   ?var10
+    FILTER ( ?var4 > ?var6 )
+  }
+GROUP BY ?var1 ?var2
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P27  wde:Q183 ;
+           wdt:P40  ?var3 ;
+           wdt:P40  ?var4
+    FILTER ( ?var3 != ?var4 )
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var5 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var5) = 3 )
+    }
+    ?var6  url:about       ?var1 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  {   { SELECT  (""string1"" AS ?var1) (COUNT(DISTINCT ?var2) AS ?var3)
+        WHERE
+          { VALUES ?var4 { wde:Q11424 wde:Q24862 wde:Q20667187 wde:Q226730 }
+            ?var2  wdt:P31  ?var4
+          }
+      }
+    UNION
+      { SELECT  (""string2"" AS ?var1) (COUNT(DISTINCT ?var2) AS ?var3)
+        WHERE
+          { VALUES ?var4 { wde:Q11424 wde:Q24862 wde:Q20667187 wde:Q226730 }
+            ?var2  wdt:P31   ?var4 ;
+                   wdt:P793  wde:Q1268687
+          }
+      }
+    UNION
+      { SELECT  (""string3"" AS ?var1) (COUNT(DISTINCT ?var2) AS ?var3)
+        WHERE
+          { SELECT  ?var2
+            WHERE
+              { VALUES ?var4 { wde:Q11424 wde:Q24862 wde:Q20667187 wde:Q226730 }
+                ?var2  wdt:P31    ?var4 ;
+                       wdt:P1476  ?var5 ;
+                       wdt:P577   ?var6 ;
+                       wdt:P364   ?var7 ;
+                       wdt:P136   ?var8 ;
+                       wdt:P57    ?var9 ;
+                       wdt:P161   ?var10 ;
+                       wdt:P344   ?var11 ;
+                       wdt:P58    ?var12
+              }
+            GROUP BY ?var2
+            HAVING ( COUNT(DISTINCT ?var10) >= 5 )
+          }
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P31          wde:Q577 ;
+           wdt:P31          ?var2 ;
+           url:description  ""year""@en
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) = 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2 ?var1Label ?var2Label
+WHERE
+  { ?var3  wdt:P1889  ?var1 ;
+           wdt:P1889  ?var2 ;
+           wdt:P31    wde:Q101352 ;
+           wdt:P31    ?var4 .
+    ?var2  wdt:P31    wde:Q4167410 .
+    ?var1  wdt:P31    wde:Q4167410
+    MINUS
+      { ?var1  wdt:P460  ?var2 }
+    MINUS
+      { ?var3  wdt:P282  wde:Q82772 }
+    FILTER ( ?var2 = ( ! ?var1 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+GROUP BY ?var1 ?var2 ?var1Label ?var2Label
+HAVING ( ( COUNT(?var5) = 1 ) && ( COUNT(?var4) = 1 ) )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q101352 .
+    ?var1  wdt:P31    ?var3 ;
+           wdt:P1705  ?var2 ;
+           wdt:P1705  ?var4
+    FILTER NOT EXISTS { ?var1  wdt:P282  ?var5 }
+  }
+GROUP BY ?var1 ?var6Label ?var2
+HAVING ( ( COUNT(?var3) = 1 ) && ( COUNT(?var4) = 1 ) )
+ORDER BY ASC(?var6Label)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 (count(*) AS ?var3)
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var4  wdt:P3373  ?var5 }
+      GROUP BY ?var4
+      HAVING ( COUNT(DISTINCT ?var5) = 1 )
+    }
+    { SELECT  ?var6
+      WHERE
+        { ?var6  wdt:P3373  ?var5 }
+      GROUP BY ?var6
+      HAVING ( COUNT(DISTINCT ?var5) = 1 )
+    }
+    BIND(if(( ?var7 <= ?var8 ), ""string1"", ""string2"") AS ?var1)
+    BIND(if(( ?var9 <= ?var10 ), ""string3"", ""string4"") AS ?var2)
+    ?var4   wdt:P26    ?var6 .
+    ?var6   wdt:P26    ?var4 .
+    ?var4   wdt:P3373  ?var11 .
+    ?var6   wdt:P3373  ?var12 .
+    ?var4   wdt:P27    wde:Q30 .
+    ?var6   wdt:P27    wde:Q30 .
+    ?var4   wdt:P569   ?var7 .
+    ?var6   wdt:P569   ?var9 .
+    ?var11  wdt:P569   ?var8 .
+    ?var12  wdt:P569   ?var10
+  }
+GROUP BY ?var1 ?var2
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P27  wde:Q30
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var3 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var3) = 3 )
+    }
+    ?var4  url:about       ?var1 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P40  ?var3
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var4 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var4) = 2 )
+    }
+    ?var5  url:about       ?var1 ;
+           url:inLanguage  ""en"" .
+    ?var6  url:about       ?var3 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 (count(*) AS ?var3)
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var4  wdt:P3373  ?var5 }
+      GROUP BY ?var4
+      HAVING ( COUNT(DISTINCT ?var5) = 1 )
+    }
+    { SELECT  ?var6
+      WHERE
+        { ?var6  wdt:P3373  ?var5 }
+      GROUP BY ?var6
+      HAVING ( COUNT(DISTINCT ?var5) = 1 )
+    }
+    BIND(if(( ?var7 <= ?var8 ), ""string1"", ""string2"") AS ?var1)
+    BIND(if(( ?var9 <= ?var10 ), ""string3"", ""string4"") AS ?var2)
+    ?var4   wdt:P21    wde:Q6581097 .
+    ?var6   wdt:P21    wde:Q6581072 .
+    ?var4   wdt:P26    ?var6 .
+    ?var6   wdt:P26    ?var4 .
+    ?var4   wdt:P3373  ?var11 .
+    ?var6   wdt:P3373  ?var12 .
+    ?var4   wdt:P569   ?var7 .
+    ?var6   wdt:P569   ?var9 .
+    ?var11  wdt:P569   ?var8 .
+    ?var12  wdt:P569   ?var10
+  }
+GROUP BY ?var1 ?var2
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (GROUP_CONCAT(?var2 ; separator='|') AS ?var3)
+WHERE
+  { ?var1  wdt:P3762  ?var2 }
+GROUP BY ?var1
+HAVING ( COUNT(?var1) > 2 )
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P3630  _:b0 }
+GROUP BY ?var1
+HAVING ( count(*) >= 2 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var1  wdt:P213  ?var2 }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) > 3 )
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  wdt:P734  ?var2 .
+    ?var2  wdt:P31   ?var4
+    OPTIONAL
+      { ?var1  wdt:P1559  ?var3 }
+  }
+GROUP BY ?var1 ?var2 ?var3
+HAVING ( COUNT(?var4) = 2 )
+LIMIT   20000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q15642541 .
+    ?var1  wdt:P17   wde:Q142 ;
+           wdt:P131  ?var2
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) >= 3 )
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q5 ;
+           wdt:P31    ?var3 ;
+           wdt:P2048  ?var2
+  }
+GROUP BY ?var1 ?var2
+HAVING ( COUNT(?var3) = 1 )
+ORDER BY DESC(?var2)
+LIMIT   1000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var1  wdt:P213  ?var2 }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) > 1 )
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q15642541 .
+    ?var1  wdt:P17   wde:Q142 ;
+           wdt:P131  ?var2
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) >= 5 )
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  wdt:P734  ?var2 .
+    ?var2  wdt:P31   ?var4
+    OPTIONAL
+      { ?var1  wdt:P1559  ?var3 }
+    MINUS
+      { ?var2  wdt:P31  wde:Q101352 }
+  }
+GROUP BY ?var1 ?var2 ?var3
+HAVING ( COUNT(?var4) = 2 )
+LIMIT   20000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2 ?var1Label ?var2Label
+WHERE
+  { ?var3  wdt:P1889  ?var1 ;
+           wdt:P31    wde:Q101352 ;
+           wdt:P31    ?var4 ;
+           wdt:P460   ?var5 .
+    ?var5  wdt:P31    wde:Q101352 ;
+           wdt:P1889  ?var2 ;
+           wdt:P31    ?var6 .
+    ?var2  wdt:P31    wde:Q4167410 .
+    ?var1  wdt:P31    wde:Q4167410
+    MINUS
+      { ?var1  wdt:P460  ?var2 }
+    MINUS
+      { ?var3  wdt:P282  wde:Q82772 }
+    FILTER ( ?var2 = ( ! ?var1 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+GROUP BY ?var1 ?var2 ?var1Label ?var2Label
+HAVING ( ( COUNT(?var6) = 1 ) && ( COUNT(?var4) = 1 ) )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P31          wde:Q16521 ;
+           wdt:P31          ?var2 ;
+           wdt:P105         wde:Q7432 ;
+           url:description  ""druh hmyzu""@cs
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) = 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (GROUP_CONCAT(?var2 ; separator=', ') AS ?var3)
+WHERE
+  { ?var2  wdt:P373  ?var1 ;
+           wdt:P31   wde:Q4167836
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) > 2 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P40  ?var3 ;
+           wdt:P40  ?var4
+    FILTER ( ?var3 != ?var4 )
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var5 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var5) = 2 )
+    }
+    ?var6  url:about       ?var1 ;
+           url:inLanguage  ""en"" .
+    ?var7  url:about       ?var3 ;
+           url:inLanguage  ""en"" .
+    ?var8  url:about       ?var4 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var1  wdt:P950  ?var2 }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) > 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var1  wdt:P2799  ?var2 }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) > 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(DISTINCT ?var2) AS ?var3)
+WHERE
+  { BIND(lang(?var4Label) AS ?var2)
+    ?var1  wdt:P301    wde:Q59099 ;
+           rdfs:label  ?var4Label
+  }
+GROUP BY ?var1
+HAVING ( COUNT(DISTINCT ?var2) >= 0 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2 ?var1Label ?var2Label
+WHERE
+  { ?var3  wdt:P1889  ?var1 ;
+           wdt:P1889  ?var2 ;
+           wdt:P31    wde:Q101352 ;
+           wdt:P31    ?var4 ;
+           wdt:P460   ?var5 .
+    ?var2  wdt:P31    wde:Q4167410 .
+    ?var1  wdt:P31    wde:Q4167410
+    MINUS
+      { ?var1  wdt:P460  ?var2 }
+    MINUS
+      { ?var3  wdt:P282  wde:Q82772 }
+    FILTER ( ?var2 = ( ! ?var1 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+GROUP BY ?var1 ?var2 ?var1Label ?var2Label
+HAVING ( ( COUNT(?var6) = 1 ) && ( COUNT(?var4) = 1 ) )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P40  ?var3 ;
+           wdt:P40  ?var4
+    FILTER ( ?var3 != ?var4 )
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var5 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var5) = 2 )
+    }
+    ?var6  url:about       ?var1 ;
+           url:inLanguage  ""en"" .
+    ?var7  url:about       ?var3 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P40  ?var3
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var4 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var1) = 1 )
+    }
+    ?var5  url:about       ?var1 ;
+           url:inLanguage  ""en"" ;
+           url:about       ?var3 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 (count(*) AS ?var3)
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var4  wdt:P3373  ?var5 }
+      GROUP BY ?var4
+      HAVING ( COUNT(DISTINCT ?var5) = 1 )
+    }
+    { SELECT  ?var6
+      WHERE
+        { ?var6  wdt:P3373  ?var5 }
+      GROUP BY ?var6
+      HAVING ( COUNT(DISTINCT ?var5) = 1 )
+    }
+    BIND(if(( ?var7 <= ?var8 ), ""string1"", ""string2"") AS ?var1)
+    BIND(if(( ?var9 <= ?var10 ), ""string3"", ""string4"") AS ?var2)
+    ?var4   wdt:P26    ?var6 .
+    ?var6   wdt:P26    ?var4 .
+    ?var4   wdt:P3373  ?var11 .
+    ?var6   wdt:P3373  ?var12 .
+    ?var4   wdt:P569   ?var7 .
+    ?var6   wdt:P569   ?var9 .
+    ?var11  wdt:P569   ?var8 .
+    ?var12  wdt:P569   ?var10
+  }
+GROUP BY ?var1 ?var2
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P40  ?var3 ;
+           wdt:P40  ?var4
+    FILTER ( ?var3 != ?var4 )
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var5 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var1) = 2 )
+    }
+    ?var6  url:about       ?var1 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P40  ?var3 ;
+           wdt:P40  ?var4
+    FILTER ( ?var3 != ?var4 )
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var5 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var5) = 2 )
+    }
+    ?var6  url:about       ?var1 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2 ?var1Label ?var2Label
+WHERE
+  { ?var3  wdt:P1889  ?var1 ;
+           wdt:P1889  ?var2 ;
+           wdt:P31    wde:Q101352 .
+    ?var2  wdt:P31    wde:Q4167410 .
+    ?var1  wdt:P31    wde:Q4167410
+    MINUS
+      { ?var1  wdt:P460  ?var2 }
+    MINUS
+      { ?var3  wdt:P282  wde:Q82772 }
+    FILTER ( ?var2 = ( ! ?var1 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+GROUP BY ?var1 ?var2 ?var1Label ?var2Label
+HAVING ( ( COUNT(?var4) = 1 ) && ( COUNT(?var5) = 1 ) )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P40  ?var3
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var4 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var1) = 1 )
+    }
+    ?var5  url:about       ?var1 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 (count(*) AS ?var3)
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var4  wdt:P3373  ?var5 }
+      GROUP BY ?var4
+      HAVING ( COUNT(DISTINCT ?var5) = 1 )
+    }
+    { SELECT  ?var6
+      WHERE
+        { ?var6  wdt:P3373  ?var5 }
+      GROUP BY ?var6
+      HAVING ( COUNT(DISTINCT ?var5) = 1 )
+    }
+    BIND(if(( ?var7 <= ?var8 ), ""string1"", ""string2"") AS ?var1)
+    BIND(if(( ?var9 <= ?var10 ), ""string3"", ""string4"") AS ?var2)
+    ?var4   wdt:P26    ?var6 .
+    ?var6   wdt:P26    ?var4 .
+    ?var4   wdt:P3373  ?var11 .
+    ?var6   wdt:P3373  ?var12 .
+    ?var4   wdt:P27    wde:Q183 .
+    ?var6   wdt:P27    wde:Q183 .
+    ?var4   wdt:P569   ?var7 .
+    ?var6   wdt:P569   ?var9 .
+    ?var11  wdt:P569   ?var8 .
+    ?var12  wdt:P569   ?var10
+  }
+GROUP BY ?var1 ?var2
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P31          wde:Q16521 ;
+           wdt:P31          ?var2 ;
+           wdt:P105         wde:Q7432 ;
+           url:description  ""druh ptáka""@cs
+  }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) = 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var2  wdt:P373  ?var1 }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) > 3 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P40  ?var3
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var4 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var4) = 2 )
+    }
+    ?var5  url:about       ?var1 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P27  wde:Q21 ;
+           wdt:P40  ?var3 ;
+           wdt:P40  ?var4
+    FILTER ( ?var3 != ?var4 )
+    { SELECT  ?var1
+      WHERE
+        { ?var1  wdt:P40  ?var5 }
+      GROUP BY ?var1
+      HAVING ( COUNT(DISTINCT ?var5) = 3 )
+    }
+    ?var6  url:about       ?var1 ;
+           url:inLanguage  ""en""
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (GROUP_CONCAT(?var2 ; separator='|') AS ?var3)
+WHERE
+  { ?var1  wdt:P3762  ?var2 }
+GROUP BY ?var1
+HAVING ( COUNT(?var1) > 1 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 (count(*) AS ?var3)
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var4  wdt:P3373  ?var5 }
+      GROUP BY ?var4
+      HAVING ( COUNT(DISTINCT ?var5) = 1 )
+    }
+    BIND(if(( ?var6 <= ?var7 ), ""string1"", ""string2"") AS ?var1)
+    BIND(if(( ?var8 <= ?var9 ), ""string3"", ""string4"") AS ?var2)
+    ?var4   wdt:P26    ?var10 .
+    ?var10  wdt:P26    ?var4 .
+    ?var4   wdt:P3373  ?var11 .
+    ?var10  wdt:P3373  ?var12 .
+    ?var4   wdt:P27    wde:Q30 .
+    ?var10  wdt:P27    wde:Q30 .
+    ?var4   wdt:P569   ?var6 .
+    ?var10  wdt:P569   ?var8 .
+    ?var11  wdt:P569   ?var7 .
+    ?var12  wdt:P569   ?var9
+  }
+GROUP BY ?var1 ?var2
+"
