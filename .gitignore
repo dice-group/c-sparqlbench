@@ -1,0 +1,59 @@
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter (if used)
+.ipynb_checkpoints/
+
+# dotenv / env files
+.env
+.env.*
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# mypy
+.mypy_cache/
+
+# pycharm/intellij misc
+.idea_modules/
+
+# VS Code (optional)
+.vscode/
+
+# temp files
+*.tmp
+*.swp
+*~
+
+# data (optional — uncomment if large)
+#data/
+#datasets/
