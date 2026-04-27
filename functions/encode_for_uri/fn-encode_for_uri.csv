@@ -1,0 +1,289 @@
+"text"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var3  wdt:P31    wde:Q11424 .
+    ?var2  url:about  ?var3
+    FILTER regex(str(?var2), concat(""string1"", encode_for_uri(""string2""), ""$""))
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var3  wdt:P31    wde:Q11424 ;
+           wdt:P345   ?var1 .
+    ?var4  url:about  ?var3
+    FILTER regex(str(?var4), concat(""string1"", encode_for_uri(""string2""), ""$""))
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2 ?var3Label ?var4Label
+WHERE
+  { ?var2  url:about     ?var1 ;
+           url:isPartOf  <https://ar.wikipedia.org/> ;
+           url:name      ?var3Label .
+    ?var1  rdfs:label    ?var4Label
+    FILTER ( lang(?var4Label) = ""ar"" )
+    FILTER ( ?var3Label != ?var4Label )
+    FILTER ( false = ( lcase(substr(str(?var2), 31)) = lcase(encode_for_uri(lcase(str(?var4Label)))) ) )
+    FILTER ( false = contains(?var3Label, "")"") )
+    FILTER ( true = contains(?var3Label, ""قالب:"") )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2 ?var3Label ?var4Label
+WHERE
+  { ?var2  url:about     ?var1 ;
+           url:isPartOf  <https://ar.wikipedia.org/> ;
+           url:name      ?var3Label .
+    ?var1  rdfs:label    ?var4Label
+    FILTER ( lang(?var4Label) = ""ar"" )
+    FILTER ( ?var3Label != ?var4Label )
+    FILTER ( false = ( lcase(substr(str(?var2), 31)) = lcase(encode_for_uri(lcase(str(?var4Label)))) ) )
+    FILTER ( false = contains(?var3Label, "")"") )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 (iri(concat(strafter(str(?var2), ""/wiki/""))) AS ?var3) ?var4Label ?var5Label
+WHERE
+  { ?var2  url:about     ?var1 ;
+           url:isPartOf  <https://ar.wikipedia.org/> ;
+           url:name      ?var4Label .
+    ?var1  rdfs:label    ?var5Label
+    FILTER ( lang(?var5Label) = ""ar"" )
+    FILTER ( false = ( lcase(substr(str(?var2), 31)) = lcase(encode_for_uri(lcase(str(?var5Label)))) ) )
+    FILTER ( false = contains(?var4Label, "")"") )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2 ?var3Label ?var4Label
+WHERE
+  { ?var2  url:about     ?var1 ;
+           url:isPartOf  <https://ar.wikipedia.org/> ;
+           url:name      ?var3Label .
+    ?var1  rdfs:label    ?var4Label
+    FILTER ( lang(?var4Label) = ""ar"" )
+    FILTER ( false = ( lcase(substr(str(?var2), 31)) = lcase(encode_for_uri(lcase(str(?var4Label)))) ) )
+    FILTER ( false = contains(?var3Label, "")"") )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 (iri(concat(""string1"", strafter(str(?var2), ""/wiki/""))) AS ?var3) ?var4Label ?var5Label
+WHERE
+  { ?var2  url:about     ?var1 ;
+           url:isPartOf  <https://ar.wikipedia.org/> ;
+           url:name      ?var4Label .
+    ?var1  rdfs:label    ?var5Label
+    FILTER ( lang(?var5Label) = ""ar"" )
+    FILTER ( false = ( lcase(substr(str(?var2), 31)) = lcase(encode_for_uri(lcase(str(?var5Label)))) ) )
+    FILTER ( false = contains(?var4Label, "")"") )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 (iri(strafter(str(?var2), ""/wiki/"")) AS ?var3) ?var4Label ?var5Label
+WHERE
+  { ?var2  url:about     ?var1 ;
+           url:isPartOf  <https://ar.wikipedia.org/> ;
+           url:name      ?var4Label .
+    ?var1  rdfs:label    ?var5Label
+    FILTER ( lang(?var5Label) = ""ar"" )
+    FILTER ( false = ( lcase(substr(str(?var2), 31)) = lcase(encode_for_uri(lcase(str(?var5Label)))) ) )
+    FILTER ( false = contains(?var4Label, "")"") )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2 ?var3Label ?var4Label
+WHERE
+  { ?var2  url:about     ?var1 ;
+           url:isPartOf  <https://ar.wikipedia.org/> ;
+           url:name      ?var3Label .
+    ?var1  rdfs:label    ?var5
+    FILTER ( lang(?var5) = ""ar"" )
+    ?var1  rdfs:label  ?var4Label
+    FILTER ( lang(?var4Label) = ""ar"" )
+    FILTER ( false = ( lcase(substr(str(?var2), 31)) = lcase(encode_for_uri(lcase(str(?var4Label)))) ) )
+    FILTER ( false = contains(?var3Label, "")"") )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1
+WHERE
+  { ?var2  wdt:P31    wde:Q5 ;
+           wdt:P345   ?var3 .
+    ?var4  url:about  ?var2
+    FILTER regex(str(?var4), concat(""string1"", encode_for_uri(""string2""), ""$""))
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 (iri(?var2) AS ?var3) ?var4Label ?var5Label
+WHERE
+  { ?var2  url:about     ?var1 ;
+           url:isPartOf  <https://ar.wikipedia.org/> ;
+           url:name      ?var4Label .
+    ?var1  rdfs:label    ?var5Label
+    FILTER ( lang(?var5Label) = ""ar"" )
+    FILTER ( false = ( lcase(substr(str(?var2), 31)) = lcase(encode_for_uri(lcase(str(?var5Label)))) ) )
+    FILTER ( false = contains(?var4Label, "")"") )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1
+WHERE
+  { ?var2  wdt:P31    wde:Q1414443 ;
+           wdt:P345   ?var1 .
+    ?var3  url:about  ?var2
+    FILTER regex(str(?var3), concat(""string1"", encode_for_uri(""string2""), ""$""))
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2 ?var3Label ?var4Label
+WHERE
+  { ?var2  url:about     ?var1 ;
+           url:isPartOf  <https://it.wikipedia.org/> ;
+           url:name      ?var3Label .
+    ?var1  rdfs:label    ?var4Label
+    FILTER ( lang(?var4Label) = ""it"" )
+    FILTER ( false = ( lcase(substr(str(?var2), 31)) = lcase(encode_for_uri(lcase(str(?var4Label)))) ) )
+    FILTER ( false = contains(?var3Label, "")"") )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 (iri(concat(strafter(?var2, ""/wiki/""))) AS ?var3) ?var4Label ?var5Label
+WHERE
+  { ?var2  url:about     ?var1 ;
+           url:isPartOf  <https://ar.wikipedia.org/> ;
+           url:name      ?var4Label .
+    ?var1  rdfs:label    ?var5Label
+    FILTER ( lang(?var5Label) = ""ar"" )
+    FILTER ( false = ( lcase(substr(str(?var2), 31)) = lcase(encode_for_uri(lcase(str(?var5Label)))) ) )
+    FILTER ( false = contains(?var4Label, "")"") )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2 ?var3Label ?var4Label
+WHERE
+  { ?var2  url:about     ?var1 ;
+           url:isPartOf  <https://ar.wikipedia.org/> ;
+           url:name      ?var3Label .
+    ?var1  rdfs:label    ?var5
+    FILTER ( lang(?var5) = ""ar"" )
+    FILTER ( false = ( lcase(substr(str(?var2), 31)) = lcase(encode_for_uri(lcase(str(?var4Label)))) ) )
+    FILTER ( false = contains(?var3Label, "")"") )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var2  wdt:P373   ?var3 .
+    ?var1  wdt:P373   ?var3 .
+    ?var2  wdt:P910   ?var1 .
+    ?var1  wdt:P301   ?var2 .
+    ?var4  url:about  ?var1
+    FILTER strstarts(str(?var4), ""string1"")
+    FILTER strends(str(?var4), encode_for_uri(?var3))
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1
+WHERE
+  { ?var2  wdt:P31    wde:Q11424 ;
+           wdt:P345   ?var1 .
+    ?var3  url:about  ?var2
+    FILTER regex(str(?var3), concat(""string1"", encode_for_uri(""string2""), ""$""))
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var3  wdt:P31    wde:Q11424 ;
+           wdt:P345   ?var1 ;
+           wdt:P571   ?var2 .
+    ?var4  url:about  ?var3
+    FILTER regex(str(?var4), concat(""string1"", encode_for_uri(""string2""), ""$""))
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1
+WHERE
+  { ?var2  wdt:P31    wde:Q5 ;
+           wdt:P345   ?var1 .
+    ?var3  url:about  ?var2
+    FILTER regex(str(?var3), concat(""string1"", encode_for_uri(""string2""), ""$""))
+  }
+"

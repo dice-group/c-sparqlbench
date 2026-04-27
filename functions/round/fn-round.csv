@@ -1,0 +1,334 @@
+"text"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+  }
+LIMIT   10000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+  }
+LIMIT   20000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var4 .
+    ?var4  wikibase:geoLongitude  ?var5 ;
+           wikibase:geoLatitude  ?var6 ;
+           wikibase:geoPrecision  ?var3
+    FILTER ( ?var6 = ( round(( ?var6 * 60 )) / 60 ) )
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var3 < ( 1 / 60 ) )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P1082  ?var2
+    FILTER ( ( ?var2 - round(?var2) ) != 0 )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+ORDER BY ASC(?var2)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P625>  ?var4 .
+    ?var4  <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              ?var5 .
+    ?var5  wikibase:geoLongitude  ?var6 ;
+           wikibase:geoLatitude  ?var7 ;
+           wikibase:geoPrecision  ?var3
+    FILTER ( ?var7 = ( round(( ?var7 * 60 )) / 60 ) )
+    FILTER ( ?var6 = ( round(( ?var6 * 60 )) / 60 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < 0.01 )
+    ?var1  wdt:P17  wde:Q20
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < 0.01 )
+    ?var1  wdt:P17  wde:Q21
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var4 .
+    ?var4  wikibase:geoLongitude  ?var5 ;
+           wikibase:geoLatitude  ?var6 ;
+           wikibase:geoPrecision  ?var3
+    FILTER ( ?var6 = ( round(( ?var6 * 60 )) / 60 ) )
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var3 < 0.01 )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var2 .
+    ?var2  wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var3 = ( round(( ?var3 * 60 )) / 60 ) )
+  }
+LIMIT   30000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < 0.01 )
+    ?var1  wdt:P17  wde:Q17
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < 0.01 )
+    ?var1  wdt:P17  wde:Q28
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P625>  ?var4 .
+    ?var4  <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              ?var5 .
+    ?var5  wikibase:geoLongitude  ?var6 ;
+           wikibase:geoLatitude  ?var7 ;
+           wikibase:geoPrecision  ?var3
+    FILTER ( ?var7 = ( round(( ?var7 * 60 )) / 60 ) )
+    FILTER ( ?var6 = ( round(( ?var6 * 60 )) / 60 ) )
+  }
+LIMIT   50
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < ( 1 / 100 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+  }
+LIMIT   40000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < 0.01 )
+    ?var1  wdt:P17  wde:Q27
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < 0.01 )
+    ?var1  wdt:P17  wde:Q16
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < ( 1 / 100 ) )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var4 .
+    ?var4  wikibase:geoLongitude  ?var5 ;
+           wikibase:geoLatitude  ?var6
+    FILTER ( ?var6 = ( round(( ?var6 * 60 )) / 60 ) )
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+  }
+LIMIT   30000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P625>  ?var4 .
+    ?var4  <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              ?var5 .
+    ?var5  wikibase:geoLongitude  ?var6 ;
+           wikibase:geoLatitude  ?var7 ;
+           wikibase:geoPrecision  ?var3
+    FILTER ( ?var7 = ( round(( ?var7 * 60 )) / 60 ) )
+    FILTER ( ?var6 = ( round(( ?var6 * 60 )) / 60 ) )
+    FILTER ( ?var3 < ( 1 / 60 ) )
+  }
+LIMIT   1000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < ( 1 / 100 ) )
+  }
+LIMIT   10000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < ( 1 / 100 ) )
+  }
+LIMIT   1000
+"

@@ -1,0 +1,785 @@
+"text"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1   wdt:P31               wde:Q7275 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P31>/(<http://www.wikidata.org/prop/P279>)* wde:Q6256 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)* wde:Q483501 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label ?var4 ?var5
+WHERE
+  { ?var1  wdt:P31               wde:Q7275 .
+    ?var2  wikibase:directClaim  ?var6 .
+    ?var1  ?var6                 ?var3 ;
+           ?var7                 ?var8 .
+    ?var8  ?var9                 ?var3 ;
+           <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+           <http://www.wikidata.org/prop/qualifier/P582>  ?var5
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var5) <= 2000 )
+    FILTER ( ?var4 <= ?var5 )
+    FILTER ( ?var9 = iri(replace(str(?var7), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var2Label ?var3 ?var4 ?var4Label ?var5 ?var6 ?var7
+WHERE
+  { ?var1  wdt:P31               wde:Q7275 ;
+           ?var2                 ?var3 .
+    ?var3  ?var4                 ?var5 ;
+           <http://www.wikidata.org/prop/qualifier/P580>  ?var6 ;
+           <http://www.wikidata.org/prop/qualifier/P582>  ?var7
+    FILTER ( year(?var6) > 1900 )
+    FILTER ( year(?var7) <= 2000 )
+    FILTER ( ?var6 <= ?var7 )
+    FILTER ( ?var4 = iri(replace(str(?var2), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)* wde:Q33999 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var4 ?var5 ?var6 ?var7
+WHERE
+  { ?var1  wdt:P31               wde:Q7275 ;
+           ?var2                 ?var3 .
+    ?var3  ?var4                 ?var5 ;
+           <http://www.wikidata.org/prop/qualifier/P580>  ?var6 ;
+           <http://www.wikidata.org/prop/qualifier/P582>  ?var7
+    FILTER ( year(?var6) > 1900 )
+    FILTER ( year(?var7) <= 2000 )
+    FILTER ( ?var6 <= ?var7 )
+    FILTER ( ?var4 = iri(replace(str(?var2), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var2Label ?var3 ?var4 ?var4Label ?var5 ?var5Label ?var6 ?var7
+WHERE
+  { ?var1  wdt:P31               wde:Q7275 ;
+           ?var8                 ?var5 ;
+           ?var2                 ?var3 .
+    ?var3  ?var4                 ?var5 ;
+           <http://www.wikidata.org/prop/qualifier/P580>  ?var6 ;
+           <http://www.wikidata.org/prop/qualifier/P582>  ?var7
+    FILTER ( year(?var6) > 1900 )
+    FILTER ( year(?var7) <= 2000 )
+    FILTER ( ?var6 <= ?var7 )
+    FILTER ( ?var4 = iri(replace(str(?var2), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1   wdt:P31               wde:Q7275 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   10000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3 ?var4 ?var5 ?var6 ?var7
+WHERE
+  { ?var1  wdt:P31               wde:Q7275 ;
+           ?var2                 ?var3 .
+    ?var3  ?var4                 ?var5 ;
+           <http://www.wikidata.org/prop/qualifier/P580>  ?var6 ;
+           <http://www.wikidata.org/prop/qualifier/P582>  ?var7
+    FILTER ( year(?var6) > 1900 )
+    FILTER ( year(?var7) <= 2000 )
+    FILTER ( ?var6 <= ?var7 )
+    FILTER ( ?var4 = iri(replace(str(?var2), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+CONSTRUCT 
+  { 
+    ?var1 wdt:P1711 ?var2 .
+  }
+WHERE
+  { ?var1  wdt:P1711  ?var2
+    MINUS
+      { BIND(iri(concat(""string1"", ?var3)) AS ?var4)
+        ?var1  wdt:P1711  ?var3
+        FILTER ( ?var4 = iri(""string1"") )
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)* wde:Q7366 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1   wdt:P31               wde:Q215627 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   10000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1   wdt:P31               wde:Q7275 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   1000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1   wdt:P31               wde:Q483501 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   10000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { wde:Q80  ?var1  ?var2
+    FILTER strstarts(iri(?var1), ""string1"")
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""el,en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P31>/<http://www.wikidata.org/prop/P279> wde:Q6256 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var2Label ?var3 ?var4 ?var5 ?var6 ?var7
+WHERE
+  { ?var1  wdt:P31               wde:Q7275 ;
+           ?var2                 ?var3 .
+    ?var3  ?var4                 ?var5 ;
+           <http://www.wikidata.org/prop/qualifier/P580>  ?var6 ;
+           <http://www.wikidata.org/prop/qualifier/P582>  ?var7
+    FILTER ( year(?var6) > 1900 )
+    FILTER ( year(?var7) <= 2000 )
+    FILTER ( ?var6 <= ?var7 )
+    FILTER ( ?var4 = iri(replace(str(?var2), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1   <http://www.wikidata.org/prop/P31>  wde:Q483501 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1   wdt:P31               wde:Q7275 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1   wdt:P31               wde:Q2188189 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3 ?var4 ?var5 ?var6 ?var7
+WHERE
+  { ?var1  wdt:P31               wde:Q7275 ;
+           ?var2                 ?var3 .
+    ?var3  ?var4                 ?var5 ;
+           <http://www.wikidata.org/prop/qualifier/P580>  ?var6 ;
+           <http://www.wikidata.org/prop/qualifier/P582>  ?var7
+    FILTER ( year(?var6) > 1900 )
+    FILTER ( year(?var7) <= 2000 )
+    FILTER ( ?var6 <= ?var7 )
+    FILTER ( ?var4 = iri(replace(str(?var2), ""string1"", ""string2"")) )
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)* wde:Q2319498 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var2Label ?var3 ?var4 ?var4Label ?var5 ?var5Label ?var6 ?var7
+WHERE
+  { ?var1  wdt:P31               wde:Q7275 ;
+           ?var2                 ?var3 .
+    ?var3  ?var4                 ?var5 ;
+           <http://www.wikidata.org/prop/qualifier/P580>  ?var6 ;
+           <http://www.wikidata.org/prop/qualifier/P582>  ?var7
+    FILTER ( year(?var6) > 1900 )
+    FILTER ( year(?var7) <= 2000 )
+    FILTER ( ?var6 <= ?var7 )
+    FILTER ( ?var4 = iri(replace(str(?var2), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1   wdt:P31               wde:Q6256 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var2Label ?var3 ?var3Label ?var4 ?var5 ?var5Label ?var6 ?var6Label ?var7 ?var8
+WHERE
+  { ?var1  wdt:P31               wde:Q7275 ;
+           ?var2                 ?var6 ;
+           ?var3                 ?var4 .
+    ?var4  ?var5                 ?var6 ;
+           <http://www.wikidata.org/prop/qualifier/P580>  ?var7 ;
+           <http://www.wikidata.org/prop/qualifier/P582>  ?var8
+    FILTER ( year(?var7) > 1900 )
+    FILTER ( year(?var8) <= 2000 )
+    FILTER ( ?var7 <= ?var8 )
+    FILTER ( ?var5 = iri(replace(str(?var3), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2Label ?var3 ?var4Label ?var5 ?var6 ?var7
+WHERE
+  { ?var1  wdt:P31               wde:Q7275 ;
+           ?var2                 ?var3 .
+    ?var3  ?var4                 ?var5 ;
+           <http://www.wikidata.org/prop/qualifier/P580>  ?var6 ;
+           <http://www.wikidata.org/prop/qualifier/P582>  ?var7
+    FILTER ( year(?var6) > 1900 )
+    FILTER ( year(?var7) <= 2000 )
+    FILTER ( ?var6 <= ?var7 )
+    FILTER ( ?var4 = iri(replace(str(?var2), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1   wdt:P31               wde:Q483501 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label ?var4 ?var5
+WHERE
+  { ?var1  wdt:P31               wde:Q7275 ;
+           ?var2                 ?var3 ;
+           ?var6                 ?var7 .
+    ?var7  ?var8                 ?var3 ;
+           <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+           <http://www.wikidata.org/prop/qualifier/P582>  ?var5
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var5) <= 2000 )
+    FILTER ( ?var4 <= ?var5 )
+    FILTER ( ?var8 = iri(replace(str(?var6), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label (year(?var4) AS ?var5) (year(?var6) AS ?var7)
+WHERE
+  { ?var1 wde:P31/(<http://www.wikidata.org/prop/P279>)* wde:Q6256 .
+    ?var2   wikibase:directClaim  ?var8 .
+    ?var1   ?var8                 ?var3 ;
+            ?var9                 ?var10 .
+    ?var10  ?var11                ?var3 ;
+            <http://www.wikidata.org/prop/qualifier/P580>  ?var4 ;
+            <http://www.wikidata.org/prop/qualifier/P582>  ?var6
+    FILTER ( year(?var4) > 1900 )
+    FILTER ( year(?var6) <= 2000 )
+    FILTER ( ?var4 <= ?var6 )
+    FILTER ( ?var11 = iri(replace(str(?var9), ""string1"", ""string2"")) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,de,ja""
+      }
+  }
+ORDER BY ASC(?var5) ASC(?var7)
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+CONSTRUCT 
+  { 
+    ?var1 wdt:P1711 ?var2 .
+  }
+WHERE
+  { ?var1  wdt:P1711  ?var2
+    MINUS
+      { BIND(iri(concat(""string1"", ?var2)) AS ?var3)
+        ?var1  wdt:P1711  ?var2
+        FILTER ( ?var3 = iri(""string1"") )
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var4 ?var5
+WHERE
+  { ?var1  wdt:P31  wde:Q5
+    FILTER ( ?var1 = iri(""string1"") )
+    OPTIONAL
+      { ?var1  wdt:P21  ?var4 }
+    OPTIONAL
+      { ?var1  wdt:P27  ?var5 }
+    OPTIONAL
+      { ?var1  wdt:P569  ?var3 }
+    OPTIONAL
+      { ?var1  wdt:P570  ?var2 }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""es,en,fr""
+      }
+  }
+"

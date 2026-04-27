@@ -1,0 +1,182 @@
+"text"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { BIND(iri(concat(""string1"", ?var1)) AS ?var2)
+    wde:Q654667  wdt:P2347  ?var1
+    FILTER ( strdt(str(?var1), xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { wde:Q11874312
+              wdt:P2347  ?var1
+    FILTER ( strdt(?var1, xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { BIND(iri(concat(""string1"", ?var1)) AS ?var2)
+    wde:Q654667  wdt:P2347  ?var1
+    FILTER ( strdt(?var1, xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+CONSTRUCT 
+  { 
+    ?var1 skos:closeMatch ?var2 .
+  }
+WHERE
+  { BIND(iri(concat(""string1"", ?var3)) AS ?var1)
+    ?var2  wdt:P2347  ?var3
+    FILTER ( strdt(?var3, xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+CONSTRUCT 
+  { 
+    ?var1 skos:closeMatch wde:Q11874312 .
+  }
+WHERE
+  { BIND(iri(concat(""string1"", ?var2)) AS ?var1)
+    wde:Q11874312
+              wdt:P2347  ?var2
+    FILTER ( strdt(?var2, xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(iri(concat(""string1"", ?var2)) AS ?var3)
+    ?var1  wdt:P2347  ?var2
+    FILTER ( strdt(?var2, xsd:integer) < 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(iri(concat(""string1"", ?var2)) AS ?var3)
+    ?var1  wdt:P2347  ?var2
+    FILTER ( strdt(?var2, xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { BIND(iri(concat(""string1"", ?var3)) AS ?var2)
+    ?var1  wdt:P2347  ?var3
+    FILTER ( strdt(?var3, xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+CONSTRUCT 
+  { 
+    ?var1 skos:closeMatch ?var2 .
+  }
+WHERE
+  { BIND(iri(concat(""string1"", ?var3)) AS ?var1)
+    wde:Q11874312
+              wdt:P2347  ?var3
+    FILTER ( strdt(?var3, xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { wde:Q36  wdt:P2347  ?var1
+    FILTER ( strdt(str(?var1), xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { wde:Q36  wdt:P2347  ?var1
+    FILTER ( strdt(?var1, xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { BIND(iri(concat(""string1"", ?var1)) AS ?var2)
+    wde:Q11874312
+              wdt:P2347  ?var1
+    FILTER ( strdt(?var1, xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { wde:Q37  wdt:P2347  ?var1
+    FILTER ( strdt(str(?var1), xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { wde:Q654667  wdt:P2347  ?var1
+    FILTER ( strdt(str(?var1), xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { wde:Q37  wdt:P2347  ?var1
+    FILTER ( strdt(?var1, xsd:integer) > 50000 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { wde:Q654667  wdt:P2347  ?var1
+    FILTER ( strdt(?var1, xsd:integer) > 50000 )
+  }
+"

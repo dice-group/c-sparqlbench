@@ -1,0 +1,4366 @@
+"text"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31   wde:Q5 ;
+           wdt:P106  wde:Q170790 ;
+           wdt:P570  ?var3
+    FILTER ( ( ?var4 > ( 366 * 50 ) ) && ( ?var4 < ( 365 * 110 ) ) )
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""en"" )
+      }
+  }
+LIMIT   200
+"
+"PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2Label ?var3
+WHERE
+  { ?var2  ?var4Label  ""string1""@en .
+    ?var1  wdt:P31     wde:Q571 ;
+           wdt:P50     ?var2
+    OPTIONAL
+      { ?var1  wdt:P577  ?var3 }
+    BIND(( now() - ?var3 ) AS ?var5)
+    FILTER ( ?var5 > ( ( 31 * 12 ) * 17 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+ORDER BY DESC(?var3)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var1Label, ""In*"") )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2
+    FILTER ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 9 )
+    FILTER ( month(?var4) = 7 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { BIND(day(?var2) AS ?var3)
+    BIND(( month(?var2) + if(( month(?var2) < 3 ), 12, 0) ) AS ?var4)
+    BIND(( year(?var2) - if(( month(?var2) < 3 ), 1, 0) ) AS ?var5)
+    BIND(( ?var5 - ( floor(( ?var5 / 100 )) * 100 ) ) AS ?var6)
+    BIND(floor(( year(?var2) / 100 )) AS ?var7)
+    BIND(( ( ( ( ( ?var3 + floor(( ( 13 * ( ?var4 + 1 ) ) / 5 )) ) + ?var6 ) + floor(( ?var6 / 4 )) ) + floor(( ?var7 / 4 )) ) - ( 2 * ?var7 ) ) AS ?var8)
+    ?var1 wdt:P31/(wdt:P279)* wde:Q3839081 .
+    ?var1  wdt:P580  ?var2
+    FILTER ( ?var3 = 13 )
+    FILTER ( ( ?var8 - ( floor(( ?var8 / 7 )) * 7 ) ) = 6 )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""sv,en""
+      }
+  }
+ORDER BY ASC(?var2)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+  }
+LIMIT   10000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 24 )
+    FILTER ( month(?var4) = 6 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { BIND(0.01 AS ?var5)
+    ?var1  wdt:P31               wde:Q83620 ;
+           wdt:P2043             ?var6 .
+    ?var6  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var7
+    FILTER ( ( ( ( ?var3 < ( ?var5 * 1000 ) ) && ( ?var7 = wde:Q11573 ) ) || ( ( ?var3 < ( ?var5 * 3281 ) ) && ( ?var7 = wde:Q3710 ) ) ) || ( ( ?var3 < ?var5 ) && ( ?var7 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var2
+    OPTIONAL
+      { ?var1  wdt:P18  ?var4 }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 30 )
+    FILTER ( month(?var4) = 11 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { BIND(day(?var2) AS ?var3)
+    BIND(( month(?var2) + if(( month(?var2) < 3 ), 12, 0) ) AS ?var4)
+    BIND(( year(?var2) - if(( month(?var2) < 3 ), 1, 0) ) AS ?var5)
+    BIND(( ?var5 - ( floor(( ?var5 / 100 )) * 100 ) ) AS ?var6)
+    BIND(floor(( year(?var2) / 100 )) AS ?var7)
+    BIND(( ( ( ( ( ?var3 + floor(( ( 13 * ( ?var4 + 1 ) ) / 5 )) ) + ?var6 ) + floor(( ?var6 / 4 )) ) + floor(( ?var7 / 4 )) ) - ( 2 * ?var7 ) ) AS ?var8)
+    ?var1 wdt:P31/(wdt:P279)* wde:Q3839081 .
+    ?var1  wdt:P580  ?var2
+    FILTER ( ?var3 = 13 )
+    FILTER ( ( ?var8 - ( floor(( ?var8 / 7 )) * 7 ) ) = 6 )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""sv,en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(0.01 AS ?var4)
+    ?var1  wdt:P31               wde:Q83620 ;
+           wdt:P2043             ?var5 .
+    ?var5  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var6
+    FILTER ( ( ( ( ?var3 < ( ?var4 * 1000 ) ) && ( ?var6 = wde:Q11573 ) ) || ( ( ?var3 < ( ?var4 * 3281 ) ) && ( ?var6 = wde:Q3710 ) ) ) || ( ( ?var3 < ?var4 ) && ( ?var6 = wde:Q828224 ) ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+  }
+LIMIT   20000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { BIND(day(?var2) AS ?var3)
+    BIND(( month(?var2) + if(( month(?var2) < 3 ), 12, 0) ) AS ?var4)
+    BIND(( year(?var2) - if(( month(?var2) < 3 ), 1, 0) ) AS ?var5)
+    BIND(( ?var5 - ( floor(( ?var5 / 100 )) * 100 ) ) AS ?var6)
+    BIND(floor(( year(?var2) / 100 )) AS ?var7)
+    BIND(( ( ( ( ( ?var3 + floor(( ( 13 * ( ?var4 + 1 ) ) / 5 )) ) + ?var6 ) + floor(( ?var6 / 4 )) ) + floor(( ?var7 / 4 )) ) - ( 2 * ?var7 ) ) AS ?var8)
+    ?var1 wdt:P31/(wdt:P279)* wde:Q3839081 .
+    ?var1  wdt:P580  ?var2
+    FILTER ( ?var3 = 13 )
+    FILTER ( ( ?var8 - ( floor(( ?var8 / 7 )) * 7 ) ) = 6 )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { BIND(day(?var2) AS ?var3)
+    BIND(( month(?var2) + if(( month(?var2) < 3 ), 12, 0) ) AS ?var4)
+    BIND(( year(?var2) - if(( month(?var2) < 3 ), 1, 0) ) AS ?var5)
+    BIND(( ?var5 - ( floor(( ?var5 / 100 )) * 100 ) ) AS ?var6)
+    BIND(floor(( year(?var2) / 100 )) AS ?var7)
+    BIND(( ( ( ( ( ?var3 + floor(( ( 13 * ( ?var4 + 1 ) ) / 5 )) ) + ?var6 ) + floor(( ?var6 / 4 )) ) + floor(( ?var7 / 4 )) ) - ( 2 * ?var7 ) ) AS ?var8)
+    ?var1 wdt:P31/(wdt:P279)* wde:Q3839081 .
+    ?var1  wdt:P580  ?var2
+    FILTER ( ?var3 = 13 )
+    FILTER ( ( ?var8 - ( floor(( ?var8 / 7 )) * 7 ) ) = 6 )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var4 .
+    ?var4  wikibase:geoLongitude  ?var5 ;
+           wikibase:geoLatitude  ?var6 ;
+           wikibase:geoPrecision  ?var3
+    FILTER ( ?var6 = ( round(( ?var6 * 60 )) / 60 ) )
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var3 < ( 1 / 60 ) )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { BIND(( ?var4 * 1000 ) AS ?var2)
+    BIND(xsd:integer(( ?var4 * 1000 )) AS ?var3)
+    ?var1  wdt:P31    wde:Q11303 ;
+           wdt:P2048  ?var4
+    FILTER ( ( ?var4 * 1000 ) != ?var3 )
+  }
+ORDER BY DESC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P2048  ?var2
+    FILTER ( ( ?var2 * 10000 ) != xsd:integer(( ?var2 * 10000 )) )
+  }
+ORDER BY DESC(?var2)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label
+WHERE
+  { { SELECT  ?var1 ?var2
+      WHERE
+        { ?var2  wdt:P170  ?var1 }
+    }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,it""
+      }
+    FILTER ( ?var2 != ( ( wdt:P279 / wdt:P31 ) * wde:Q3305213 ) )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q1190554
+    OPTIONAL
+      { ?var1  wdt:P585  ?var2 }
+    OPTIONAL
+      { ?var1  wdt:P580  ?var2 }
+    BIND(( now() - ?var2 ) AS ?var3)
+    FILTER ( bound(?var2) && ( datatype(?var2) = xsd:dateTime ) )
+    FILTER ( ( 0 > ?var3 ) && ( ?var3 > ( -1 * 31 ) ) )
+    OPTIONAL
+      { ?var1  rdfs:label  ?var1Label
+        FILTER ( lang(?var1Label) = ""en"" )
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2Label ?var3
+WHERE
+  { ?var1  wdt:P2048  ?var3 ;
+           wdt:P31    ?var2
+    FILTER ( ( ?var3 * 10000 ) != xsd:integer(( ?var3 * 10000 )) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""sv,en""
+      }
+  }
+ORDER BY DESC(?var3)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2Label ?var3 ?var4
+WHERE
+  { ?var1  wdt:P2048  ?var3
+    OPTIONAL
+      { ?var1  wdt:P2049  ?var4 }
+    ?var1  wdt:P31  ?var2
+    FILTER ( ( ?var3 * 10000 ) != xsd:integer(( ?var3 * 10000 )) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+ORDER BY DESC(?var3)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3 (xsd:integer(substr(str(?var1), ( strlen(str(wde:)) + 2 ))) AS ?var4)
+WHERE
+  { BIND(concat(?var2, ?var3) AS ?var5)
+    BIND(strlen(?var5) AS ?var6)
+    ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)* wde:Q484652 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var2 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var3
+    FILTER ( ( lang(?var2) = ""en"" ) && ( lang(?var3) = ""fr"" ) )
+    FILTER regex(?var5, ""string1"")
+    FILTER regex(?var5, ""string2"")
+    FILTER ( ( xsd:integer(( ?var6 / 2 )) * 2 ) = ?var6 )
+  }
+ORDER BY ASC(xsd:integer(substr(str(?var1), ( strlen(str(wde:)) + 2 ))))
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(concat(?var2, ?var3) AS ?var4)
+    BIND(strlen(?var4) AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)* wde:Q484652 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var2 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var3
+    FILTER ( ( lang(?var2) = ""en"" ) && ( lang(?var3) = ""fr"" ) )
+    FILTER regex(?var4, ""string1"")
+    FILTER regex(?var4, ""string2"")
+    FILTER ( ( xsd:integer(( ?var5 / 2 )) * 2 ) = ?var5 )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P106  wde:Q3665646 .
+    ?var1 <http://www.wikidata.org/prop/P2048>/<http://www.wikidata.org/prop/statement/value/P2048> ?var4 .
+    ?var4  wikibase:quantityAmount  ?var2 ;
+           wikibase:quantityUnit  ?var5
+    FILTER ( ( ( ?var5 = wde:Q11573 ) && ( ?var2 < 1.9 ) ) || ( ( ?var5 = wde:Q371 ) && ( ?var2 < ( 590 * 0.3048 ) ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""fr,en""
+      }
+  }
+ORDER BY ASC(?var6)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label
+WHERE
+  { { SELECT  ?var1 ?var2
+      WHERE
+        { ?var2  wdt:P170  ?var1 }
+    }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,it""
+      }
+    FILTER ( ?var2 != ( ( wdt:P279 / wdt:P31 ) * wde:Q7725634 ) )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31   wde:Q5 ;
+           wdt:P106  wde:Q170790 ;
+           wdt:P570  ?var3
+    FILTER ( ( ?var4 > ( 366 * 50 ) ) && ( ?var4 < ( 366 * 60 ) ) )
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""en"" )
+      }
+  }
+LIMIT   200
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31   wde:Q5 ;
+           wdt:P106  wde:Q170790 ;
+           wdt:P570  ?var3
+    FILTER ( ( ?var4 > ( 365.25 * 70 ) ) && ( ?var4 < ( 365.25 * 120 ) ) )
+    ?var1  wdt:P166  ?var5
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""en"" )
+      }
+  }
+ORDER BY DESC(?var3)
+LIMIT   200
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { { SELECT  ?var1 (COUNT(?var3) AS ?var2)
+      WHERE
+        { ?var3  wdt:P31   wde:Q5 ;
+                 wdt:P21   wde:Q6581072 ;
+                 wdt:P19   ?var4 ;
+                 wdt:P735  ?var1
+          FILTER ( ?var4 = ( wdt:P131 * wde:Q1439 ) )
+        }
+      GROUP BY ?var1
+    }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+ORDER BY DESC(?var2)
+"
+"PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2Label ?var3
+WHERE
+  { ?var2  ?var4Label  ""string1""@en .
+    ?var1  wdt:P31     wde:Q571 ;
+           wdt:P50     ?var2
+    OPTIONAL
+      { ?var1  wdt:P577  ?var3 }
+    BIND(( now() - ?var3 ) AS ?var5)
+    FILTER ( ?var5 > ( ( 31 * 12 ) * 19 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+ORDER BY DESC(?var3)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31   wde:Q5 ;
+           wdt:P106  wde:Q170790 ;
+           wdt:P570  ?var3
+    FILTER ( ( ?var4 > ( 365.25 * 70 ) ) && ( ?var4 < ( 365.25 * 120 ) ) )
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""en"" )
+      }
+  }
+ORDER BY DESC(?var3)
+LIMIT   200
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { BIND(-0.01 AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var6 .
+    ?var6  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var7
+    FILTER ( ( ( ( ?var3 < ( ?var5 * 1000 ) ) && ( ?var7 = wde:Q11573 ) ) || ( ( ?var3 < ( ?var5 * 3281 ) ) && ( ?var7 = wde:Q3710 ) ) ) || ( ( ?var3 < ?var5 ) && ( ?var7 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var2
+    OPTIONAL
+      { ?var1  wdt:P18  ?var4 }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31    wde:Q5 ;
+           wdt:P106   wde:Q170790 ;
+           wdt:P570   ?var3 ;
+           wdt:P1412  wde:Q1860
+    FILTER ( ( ?var4 > ( 366 * 50 ) ) && ( ?var4 < ( 366 * 60 ) ) )
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""en"" )
+      }
+  }
+LIMIT   200
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { BIND(0.01 AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var6 .
+    ?var6  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var7
+    FILTER ( ( ( ( ?var3 < ( ?var5 * 1000 ) ) && ( ?var7 = wde:Q11573 ) ) || ( ( ?var3 < ( ?var5 * 3281 ) ) && ( ?var7 = wde:Q3710 ) ) ) || ( ( ?var3 < ?var5 ) && ( ?var7 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var2
+    OPTIONAL
+      { ?var1  wdt:P18  ?var4 }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(0.01 AS ?var4)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var5 .
+    ?var5  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var6
+    FILTER ( ( ( ( ?var3 < ( ?var4 * 1000 ) ) && ( ?var6 = wde:Q11573 ) ) || ( ( ?var3 < ( ?var4 * 3281 ) ) && ( ?var6 = wde:Q3710 ) ) ) || ( ( ?var3 < ?var4 ) && ( ?var6 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2Label ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var2  ?var5Label  ""string1""@en .
+    ?var1  wdt:P31     wde:Q571 ;
+           wdt:P50     ?var2
+    OPTIONAL
+      { ?var1  wdt:P577  ?var3
+        FILTER ( ?var4 > ( ( 31 * 12 ) * 19 ) )
+      }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+ORDER BY DESC(?var3)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { BIND(-0.005 AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var6 .
+    ?var6  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var7
+    FILTER ( ( ( ( ?var3 < ( ?var5 * 1000 ) ) && ( ?var7 = wde:Q11573 ) ) || ( ( ?var3 < ( ?var5 * 3281 ) ) && ( ?var7 = wde:Q3710 ) ) ) || ( ( ?var3 < ?var5 ) && ( ?var7 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var2
+    OPTIONAL
+      { ?var1  wdt:P18  ?var4 }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31   wde:Q5 ;
+           wdt:P106  wde:Q170790 ;
+           wdt:P570  ?var3
+    FILTER ( ( ?var4 > ( 365.25 * 70 ) ) && ( ?var4 < ( 365.25 * 120 ) ) )
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""en"" )
+      }
+  }
+ORDER BY ASC(?var3)
+LIMIT   200
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31   wde:Q5 ;
+           wdt:P106  wde:Q170790 ;
+           wdt:P570  ?var3
+    FILTER ( ( ?var4 > ( 365.25 * 70 ) ) && ( ?var4 < ( 365.25 * 120 ) ) )
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""en"" )
+      }
+  }
+LIMIT   200
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3 ?var4Label ?var5 ?var6 ?var7 ?var8
+WHERE
+  { ?var1  wdt:P31  wde:Q8502
+    OPTIONAL
+      { ?var1  wdt:P625  ?var2 }
+    OPTIONAL
+      { ?var1  wdt:P18  ?var3 }
+    ?var1  rdfs:label  ?var4Label
+    OPTIONAL
+      { ?var1  wdt:P17     ?var5 .
+        ?var5  rdfs:label  ?var6 ;
+               wdt:P297    ?var7
+      }
+    ?var1  wdt:P2044  ?var8
+    FILTER ( lang(?var4Label) = ""fr"" )
+    FILTER ( lang(?var6) = ""fr"" )
+    FILTER ( ?var8 > ( 7000 * 3.2808398950131 ) )
+  }
+ORDER BY DESC(?var8)
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && ( ?var1Label = ""India"" ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P625>  ?var4 .
+    ?var4  <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              ?var5 .
+    ?var5  wikibase:geoLongitude  ?var6 ;
+           wikibase:geoLatitude  ?var7 ;
+           wikibase:geoPrecision  ?var3
+    FILTER ( ?var7 = ( round(( ?var7 * 60 )) / 60 ) )
+    FILTER ( ?var6 = ( round(( ?var6 * 60 )) / 60 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { BIND(day(?var2) AS ?var3)
+    BIND(( month(?var2) + if(( month(?var2) < 3 ), 12, 0) ) AS ?var4)
+    BIND(( year(?var2) - if(( month(?var2) < 3 ), 1, 0) ) AS ?var5)
+    BIND(( ?var5 - ( floor(( ?var5 / 100 )) * 100 ) ) AS ?var6)
+    BIND(floor(( year(?var2) / 100 )) AS ?var7)
+    BIND(( ( ( ( ( ?var3 + floor(( ( 13 * ( ?var4 + 1 ) ) / 5 )) ) + ?var6 ) + floor(( ?var6 / 4 )) ) + floor(( ?var7 / 4 )) ) - ( 2 * ?var7 ) ) AS ?var8)
+    ?var1 wdt:P31/(wdt:P279)* wde:Q3839081 .
+    ?var1  wdt:P580  ?var2
+    FILTER ( ?var3 = 13 )
+    FILTER ( ( ?var8 - ( floor(( ?var8 / 7 )) * 7 ) ) = 6 )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""cs,en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < 0.01 )
+    ?var1  wdt:P17  wde:Q20
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 3 )
+    FILTER ( month(?var4) = 10 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 24 )
+    FILTER ( month(?var4) = 9 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < 0.01 )
+    ?var1  wdt:P17  wde:Q21
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 3 )
+    FILTER ( month(?var4) = 12 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2Label ?var3
+WHERE
+  { ?var2  ?var4Label  ""string1""@en .
+    ?var1  wdt:P31     wde:Q571 ;
+           wdt:P50     ?var2
+    OPTIONAL
+      { ?var1  wdt:P577  ?var3 }
+    BIND(( now() - ?var3 ) AS ?var5)
+    FILTER ( ?var5 > ( ( 31 * 12 ) * 18 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+ORDER BY DESC(?var3)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label ?var2 (GROUP_CONCAT(DISTINCT ?var3Label ; separator=', ') AS ?var4)
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2 .
+    ?var3  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var5
+    FILTER ( ( ( ?var1 != ?var3 ) && ( ?var5 >= ( ?var2 * 0.95 ) ) ) && ( ?var5 <= ( ?var2 * 1.05 ) ) )
+    ?var1  rdfs:label  ?var1Label
+    FILTER ( lang(?var1Label) = ""en"" )
+    ?var3  rdfs:label  ?var3Label
+    FILTER ( lang(?var3Label) = ""en"" )
+  }
+GROUP BY ?var1 ?var1Label ?var2
+ORDER BY ASC(?var1Label)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P17    ?var3 ;
+           wdt:P2046  ?var2 .
+    ?var4  wdt:P17    ?var3 ;
+           wdt:P2046  ?var5
+    FILTER ( ( ?var2 * 100 ) = ?var5 )
+    FILTER ( ?var1 != ?var4 )
+  }
+LIMIT   1
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2 ;
+           wdt:P1559  ?var3
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var1Label, ""^I*"") )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 2 )
+    FILTER ( month(?var4) = 11 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 14 )
+    FILTER ( month(?var4) = 10 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 18 )
+    FILTER ( month(?var4) = 9 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var4 .
+    ?var4  wikibase:geoLongitude  ?var5 ;
+           wikibase:geoLatitude  ?var6 ;
+           wikibase:geoPrecision  ?var3
+    FILTER ( ?var6 = ( round(( ?var6 * 60 )) / 60 ) )
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var3 < 0.01 )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var2 .
+    ?var2  wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var3 = ( round(( ?var3 * 60 )) / 60 ) )
+  }
+LIMIT   30000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 29 )
+    FILTER ( month(?var4) = 12 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 (AVG(?var2) AS ?var3) ?var4Label
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+          ?var5  wdt:P136  ?var4
+        }
+      GROUP BY ?var4
+      ORDER BY DESC(COUNT(DISTINCT ?var5))
+      LIMIT   25
+    }
+    BIND(str(year(?var6)) AS ?var1)
+    BIND(( ?var7 / 60 ) AS ?var2)
+    ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+    ?var5  wdt:P577  ?var6 .
+    ?var5 (<http://www.wikidata.org/prop/P2047>/<http://www.wikidata.org/prop/statement/value-normalized/P2047>)/wikibase:quantityAmount ?var7 .
+    ?var5  wdt:P136  ?var4
+    FILTER ( ?var2 < ( 60 * 24 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""fr,en""
+      }
+  }
+GROUP BY ?var1 ?var4Label
+HAVING ( COUNT(DISTINCT ?var5) >= 10 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3 (xsd:integer(substr(str(?var1), ( str(wde:) + 2 ))) AS ?var4)
+WHERE
+  { BIND(concat(?var2, ?var3) AS ?var5)
+    BIND(strlen(?var5) AS ?var6)
+    ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)* wde:Q484652 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var2 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var3
+    FILTER ( ( lang(?var2) = ""en"" ) && ( lang(?var3) = ""fr"" ) )
+    FILTER regex(?var5, ""string1"")
+    FILTER regex(?var5, ""string2"")
+    FILTER ( ( xsd:integer(( ?var6 / 2 )) * 2 ) = ?var6 )
+  }
+ORDER BY ASC(xsd:integer(substr(str(?var1), ( str(wde:) + 2 ))))
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P2048  ?var2
+    FILTER ( ( ?var2 * 1000 ) != xsd:integer(( ?var2 * 1000 )) )
+  }
+ORDER BY DESC(?var2)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label
+WHERE
+  { { SELECT  ?var1 ?var2
+      WHERE
+        { ?var2  wdt:P50  ?var1 }
+    }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,it""
+      }
+    FILTER ( ?var2 != ( ( wdt:P279 / wdt:P31 ) * wde:Q7725634 ) )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1  wdt:P106   <https://query.wikidata.org/bigdata/namespace/wdq/A> ;
+           wdt:P2048  ?var2
+    FILTER ( ?var2 > ( 2 * 100 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2Label ?var3 ?var3Label ?var4
+WHERE
+  { BIND(8.0 AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var6 .
+    ?var3  wdt:P19               wde:Q36 ;
+           wdt:P20               ?var7 .
+    ?var7  wdt:P361              ?var1 .
+    ?var6  wikibase:quantityAmount  ?var4 ;
+           wikibase:quantityUnit  ?var8
+    FILTER ( ( ( ( ?var4 >= ( ?var5 * 1000 ) ) && ( ?var8 = wde:Q11573 ) ) || ( ( ?var4 >= ( ?var5 * 3281 ) ) && ( ?var8 = wde:Q3710 ) ) ) || ( ( ?var4 >= ?var5 ) && ( ?var8 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var9
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { { SELECT  ?var1 (COUNT(?var3) AS ?var2)
+      WHERE
+        { ?var3  wdt:P31   wde:Q5 ;
+                 wdt:P21   wde:Q6581072 ;
+                 wdt:P19   ?var4 ;
+                 wdt:P735  ?var1
+          FILTER ( ( ?var4 = ( wdt:P131 * wde:Q1439 ) ) || ( ?var4 = ( wdt:P131 * wde:Q173 ) ) )
+        }
+      GROUP BY ?var1
+    }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+ORDER BY DESC(?var2)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31    wde:Q5 ;
+           wdt:P106   wde:Q170790 ;
+           wdt:P570   ?var3 ;
+           wdt:P1412  wde:Q1860
+    FILTER ( ( ?var4 > ( 366 * 50 ) ) && ( ?var4 < ( 366 * 65 ) ) )
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""ja"" )
+      }
+  }
+LIMIT   200
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var1, ""wd:Q668"") )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2 ;
+           wdt:P1476  ?var3
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var3, ""In"") )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  frbr: <http://purl.org/vocab/frbr/core#>
+PREFIX  pos:  <http://www.w3.org/2003/01/geo/wgs84_pos#>
+PREFIX  foaf: <http://xmlns.com/foaf/0.1/>
+
+SELECT  ?var1 (( ( ( 50.9341 - xsd:float(?var2) ) * ( 50.9341 - xsd:float(?var2) ) ) + ( ( ( 6.93549 - xsd:float(?var3) ) * ( 6.93549 - xsd:float(?var3) ) ) * ( 0.831939969105 - ( 0.00853595 * xsd:float(?var2) ) ) ) ) AS ?var4)
+WHERE
+  { <http://lobid.org/resource/HT000543651>
+              frbr:exemplar  ?var5 .
+    ?var5     frbr:owner     ?var1 .
+    ?var1     pos:location   ?var6 .
+    ?var6     pos:lat        ?var2 ;
+              pos:long       ?var3 .
+    ?var7     foaf:name      ?var8
+    FILTER ( ( ( ( 50.9341 - xsd:float(?var2) ) * ( 50.9341 - xsd:float(?var2) ) ) + ( ( ( 6.93549 - xsd:float(?var3) ) * ( 6.93549 - xsd:float(?var3) ) ) * ( 0.831939969105 - ( 0.00853595 * xsd:float(?var2) ) ) ) ) < 0.0020219493461806057363177376485694 )
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2 ;
+           wdt:P2561  ?var3
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var3, ""In.*"") )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2 ;
+           wdt:P1448  ?var3
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var3, ""In"") )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2 ;
+           wdt:P1448  ?var3
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3 (( ?var3 - ?var2 ) AS ?var4)
+WHERE
+  { VALUES ?var5 { 9 10 11 }
+    VALUES ?var6 { 9 10 11 }
+    ?var1  wdt:P569  _:b0 ;
+           wdt:P570  _:b1 .
+    ?var1 <http://www.wikidata.org/prop/P569>/<http://www.wikidata.org/prop/statement/value/P569> _:b2 .
+    _:b2  wikibase:timeValue    ?var2 ;
+          wikibase:timePrecision  ?var5 .
+    ?var1 <http://www.wikidata.org/prop/P570>/<http://www.wikidata.org/prop/statement/value/P570> _:b3 .
+    _:b3  wikibase:timeValue    ?var3 ;
+          wikibase:timePrecision  ?var6
+    FILTER ( ( ?var3 < ?var2 ) || ( ( ?var3 - ?var2 ) > ( 130 * 365 ) ) )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 12 )
+    FILTER ( month(?var4) = 10 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 31 )
+    FILTER ( month(?var4) = 8 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 19 )
+    FILTER ( month(?var4) = 9 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 1 )
+    FILTER ( month(?var4) = 12 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 (AVG(?var2) AS ?var3) ?var4Label
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+          ?var5  wdt:P136  ?var4
+        }
+      GROUP BY ?var4
+      ORDER BY DESC(COUNT(DISTINCT ?var5))
+      LIMIT   25
+    }
+    BIND(str(year(?var6)) AS ?var1)
+    BIND(( ?var7 / 60 ) AS ?var2)
+    ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+    ?var5  wdt:P577  ?var6 .
+    ?var5 (<http://www.wikidata.org/prop/P2047>/<http://www.wikidata.org/prop/statement/value-normalized/P2047>)/wikibase:quantityAmount ?var7 .
+    ?var5  wdt:P136  ?var4
+    FILTER ( ?var2 < ( 60 * 24 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+  }
+GROUP BY ?var1 ?var4Label
+HAVING ( COUNT(DISTINCT ?var5) >= 10 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 (AVG(?var2) AS ?var3) ?var4Label
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+          ?var5  wdt:P136  ?var4
+        }
+      GROUP BY ?var4
+      ORDER BY DESC(COUNT(DISTINCT ?var5))
+      LIMIT   25
+    }
+    BIND(str(year(?var6)) AS ?var1)
+    BIND(( ?var7 / 60 ) AS ?var2)
+    ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+    ?var5  wdt:P577  ?var6 .
+    ?var5 (<http://www.wikidata.org/prop/P2047>/<http://www.wikidata.org/prop/statement/value-normalized/P2047>)/wikibase:quantityAmount ?var7 .
+    ?var5  wdt:P136  ?var4
+    FILTER ( ?var2 < ( 60 * 24 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""cs,en""
+      }
+  }
+GROUP BY ?var1 ?var4Label
+HAVING ( COUNT(DISTINCT ?var5) >= 10 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P106  wde:Q3665646 .
+    ?var1 <http://www.wikidata.org/prop/P2048>/<http://www.wikidata.org/prop/statement/value/P2048> ?var4 .
+    ?var4  wikibase:quantityAmount  ?var2 ;
+           wikibase:quantityUnit  ?var5
+    FILTER ( ( ( ?var5 = wde:Q11573 ) && ( ?var2 < 1.9 ) ) || ( ( ?var5 = wde:Q371 ) && ( ?var2 < ( 190 * 0.3048 ) ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""fr,en""
+      }
+  }
+ORDER BY ASC(?var6)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P2048  ?var3 ;
+           wdt:P31    ?var2
+    FILTER ( ( ?var3 * 10000 ) != xsd:integer(( ?var3 * 10000 )) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""sv,en""
+      }
+  }
+ORDER BY DESC(?var3)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P3296         ?var2 ;
+           url:dateModified  ?var3
+    FILTER ( ( now() - ?var3 ) < ( 15 / ( 24 * 60 ) ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { BIND(-0.01 AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var6 .
+    ?var6  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var7
+    FILTER ( ( ( ( ?var3 < ( ?var5 * 1000 ) ) && ( ?var7 = wde:Q11573 ) ) || ( ( ?var3 < ( ?var5 * 3281 ) ) && ( ?var7 = wde:Q3710 ) ) ) || ( ( ?var3 < ?var5 ) && ( ?var7 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var2
+    OPTIONAL
+      { ?var1  wdt:P18  ?var4 }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""de""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var2Label ?var3
+WHERE
+  { BIND(8.0 AS ?var4)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var5 .
+    ?var5  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var6 .
+    ?var2  wdt:P19               wde:Q36 ;
+           wdt:P20               ?var1
+    FILTER ( ( ( ( ?var3 >= ( ?var4 * 1000 ) ) && ( ?var6 = wde:Q11573 ) ) || ( ( ?var3 >= ( ?var4 * 3281 ) ) && ( ?var6 = wde:Q3710 ) ) ) || ( ( ?var3 >= ?var4 ) && ( ?var6 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var7
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var4 (( ?var3 - ?var5 ) AS ?var6) (( ?var4 - ?var7 ) AS ?var8)
+WHERE
+  { { SELECT  ?var9 (AVG(?var3) AS ?var5) (AVG(?var4) AS ?var7) (( AVG(?var10) - ( AVG(?var3) * AVG(?var3) ) ) AS ?var11) (( AVG(?var12) - ( AVG(?var4) * AVG(?var4) ) ) AS ?var13)
+      WHERE
+        { VALUES ?var9 { wde:Q164098 wde:Q23814173 }
+          BIND(( ?var3 * ?var3 ) AS ?var10)
+          BIND(( ?var4 * ?var4 ) AS ?var12)
+          ?var1  wdt:P131              ?var9 ;
+                 <http://www.wikidata.org/prop/P625>  _:b0 .
+          _:b0   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+                 psv:P625              _:b1 .
+          _:b1   wikibase:geoLongitude  ?var3 ;
+                 wikibase:geoLatitude  ?var4
+        }
+      GROUP BY ?var9
+    }
+    VALUES ?var9 { wde:Q164098 wde:Q23814173 }
+    ?var1  wdt:P131              ?var9 ;
+           <http://www.wikidata.org/prop/P625>  _:b2 .
+    _:b2   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              _:b3 .
+    _:b3   wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+    FILTER ( ( ( ( ?var3 - ?var5 ) * ( ?var3 - ?var5 ) ) + ( ( ?var4 - ?var7 ) * ( ?var4 - ?var7 ) ) ) > ( ( ?var11 + ?var13 ) * 16 ) )
+  }
+"
+"PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var4 (( ?var3 - ?var5 ) AS ?var6) (( ?var4 - ?var7 ) AS ?var8)
+WHERE
+  { { SELECT  ?var9 (AVG(?var3) AS ?var5) (AVG(?var4) AS ?var7) (( AVG(?var10) - ( AVG(?var3) * AVG(?var3) ) ) AS ?var11) (( AVG(?var12) - ( AVG(?var4) * AVG(?var4) ) ) AS ?var13)
+      WHERE
+        { VALUES ?var9 { wde:Q164098 wde:Q73226 }
+          BIND(( ?var3 * ?var3 ) AS ?var10)
+          BIND(( ?var4 * ?var4 ) AS ?var12)
+          ?var1  wdt:P131              ?var9 ;
+                 <http://www.wikidata.org/prop/P625>  _:b0 .
+          _:b0   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+                 psv:P625              _:b1 .
+          _:b1   wikibase:geoLongitude  ?var3 ;
+                 wikibase:geoLatitude  ?var4
+        }
+      GROUP BY ?var9
+    }
+    VALUES ?var9 { wde:Q164098 wde:Q73226 }
+    ?var1  wdt:P131              ?var9 ;
+           <http://www.wikidata.org/prop/P625>  _:b2 .
+    _:b2   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              _:b3 .
+    _:b3   wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+    FILTER ( ( ( ( ?var3 - ?var5 ) * ( ?var3 - ?var5 ) ) + ( ( ?var4 - ?var7 ) * ( ?var4 - ?var7 ) ) ) < ( ( ?var11 + ?var13 ) / 4 ) )
+  }
+"
+"PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2Label ?var3
+WHERE
+  { ?var2  ?var4Label  ""string1""@en .
+    ?var1  wdt:P31     wde:Q571 ;
+           wdt:P50     ?var2
+    OPTIONAL
+      { ?var1  wdt:P577  ?var3
+        FILTER ( ?var5 > ( ( 31 * 12 ) * 19 ) )
+      }
+    BIND(( now() - ?var3 ) AS ?var5)
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+ORDER BY DESC(?var3)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label
+WHERE
+  { BIND(( year(now()) - year(?var2) ) AS ?var3)
+    BIND(( now() - ?var2 ) AS ?var4)
+    ?var1  wdt:P31   wde:Q5 ;
+           wdt:P106  wde:Q82955 ;
+           wdt:P27   wde:Q183 ;
+           wdt:P570  ?var2
+    FILTER ( ( ( 31 * 365 ) > ?var4 ) && ( ?var4 > ( 30 * 365 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""de,en,en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31    wde:Q5 ;
+           wdt:P106   wde:Q170790 ;
+           wdt:P570   ?var3 ;
+           wdt:P1412  wde:Q1860
+    FILTER ( ( ?var4 > ( 366 * 50 ) ) && ( ?var4 < ( 366 * 65 ) ) )
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""en"" )
+      }
+  }
+LIMIT   200
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31   wde:Q5 ;
+           wdt:P106  wde:Q170790 ;
+           wdt:P570  ?var3
+    FILTER ( ( ?var4 > ( 366 * 50 ) ) && ( ?var4 < ( 365 * 150 ) ) )
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""en"" )
+      }
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31   wde:Q5 ;
+           wdt:P106  wde:Q170790 ;
+           wdt:P570  ?var3
+    FILTER ( ?var4 > ( 365.25 * 70 ) )
+    ?var1  wdt:P166  ?var5
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""en"" )
+      }
+  }
+ORDER BY DESC(?var3)
+LIMIT   200
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31   wde:Q5 ;
+           wdt:P106  wde:Q170790 ;
+           wdt:P570  ?var3
+    FILTER ( ( ?var4 > ( 365.25 * 70 ) ) && ( ?var4 < ( 365.25 * 120 ) ) )
+    ?var1  wdt:P166  ?var5
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""en"" )
+      }
+  }
+ORDER BY DESC(?var3)
+LIMIT   200
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31   wde:Q5 ;
+           wdt:P106  wde:Q170790 ;
+           wdt:P570  ?var3
+    FILTER ( ?var4 > ( 365.25 * 50 ) )
+    ?var1  wdt:P166  ?var5
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""en"" )
+      }
+  }
+ORDER BY DESC(?var3)
+LIMIT   200
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P17  ?var3 .
+    ?var1 <http://www.wikidata.org/prop/P2046>/<http://www.wikidata.org/prop/statement/P2046> ?var4 .
+    ?var2  wdt:P17  ?var3 .
+    ?var2 <http://www.wikidata.org/prop/P2046>/<http://www.wikidata.org/prop/statement/P2046> ?var5
+    FILTER ( ( ?var4 * 100 ) = ?var5 )
+    FILTER ( ?var4 > 0 )
+    FILTER ( ?var1 != ?var2 )
+  }
+LIMIT   1
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 (AVG(?var2) AS ?var3) ?var4Label
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+          ?var5  wdt:P136  ?var4
+        }
+      GROUP BY ?var4
+      ORDER BY DESC(COUNT(DISTINCT ?var5))
+      LIMIT   25
+    }
+    BIND(str(year(?var6)) AS ?var1)
+    BIND(( ?var7 / 60 ) AS ?var2)
+    ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+    ?var5  wdt:P577  ?var6 .
+    ?var5 (<http://www.wikidata.org/prop/P2047>/<http://www.wikidata.org/prop/statement/value-normalized/P2047>)/wikibase:quantityAmount ?var7 .
+    ?var5  wdt:P136  ?var4
+    FILTER ( ?var2 < ( 60 * 24 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""sv,en""
+      }
+  }
+GROUP BY ?var1 ?var4Label
+HAVING ( COUNT(DISTINCT ?var5) >= 10 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 (AVG(?var2) AS ?var3) ?var4Label
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+          ?var5  wdt:P136  ?var4
+        }
+      GROUP BY ?var4
+      ORDER BY DESC(COUNT(DISTINCT ?var5))
+      LIMIT   25
+    }
+    BIND(str(year(?var6)) AS ?var1)
+    BIND(( ?var7 / 60 ) AS ?var2)
+    ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+    ?var5  wdt:P577  ?var6 .
+    ?var5 (<http://www.wikidata.org/prop/P2047>/<http://www.wikidata.org/prop/statement/value-normalized/P2047>)/wikibase:quantityAmount ?var7 .
+    ?var5  wdt:P136  ?var4
+    FILTER ( ?var2 < ( 60 * 24 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+GROUP BY ?var1 ?var4Label
+HAVING ( COUNT(DISTINCT ?var5) >= 10 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 28 )
+    FILTER ( month(?var4) = 12 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2Label ?var3
+WHERE
+  { ?var2  ?var4Label  ""string1""@en .
+    ?var1  wdt:P31     wde:Q571 ;
+           wdt:P50     ?var2
+    OPTIONAL
+      { ?var1  wdt:P577  ?var3 }
+    BIND(( now() - ?var3 ) AS ?var5)
+    FILTER ( ?var5 < ( ( 31 * 12 ) * 17 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+ORDER BY DESC(?var3)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(( now() - ?var3 ) AS ?var4)
+    ?var1  wdt:P31    wde:Q5 ;
+           wdt:P106   wde:Q170790 ;
+           wdt:P570   ?var3 ;
+           wdt:P1412  wde:Q1860
+    FILTER ( ( ?var4 > ( 366 * 70 ) ) && ( ?var4 < ( 366 * 85 ) ) )
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( lang(?var2) = ""ja"" )
+      }
+  }
+LIMIT   200
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var1Label, ""^I"") )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var1Label, ""In"") )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2
+    FILTER ( ?var2 >= ( ( 1000 * 1000 ) * 1000 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2 ;
+           wdt:P1705  ?var3
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) )
+  }
+"
+"PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var4 (( ?var3 - ?var5 ) AS ?var6) (( ?var4 - ?var7 ) AS ?var8)
+WHERE
+  { { SELECT  ?var9 (AVG(?var3) AS ?var5) (AVG(?var4) AS ?var7) (( AVG(?var10) - ( AVG(?var3) * AVG(?var3) ) ) AS ?var11) (( AVG(?var12) - ( AVG(?var4) * AVG(?var4) ) ) AS ?var13)
+      WHERE
+        { VALUES ?var9 { wde:Q164098 wde:Q23814173 }
+          BIND(( ?var3 * ?var3 ) AS ?var10)
+          BIND(( ?var4 * ?var4 ) AS ?var12)
+          ?var1  wdt:P131              ?var9 ;
+                 <http://www.wikidata.org/prop/P625>  _:b0 .
+          _:b0   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+                 psv:P625              _:b1 .
+          _:b1   wikibase:geoLongitude  ?var3 ;
+                 wikibase:geoLatitude  ?var4
+        }
+      GROUP BY ?var9
+    }
+    VALUES ?var9 { wde:Q164098 wde:Q23814173 }
+    ?var1  wdt:P131              ?var9 ;
+           <http://www.wikidata.org/prop/P625>  _:b2 .
+    _:b2   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              _:b3 .
+    _:b3   wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+    FILTER ( ( ( ( ?var3 - ?var5 ) * ( ?var3 - ?var5 ) ) + ( ( ?var4 - ?var7 ) * ( ?var4 - ?var7 ) ) ) < ( ( ?var11 + ?var13 ) / 4 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2 ;
+           wdt:P2561  ?var3
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && ( ?var1 = wde:Q668 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2 ;
+           wdt:P1705  ?var3
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var1Label, ""In"") )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var1Label, ""^I.*"") )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P17    ?var3 ;
+           wdt:P2046  ?var4 .
+    ?var2  wdt:P17    ?var3 ;
+           wdt:P2046  ?var5
+    FILTER ( ( ?var4 * 100 ) = ?var5 )
+    FILTER ( ?var4 > 0 )
+    FILTER ( ?var1 != ?var2 )
+  }
+LIMIT   1
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2 .
+    ?var1 (wdt:P2561)* ?var3
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2 ;
+           wdt:name   ?var3
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  wdt:P17  ?var4 .
+    ?var1 <http://www.wikidata.org/prop/P2046>/<http://www.wikidata.org/prop/statement/value/P2046> ?var3 .
+    ?var2  wdt:P17  ?var4 .
+    ?var2 <http://www.wikidata.org/prop/P2046>/<http://www.wikidata.org/prop/statement/value/P2046> ?var5
+    FILTER ( ( ?var3 * 100 ) = ?var5 )
+    FILTER ( ?var3 > 0 )
+    FILTER ( ?var1 != ?var2 )
+  }
+LIMIT   1
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2 ;
+           wdt:P1705  ?var3
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var3, ""In"") )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2 ;
+           wdt:P1559  ?var3
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var3, ""In"") )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { BIND(8000 AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var6 .
+    ?var6  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var7
+    FILTER ( ( ( ( ?var3 > ( ?var5 * 1000 ) ) && ( ?var7 = wde:Q11573 ) ) || ( ( ?var3 > ( ?var5 * 3281 ) ) && ( ?var7 = wde:Q3710 ) ) ) || ( ( ?var3 > ?var5 ) && ( ?var7 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var2
+    OPTIONAL
+      { ?var1  wdt:P18  ?var4 }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2Label
+WHERE
+  { ?var1  wdt:P19  _:b0 .
+    _:b0   wdt:P17  wde:Q36 .
+    ?var1  wdt:P20  ?var2 .
+    ?var2 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var3 .
+    ?var3  wikibase:quantityAmount  ?var4 ;
+           wikibase:quantityUnit  ?var5 .
+    ?var5 <http://www.wikidata.org/prop/P2370>/<http://www.wikidata.org/prop/statement/value/P2370> ?var6 .
+    ?var6  wikibase:quantityAmount  ?var7 ;
+           wikibase:quantityUnit  wde:Q11573
+    FILTER ( ( ( ( ?var4 > ( 8000 * 1000 ) ) && ( ?var5 = wde:Q11573 ) ) || ( ( ?var4 > ( 8000 * 3281 ) ) && ( ?var5 = wde:Q3710 ) ) ) || ( ( ?var4 > 8000 ) && ( ?var5 = wde:Q828224 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label
+WHERE
+  { BIND(8000 AS ?var2)
+    ?var1  wdt:P2044             ?var3 .
+    ?var3  wikibase:quantityAmount  ?var4 ;
+           wikibase:quantityUnit  ?var5
+    FILTER ( ( ( ( ?var4 < ( ?var2 * 1000 ) ) && ( ?var5 = wde:Q11573 ) ) || ( ( ?var4 < ( ?var2 * 3281 ) ) && ( ?var5 = wde:Q3710 ) ) ) || ( ( ?var4 < ?var2 ) && ( ?var5 = wde:Q828224 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var1Label, ""In.*"") )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  wdt:P17  ?var4 .
+    ?var1 <http://www.wikidata.org/prop/P2046>/<http://www.wikidata.org/prop/statement/P2046> ?var3 .
+    ?var2  wdt:P17  ?var4 .
+    ?var2 <http://www.wikidata.org/prop/P2046>/<http://www.wikidata.org/prop/statement/P2046> ?var5
+    FILTER ( ( ?var3 * 100 ) = ?var5 )
+    FILTER ( ?var3 > 0 )
+    FILTER ( ?var1 != ?var2 )
+  }
+LIMIT   1
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q6256 ;
+           wdt:P1082  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+    FILTER ( ( ?var2 >= ( ( 1000 * 1000 ) * 100 ) ) && regex(?var1Label, ""India"") )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < 0.01 )
+    ?var1  wdt:P17  wde:Q17
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 7 )
+    FILTER ( month(?var4) = 7 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < 0.01 )
+    ?var1  wdt:P17  wde:Q28
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { BIND(0.01 AS ?var3)
+    ?var1  wdt:P31               wde:Q83620 ;
+           wdt:P2043             ?var4 .
+    ?var4  wikibase:quantityAmount  ?var2 ;
+           wikibase:quantityUnit  ?var5
+    FILTER ( ( ( ( ?var2 < ( ?var3 * 1000 ) ) && ( ?var5 = wde:Q11573 ) ) || ( ( ?var2 < ( ?var3 * 3281 ) ) && ( ?var5 = wde:Q3710 ) ) ) || ( ( ?var2 < ?var3 ) && ( ?var5 = wde:Q828224 ) ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { BIND(0.01 AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var6 .
+    ?var6  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var7 .
+    ?var1  wdt:P625              ?var2
+    OPTIONAL
+      { ?var1  wdt:P18  ?var4 }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+    FILTER ( ( ( ( ?var3 < ( ?var5 * 1000 ) ) && ( ?var7 = wde:Q11573 ) ) || ( ( ?var3 < ( ?var5 * 3281 ) ) && ( ?var7 = wde:Q3710 ) ) ) || ( ( ?var3 < ?var5 ) && ( ?var7 = wde:Q828224 ) ) )
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 29 )
+    FILTER ( month(?var4) = 8 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P625>  ?var4 .
+    ?var4  <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              ?var5 .
+    ?var5  wikibase:geoLongitude  ?var6 ;
+           wikibase:geoLatitude  ?var7 ;
+           wikibase:geoPrecision  ?var3
+    FILTER ( ?var7 = ( round(( ?var7 * 60 )) / 60 ) )
+    FILTER ( ?var6 = ( round(( ?var6 * 60 )) / 60 ) )
+  }
+LIMIT   50
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 8 )
+    FILTER ( month(?var4) = 10 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2Label ?var3
+WHERE
+  { ?var1  wdt:P2048  ?var3 ;
+           wdt:P31    ?var2
+    FILTER ( ( ?var3 * 10000 ) != xsd:integer(( ?var3 * 10000 )) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+ORDER BY DESC(?var3)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { BIND(0.01 AS ?var3)
+    ?var1  wdt:P2044             ?var4 .
+    ?var4  wikibase:quantityAmount  ?var2 ;
+           wikibase:quantityUnit  ?var5
+    FILTER ( ( ( ( ?var2 < ( ?var3 * 1000 ) ) && ( ?var5 = wde:Q11573 ) ) || ( ( ?var2 < ( ?var3 * 3281 ) ) && ( ?var5 = wde:Q3710 ) ) ) || ( ( ?var2 < ?var3 ) && ( ?var5 = wde:Q828224 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { BIND(0.01 AS ?var3)
+    ?var1  <http://www.wikidata.org/prop/P2044>  ?var4 .
+    ?var4  wikibase:quantityAmount  ?var2 ;
+           wikibase:quantityUnit  ?var5
+    FILTER ( ( ( ( ?var2 < ( ?var3 * 1000 ) ) && ( ?var5 = wde:Q11573 ) ) || ( ( ?var2 < ( ?var3 * 3281 ) ) && ( ?var5 = wde:Q3710 ) ) ) || ( ( ?var2 < ?var3 ) && ( ?var5 = wde:Q828224 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label
+WHERE
+  { BIND(8.0 AS ?var4)
+    ?var1  wdt:P19               ?var5 .
+    ?var6  wdt:P17               wde:Q36 .
+    ?var1  wdt:P19               ?var6 ;
+           wdt:P20               ?var2 .
+    ?var2  wdt:P2044             ?var3 .
+    ?var3  wikibase:quantityUnit  ?var7
+    FILTER ( ( ( ( ?var3 > ( ?var4 * 1000 ) ) && ( ?var7 = wde:Q11573 ) ) || ( ( ?var3 > ( ?var4 * 3281 ) ) && ( ?var7 = wde:Q3710 ) ) ) || ( ( ?var3 > ?var4 ) && ( ?var7 = wde:Q828224 ) ) )
+    FILTER ( ?var3 > 8000 )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { BIND(8000 AS ?var3)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var4 .
+    ?var4  wikibase:quantityAmount  ?var2 ;
+           wikibase:quantityUnit  ?var5
+    FILTER ( ( ( ( ?var2 > ( ?var3 * 1000 ) ) && ( ?var5 = wde:Q11573 ) ) || ( ( ?var2 > ( ?var3 * 3281 ) ) && ( ?var5 = wde:Q3710 ) ) ) || ( ( ?var2 > ?var3 ) && ( ?var5 = wde:Q828224 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1  wdt:P106   wde:Q3665646 ;
+           wdt:P2048  ?var2
+    FILTER ( ?var2 > ( 2 * 100 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1  wdt:P106   <https://query.wikidata.org/bigdata/namespace/wdq/A> ;
+           wdt:P2048  ?var2
+    FILTER ( ?var2 > ( 200 * 100 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 12 )
+    FILTER ( month(?var4) = 8 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < ( 1 / 100 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+  }
+LIMIT   40000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 11 )
+    FILTER ( month(?var4) = 10 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < 0.01 )
+    ?var1  wdt:P17  wde:Q27
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < 0.01 )
+    ?var1  wdt:P17  wde:Q16
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 21 )
+    FILTER ( month(?var4) = 8 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < ( 1 / 100 ) )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 5 )
+    FILTER ( month(?var4) = 9 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(0 AS ?var4)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var5 .
+    ?var5  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var6
+    FILTER ( ( ( ( ?var3 < ( ?var4 * 1000 ) ) && ( ?var6 = wde:Q11573 ) ) || ( ( ?var3 < ( ?var4 * 3281 ) ) && ( ?var6 = wde:Q3710 ) ) ) || ( ( ?var3 < ?var4 ) && ( ?var6 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var4 .
+    ?var4  wikibase:geoLongitude  ?var5 ;
+           wikibase:geoLatitude  ?var6
+    FILTER ( ?var6 = ( round(( ?var6 * 60 )) / 60 ) )
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 13 )
+    FILTER ( month(?var4) = 9 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 7 )
+    FILTER ( month(?var4) = 12 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 (AVG(?var2) AS ?var3) ?var4Label
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+          ?var5  wdt:P136  ?var4
+        }
+      GROUP BY ?var4
+      ORDER BY DESC(COUNT(DISTINCT ?var5))
+      LIMIT   25
+    }
+    BIND(str(year(?var6)) AS ?var1)
+    BIND(( ?var7 / 60 ) AS ?var2)
+    ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+    ?var5  wdt:P577  ?var6 .
+    ?var5 (<http://www.wikidata.org/prop/P2047>/<http://www.wikidata.org/prop/statement/value-normalized/P2047>)/wikibase:quantityAmount ?var7 .
+    ?var5  wdt:P136  ?var4
+    FILTER ( ?var2 < ( 60 * 24 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""zh,en""
+      }
+  }
+GROUP BY ?var1 ?var4Label
+HAVING ( COUNT(DISTINCT ?var5) >= 10 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 (AVG(?var2) AS ?var3) ?var4Label
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+          ?var5  wdt:P136  ?var4
+        }
+      GROUP BY ?var4
+      ORDER BY DESC(COUNT(DISTINCT ?var5))
+      LIMIT   25
+    }
+    BIND(str(year(?var6)) AS ?var1)
+    BIND(( ?var7 / 60 ) AS ?var2)
+    ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+    ?var5  wdt:P577  ?var6 .
+    ?var5 (<http://www.wikidata.org/prop/P2047>/<http://www.wikidata.org/prop/statement/value-normalized/P2047>)/wikibase:quantityAmount ?var7 .
+    ?var5  wdt:P136  ?var4
+    FILTER ( ?var2 < ( 60 * 24 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""lv,en""
+      }
+  }
+GROUP BY ?var1 ?var4Label
+HAVING ( COUNT(DISTINCT ?var5) >= 10 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 30 )
+    FILTER ( month(?var4) = 9 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var5
+    FILTER ( ?var5 = ( round(( ?var5 * 60 )) / 60 ) )
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+  }
+LIMIT   30000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P625>  ?var4 .
+    ?var4  <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              ?var5 .
+    ?var5  wikibase:geoLongitude  ?var6 ;
+           wikibase:geoLatitude  ?var7 ;
+           wikibase:geoPrecision  ?var3
+    FILTER ( ?var7 = ( round(( ?var7 * 60 )) / 60 ) )
+    FILTER ( ?var6 = ( round(( ?var6 * 60 )) / 60 ) )
+    FILTER ( ?var3 < ( 1 / 60 ) )
+  }
+LIMIT   1000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 21 )
+    FILTER ( month(?var4) = 9 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < ( 1 / 100 ) )
+  }
+LIMIT   10000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3
+WHERE
+  { ?var1  wdt:P31   wde:Q482994 ;
+           wdt:P577  ?var3 ;
+           wdt:P175  ?var2
+    FILTER ( ( ( month(?var3) = 1 ) && ( day(?var3) = 1 ) ) && ( ( year(?var3) - ( ( year(?var3) / 10 ) * 10 ) ) = 8 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/P625>/<http://www.wikidata.org/prop/statement/value/P625> ?var3 .
+    ?var3  wikibase:geoLongitude  ?var4 ;
+           wikibase:geoPrecision  ?var2
+    FILTER ( ?var4 = ( round(( ?var4 * 60 )) / 60 ) )
+    FILTER ( ?var2 < ( 1 / 100 ) )
+  }
+LIMIT   1000
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 20 )
+    FILTER ( month(?var4) = 7 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 (AVG(?var2) AS ?var3) ?var4Label
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+          ?var5  wdt:P136  ?var4
+        }
+      GROUP BY ?var4
+      ORDER BY DESC(COUNT(DISTINCT ?var5))
+      LIMIT   25
+    }
+    BIND(str(year(?var6)) AS ?var1)
+    BIND(( ?var7 / 60 ) AS ?var2)
+    ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+    ?var5  wdt:P577  ?var6 .
+    ?var5 (<http://www.wikidata.org/prop/P2047>/<http://www.wikidata.org/prop/statement/value-normalized/P2047>)/wikibase:quantityAmount ?var7 .
+    ?var5  wdt:P136  ?var4
+    FILTER ( ?var2 < ( 60 * 24 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+GROUP BY ?var1 ?var4Label
+HAVING ( COUNT(DISTINCT ?var5) >= 10 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 24 )
+    FILTER ( month(?var4) = 12 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 14 )
+    FILTER ( month(?var4) = 12 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1Label ?var2Label ?var3Label ?var3
+WHERE
+  { BIND(wde:Q243 AS ?var1)
+    ?var1  wdt:P17   ?var2 ;
+           wdt:P131  ?var3 .
+    ?var3  wdt:P31   ?var4 ;
+           wdt:P131  ?var5 .
+    ?var5  wdt:P31   ?var6
+    FILTER ( ( 0 <= ?var7 ) || ( ?var7 < ( ( 31 * 12 ) * 80 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+ORDER BY DESC(?var8)
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 (AVG(?var2) AS ?var3) ?var4Label
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+          ?var5  wdt:P136  ?var4
+        }
+      GROUP BY ?var4
+      ORDER BY DESC(COUNT(DISTINCT ?var5))
+      LIMIT   25
+    }
+    BIND(str(year(?var6)) AS ?var1)
+    BIND(( ?var7 / 60 ) AS ?var2)
+    ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+    ?var5  wdt:P577  ?var6 .
+    ?var5 (<http://www.wikidata.org/prop/P2047>/<http://www.wikidata.org/prop/statement/value-normalized/P2047>)/wikibase:quantityAmount ?var7 .
+    ?var5  wdt:P136  ?var4
+    FILTER ( ?var2 < ( 60 * 24 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""[AUTO_LANGUAGE],en""
+      }
+  }
+GROUP BY ?var1 ?var4Label
+HAVING ( COUNT(DISTINCT ?var5) >= 10 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 (AVG(?var2) AS ?var3) ?var4Label
+WHERE
+  { { SELECT  ?var4
+      WHERE
+        { ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+          ?var5  wdt:P136  ?var4
+        }
+      GROUP BY ?var4
+      ORDER BY DESC(COUNT(DISTINCT ?var5))
+      LIMIT   25
+    }
+    BIND(str(year(?var6)) AS ?var1)
+    BIND(( ?var7 / 60 ) AS ?var2)
+    ?var5 wdt:P31/(wdt:P279)* wde:Q11424 .
+    ?var5  wdt:P577  ?var6 .
+    ?var5 (<http://www.wikidata.org/prop/P2047>/<http://www.wikidata.org/prop/statement/value-normalized/P2047>)/wikibase:quantityAmount ?var7 .
+    ?var5  wdt:P136  ?var4
+    FILTER ( ?var2 < ( 60 * 24 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""de,en""
+      }
+  }
+GROUP BY ?var1 ?var4Label
+HAVING ( COUNT(DISTINCT ?var5) >= 10 )
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 13 )
+    FILTER ( month(?var4) = 12 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { BIND(( ?var4 * 1000 ) AS ?var2)
+    BIND(xsd:integer(( ?var4 * 1000 )) AS ?var3)
+    ?var1  wdt:P31    wde:Q11303 ;
+           wdt:P2048  ?var4
+    FILTER ( ( ?var4 * 1000 ) != xsd:integer(( ?var4 * 1000 )) )
+  }
+ORDER BY DESC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2Label
+WHERE
+  { ?var1  wdt:P19  _:b0 .
+    _:b0   wdt:P17  wde:Q36 .
+    ?var1  wdt:P20  ?var2 .
+    ?var2 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var3 .
+    ?var3  wikibase:quantityAmount  ?var4 ;
+           wikibase:quantityUnit  ?var5 .
+    ?var5 <http://www.wikidata.org/prop/P2370>/<http://www.wikidata.org/prop/statement/value/P2370> ?var6 .
+    ?var6  wikibase:quantityAmount  ?var7 ;
+           wikibase:quantityUnit  wde:Q11573
+    FILTER ( ( ?var4 * ?var7 ) > 8000 )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label ?var4Label
+WHERE
+  { BIND(8.0 AS ?var5)
+    ?var1  wdt:P19  ?var6 .
+    ?var7  wdt:P17  wde:Q36 .
+    ?var1  wdt:P19  ?var7 ;
+           wdt:P20  ?var2 .
+    ?var2 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var8 .
+    ?var8  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var4
+    FILTER ( ( ( ( ?var3 > ( ?var5 * 1000 ) ) && ( ?var4 = wde:Q11573 ) ) || ( ( ?var3 > ( ?var5 * 3281 ) ) && ( ?var4 = wde:Q3710 ) ) ) || ( ( ?var3 > ?var5 ) && ( ?var4 = wde:Q828224 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label ?var4Label
+WHERE
+  { BIND(8.0 AS ?var5)
+    ?var1  wdt:P19  ?var6 .
+    ?var7  wdt:P17  wde:Q36 .
+    ?var1  wdt:P19  ?var7 ;
+           wdt:P20  ?var2 .
+    ?var2 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var8 .
+    ?var8  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var4
+    FILTER ( ( ( ( ?var3 > ( ?var5 * 1000 ) ) && ( ?var4 = wde:Q11573 ) ) || ( ( ?var3 > ( ?var5 * 3281 ) ) && ( ?var4 = wde:Q3710 ) ) ) || ( ( ?var3 > ?var5 ) && ( ?var4 = wde:Q828224 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label ?var4Label ?var5Label
+WHERE
+  { BIND(8.0 AS ?var6)
+    ?var1  wdt:P569  ?var5 ;
+           wdt:P19   ?var7 .
+    ?var8  wdt:P17   wde:Q36 .
+    ?var1  wdt:P19   ?var8 ;
+           wdt:P20   ?var2 .
+    ?var2 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var9 .
+    ?var9  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var4
+    FILTER ( ( ( ( ?var3 > ( ?var6 * 1000 ) ) && ( ?var4 = wde:Q11573 ) ) || ( ( ?var3 > ( ?var6 * 3281 ) ) && ( ?var4 = wde:Q3710 ) ) ) || ( ( ?var3 > ?var6 ) && ( ?var4 = wde:Q828224 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+"
+"PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var4 (( ?var3 - ?var5 ) AS ?var6) (( ?var4 - ?var7 ) AS ?var8)
+WHERE
+  { { SELECT  ?var9 (AVG(?var3) AS ?var5) (AVG(?var4) AS ?var7) (( AVG(?var10) - ( AVG(?var3) * AVG(?var3) ) ) AS ?var11) (( AVG(?var12) - ( AVG(?var4) * AVG(?var4) ) ) AS ?var13)
+      WHERE
+        { VALUES ?var9 { wde:Q164098 wde:Q73226 }
+          BIND(( ?var3 * ?var3 ) AS ?var10)
+          BIND(( ?var4 * ?var4 ) AS ?var12)
+          ?var1  wdt:P131              ?var9 ;
+                 <http://www.wikidata.org/prop/P625>  _:b0 .
+          _:b0   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+                 psv:P625              _:b1 .
+          _:b1   wikibase:geoLongitude  ?var3 ;
+                 wikibase:geoLatitude  ?var4
+        }
+      GROUP BY ?var9
+    }
+    VALUES ?var9 { wde:Q164098 wde:Q73226 }
+    ?var1  wdt:P131              ?var9 ;
+           <http://www.wikidata.org/prop/P625>  _:b2 .
+    _:b2   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              _:b3 .
+    _:b3   wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+    FILTER ( ( ( ( ?var3 - ?var5 ) * ( ?var3 - ?var5 ) ) + ( ( ?var4 - ?var7 ) * ( ?var4 - ?var7 ) ) ) > ( ?var11 + ?var13 ) )
+  }
+"
+"PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var4 (( ?var3 - ?var5 ) AS ?var6) (( ?var4 - ?var7 ) AS ?var8)
+WHERE
+  { { SELECT  ?var9 (AVG(?var3) AS ?var5) (AVG(?var4) AS ?var7) (( AVG(?var10) - ( AVG(?var3) * AVG(?var3) ) ) AS ?var11) (( AVG(?var12) - ( AVG(?var4) * AVG(?var4) ) ) AS ?var13)
+      WHERE
+        { VALUES ?var9 { wde:Q164098 wde:Q23814173 }
+          BIND(( ?var3 * ?var3 ) AS ?var10)
+          BIND(( ?var4 * ?var4 ) AS ?var12)
+          ?var1  wdt:P131              ?var9 ;
+                 <http://www.wikidata.org/prop/P625>  _:b0 .
+          _:b0   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+                 psv:P625              _:b1 .
+          _:b1   wikibase:geoLongitude  ?var3 ;
+                 wikibase:geoLatitude  ?var4
+        }
+      GROUP BY ?var9
+    }
+    VALUES ?var9 { wde:Q164098 wde:Q23814173 }
+    ?var1  wdt:P131              ?var9 ;
+           <http://www.wikidata.org/prop/P625>  _:b2 .
+    _:b2   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              _:b3 .
+    _:b3   wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+    FILTER ( ( ( ( ?var3 - ?var5 ) * ( ?var3 - ?var5 ) ) + ( ( ?var4 - ?var7 ) * ( ?var4 - ?var7 ) ) ) > ( ( ?var11 + ?var13 ) / 4 ) )
+  }
+"
+"PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var4 (( ?var3 - ?var5 ) AS ?var6) (( ?var4 - ?var7 ) AS ?var8)
+WHERE
+  { { SELECT  ?var9 (AVG(?var3) AS ?var5) (AVG(?var4) AS ?var7) (( AVG(?var10) - ( AVG(?var3) * AVG(?var3) ) ) AS ?var11) (( AVG(?var12) - ( AVG(?var4) * AVG(?var4) ) ) AS ?var13)
+      WHERE
+        { VALUES ?var9 { wde:Q164098 wde:Q23814173 }
+          BIND(( ?var3 * ?var3 ) AS ?var10)
+          BIND(( ?var4 * ?var4 ) AS ?var12)
+          ?var1  wdt:P131              ?var9 ;
+                 <http://www.wikidata.org/prop/P625>  _:b0 .
+          _:b0   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+                 psv:P625              _:b1 .
+          _:b1   wikibase:geoLongitude  ?var3 ;
+                 wikibase:geoLatitude  ?var4
+        }
+      GROUP BY ?var9
+    }
+    VALUES ?var9 { wde:Q164098 wde:Q23814173 }
+    ?var1  wdt:P131              ?var9 ;
+           <http://www.wikidata.org/prop/P625>  _:b2 .
+    _:b2   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              _:b3 .
+    _:b3   wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+    FILTER ( ( ( ( ?var3 - ?var5 ) * ( ?var3 - ?var5 ) ) + ( ( ?var4 - ?var7 ) * ( ?var4 - ?var7 ) ) ) > ( ( ?var11 + ?var13 ) * 8 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31  wde:Q11303
+    FILTER ( ( ?var2 * 1000 ) != xsd:integer(( ?var2 * 1000 )) )
+  }
+ORDER BY DESC(?var2)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(concat(?var2, ?var3) AS ?var4)
+    BIND(strlen(?var4) AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)* wde:Q484652 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var2 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var3
+    FILTER ( ( lang(?var2) = ""en"" ) && ( lang(?var3) = ""fr"" ) )
+    FILTER regex(?var4, ""string1"")
+    FILTER regex(?var4, ""string2"")
+    FILTER ( ( xsd:integer(( ?var5 / 2 )) * 2 ) = ?var5 )
+  }
+ORDER BY ASC(xsd:integer(substr(str(?var1), ( strlen(str(wde:)) + 2 ))))
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P2048  ?var3 ;
+           wdt:P31    ?var2
+    FILTER ( ( ?var3 * 10000 ) != xsd:integer(( ?var3 * 10000 )) )
+  }
+ORDER BY DESC(?var3)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31    wde:Q11303 ;
+           wdt:P2048  ?var2
+    FILTER ( ( ?var2 * 1000 ) != xsd:integer(( ?var2 * 1000 )) )
+  }
+ORDER BY DESC(?var2)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 30 )
+    FILTER ( month(?var4) = 12 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 3 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(concat(?var2, ?var3) AS ?var4)
+    BIND(strlen(?var4) AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)* wde:Q484652 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var2 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var3
+    FILTER ( ( lang(?var2) = ""en"" ) && ( lang(?var3) = ""fr"" ) )
+    FILTER regex(?var2, ""string1"")
+    FILTER regex(?var3, ""string1"")
+    FILTER regex(?var4, ""string2"")
+    FILTER ( ( xsd:integer(( ?var5 / 2 )) * 2 ) = ?var5 )
+  }
+ORDER BY ASC(xsd:integer(substr(str(?var1), ( strlen(str(wde:)) + 2 ))))
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1  wdt:P106  wde:Q3665646 .
+    ?var1 <http://www.wikidata.org/prop/P2048>/<http://www.wikidata.org/prop/statement/value/P2048> ?var2 .
+    ?var2  wikibase:quantityAmount  ?var4 ;
+           wikibase:quantityUnit  ?var5
+    FILTER ( ( ?var6 < ( ?var7 * 1000 ) ) && ( ?var5 = wde:Q11573 ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""fr,en,es,fr,de""
+      }
+  }
+ORDER BY DESC(?var2)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(concat(?var2, ?var3) AS ?var4)
+    BIND(strlen(?var4) AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)* wde:Q484652 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var2 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var3
+    FILTER ( ( lang(?var2) = ""en"" ) && ( lang(?var3) = ""fr"" ) )
+    FILTER regex(?var4, ""string1"")
+    FILTER regex(?var4, ""string2"")
+    FILTER ( ( xsd:integer(( ?var5 / 2 )) * 2 ) = ?var5 )
+  }
+ORDER BY ASC(xsd:integer(substr(str(?var1), ( str(wde:) + 2 ))))
+"
+"PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var4 (( ?var3 - ?var5 ) AS ?var6) (( ?var4 - ?var7 ) AS ?var8)
+WHERE
+  { { SELECT  ?var9 (AVG(?var3) AS ?var5) (AVG(?var4) AS ?var7) (( AVG(?var10) - ( AVG(?var3) * AVG(?var3) ) ) AS ?var11) (( AVG(?var12) - ( AVG(?var4) * AVG(?var4) ) ) AS ?var13)
+      WHERE
+        { VALUES ?var9 { wde:Q164098 wde:Q23814173 }
+          BIND(( ?var3 * ?var3 ) AS ?var10)
+          BIND(( ?var4 * ?var4 ) AS ?var12)
+          ?var1  wdt:P131              ?var9 ;
+                 <http://www.wikidata.org/prop/P625>  _:b0 .
+          _:b0   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+                 psv:P625              _:b1 .
+          _:b1   wikibase:geoLongitude  ?var3 ;
+                 wikibase:geoLatitude  ?var4
+        }
+      GROUP BY ?var9
+    }
+    VALUES ?var9 { wde:Q164098 wde:Q23814173 }
+    ?var1  wdt:P131              ?var9 ;
+           <http://www.wikidata.org/prop/P625>  _:b2 .
+    _:b2   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              _:b3 .
+    _:b3   wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+    FILTER ( ( ( ( ?var3 - ?var5 ) * ( ?var3 - ?var5 ) ) + ( ( ?var4 - ?var7 ) * ( ?var4 - ?var7 ) ) ) > ( ( ?var11 + ?var13 ) * 4 ) )
+  }
+"
+"PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var4 (( ?var3 - ?var5 ) AS ?var6) (( ?var4 - ?var7 ) AS ?var8)
+WHERE
+  { { SELECT  ?var9 (AVG(?var3) AS ?var5) (AVG(?var4) AS ?var7) (( AVG(?var10) - ( AVG(?var3) * AVG(?var3) ) ) AS ?var11) (( AVG(?var12) - ( AVG(?var4) * AVG(?var4) ) ) AS ?var13)
+      WHERE
+        { VALUES ?var9 { wde:Q164098 wde:Q73226 }
+          BIND(( ?var3 * ?var3 ) AS ?var10)
+          BIND(( ?var4 * ?var4 ) AS ?var12)
+          ?var1  wdt:P131              ?var9 ;
+                 <http://www.wikidata.org/prop/P625>  _:b0 .
+          _:b0   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+                 psv:P625              _:b1 .
+          _:b1   wikibase:geoLongitude  ?var3 ;
+                 wikibase:geoLatitude  ?var4
+        }
+      GROUP BY ?var9
+    }
+    VALUES ?var9 { wde:Q164098 wde:Q73226 }
+    ?var1  wdt:P131              ?var9 ;
+           <http://www.wikidata.org/prop/P625>  _:b2 .
+    _:b2   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              _:b3 .
+    _:b3   wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+    FILTER ( ( ( ( ?var3 - ?var5 ) * ( ?var3 - ?var5 ) ) + ( ( ?var4 - ?var7 ) * ( ?var4 - ?var7 ) ) ) < ( ?var11 + ?var13 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(concat(?var2, ?var3) AS ?var4)
+    BIND(strlen(?var4) AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)* wde:Q484652 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var2 .
+    ?var1 <http://www.w3.org/2000/01/rdf-schema#label>|<http://www.w3.org/2004/02/skos/core#altLabel> ?var3
+    FILTER ( ( lang(?var2) = ""en"" ) && ( lang(?var3) = ""fr"" ) )
+    FILTER regex(?var4, ""string1"")
+    FILTER regex(?var4, ""string2"")
+    FILTER ( ( xsd:integer(( ?var5 / 2 )) * 2 ) = ?var5 )
+  }
+ORDER BY ASC(?var1)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2Label ?var3 ?var4
+WHERE
+  { ?var1  wdt:P2048  ?var3
+    OPTIONAL
+      { ?var1  wdt:P2049  ?var4 }
+    ?var1  wdt:P31  ?var2
+    FILTER ( ( ?var3 * 100000 ) != xsd:integer(( ?var3 * 100000 )) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+ORDER BY DESC(?var3)
+"
+"PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var4 (( ?var3 - ?var5 ) AS ?var6) (( ?var4 - ?var7 ) AS ?var8)
+WHERE
+  { { SELECT  ?var9 (AVG(?var3) AS ?var5) (AVG(?var4) AS ?var7) (( AVG(?var10) - ( AVG(?var3) * AVG(?var3) ) ) AS ?var11) (( AVG(?var12) - ( AVG(?var4) * AVG(?var4) ) ) AS ?var13)
+      WHERE
+        { VALUES ?var9 { wde:Q164098 }
+          BIND(( ?var3 * ?var3 ) AS ?var10)
+          BIND(( ?var4 * ?var4 ) AS ?var12)
+          ?var1  wdt:P131              ?var9 ;
+                 <http://www.wikidata.org/prop/P625>  _:b0 .
+          _:b0   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+                 psv:P625              _:b1 .
+          _:b1   wikibase:geoLongitude  ?var3 ;
+                 wikibase:geoLatitude  ?var4
+        }
+      GROUP BY ?var9
+    }
+    VALUES ?var9 { wde:Q164098 }
+    ?var1  wdt:P131              ?var9 ;
+           <http://www.wikidata.org/prop/P625>  _:b2 .
+    _:b2   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              _:b3 .
+    _:b3   wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+    FILTER ( ( ( ( ?var3 - ?var5 ) * ( ?var3 - ?var5 ) ) + ( ( ?var4 - ?var7 ) * ( ?var4 - ?var7 ) ) ) < ( ( ?var11 + ?var13 ) / 4 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label ?var3 ?var4
+WHERE
+  { ?var1  wdt:P19  ?var5 .
+    ?var6  wdt:P17  wde:Q36 .
+    ?var1  wdt:P19  ?var6 ;
+           wdt:P20  ?var2 .
+    ?var2 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var7 .
+    ?var7  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var4
+    FILTER ( ( ( ( ?var3 > ( ?var8 * 1000 ) ) && ( ?var4 = wde:Q11573 ) ) || ( ( ?var3 > ( ?var8 * 3281 ) ) && ( ?var4 = wde:Q3710 ) ) ) || ( ( ?var3 > ?var8 ) && ( ?var4 = wde:Q828224 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { BIND(8.0 AS ?var4)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var5 .
+    ?var5  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var6
+    FILTER ( ( ( ( ?var3 >= ( ?var4 * 1000 ) ) && ( ?var6 = wde:Q11573 ) ) || ( ( ?var3 >= ( ?var4 * 3281 ) ) && ( ?var6 = wde:Q3710 ) ) ) || ( ( ?var3 >= ?var4 ) && ( ?var6 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label ?var3 ?var4
+WHERE
+  { BIND(8.0 AS ?var5)
+    ?var1  wdt:P19  ?var6 .
+    ?var7  wdt:P17  wde:Q36 .
+    ?var1  wdt:P19  ?var7 ;
+           wdt:P20  ?var2 .
+    ?var2 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var8 .
+    ?var8  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var4
+    FILTER ( ( ( ( ?var3 > ( ?var5 * 1000 ) ) && ( ?var4 = wde:Q11573 ) ) || ( ( ?var3 > ( ?var5 * 3281 ) ) && ( ?var4 = wde:Q3710 ) ) ) || ( ( ?var3 > ?var5 ) && ( ?var4 = wde:Q828224 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label
+WHERE
+  { BIND(0.0 AS ?var4)
+    ?var1  wdt:P19    ?var5 .
+    ?var6  wdt:P17    wde:Q36 .
+    ?var1  wdt:P19    ?var6 ;
+           wdt:P20    ?var2 .
+    ?var2  wdt:P2044  ?var3
+    FILTER ( ( ( ( ?var3 > ( ?var4 * 1000 ) ) && ( ?var7 = wde:Q11573 ) ) || ( ( ?var3 > ( ?var4 * 3281 ) ) && ( ?var7 = wde:Q3710 ) ) ) || ( ( ?var3 > ?var4 ) && ( ?var7 = wde:Q828224 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var4 (( ?var3 - ?var5 ) AS ?var6) (( ?var4 - ?var7 ) AS ?var8)
+WHERE
+  { { SELECT  ?var9 (AVG(?var3) AS ?var5) (AVG(?var4) AS ?var7) (( AVG(?var10) - ( AVG(?var3) * AVG(?var3) ) ) AS ?var11) (( AVG(?var12) - ( AVG(?var4) * AVG(?var4) ) ) AS ?var13)
+      WHERE
+        { VALUES ?var9 { wde:Q164098 wde:Q10014 }
+          BIND(( ?var3 * ?var3 ) AS ?var10)
+          BIND(( ?var4 * ?var4 ) AS ?var12)
+          ?var1  wdt:P131              ?var9 ;
+                 <http://www.wikidata.org/prop/P625>  _:b0 .
+          _:b0   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+                 psv:P625              _:b1 .
+          _:b1   wikibase:geoLongitude  ?var3 ;
+                 wikibase:geoLatitude  ?var4
+        }
+      GROUP BY ?var9
+    }
+    VALUES ?var9 { wde:Q164098 wde:Q10014 }
+    ?var1  wdt:P131              ?var9 ;
+           <http://www.wikidata.org/prop/P625>  _:b2 .
+    _:b2   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              _:b3 .
+    _:b3   wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+    FILTER ( ( ( ( ?var3 - ?var5 ) * ( ?var3 - ?var5 ) ) + ( ( ?var4 - ?var7 ) * ( ?var4 - ?var7 ) ) ) < ( ( ?var11 + ?var13 ) / 4 ) )
+  }
+"
+"PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var4 (( ?var3 - ?var5 ) AS ?var6) (( ?var4 - ?var7 ) AS ?var8)
+WHERE
+  { { SELECT  ?var9 (AVG(?var3) AS ?var5) (AVG(?var4) AS ?var7) (( AVG(?var10) - ( AVG(?var3) * AVG(?var3) ) ) AS ?var11) (( AVG(?var12) - ( AVG(?var4) * AVG(?var4) ) ) AS ?var13)
+      WHERE
+        { VALUES ?var9 { wde:Q164098 wde:Q73226 }
+          BIND(( ?var3 * ?var3 ) AS ?var10)
+          BIND(( ?var4 * ?var4 ) AS ?var12)
+          ?var1  wdt:P131              ?var9 ;
+                 <http://www.wikidata.org/prop/P625>  _:b0 .
+          _:b0   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+                 psv:P625              _:b1 .
+          _:b1   wikibase:geoLongitude  ?var3 ;
+                 wikibase:geoLatitude  ?var4
+        }
+      GROUP BY ?var9
+    }
+    VALUES ?var9 { wde:Q164098 wde:Q73226 }
+    ?var1  wdt:P131              ?var9 ;
+           <http://www.wikidata.org/prop/P625>  _:b2 .
+    _:b2   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              _:b3 .
+    _:b3   wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+    FILTER ( ( ( ( ?var3 - ?var5 ) * ( ?var3 - ?var5 ) ) + ( ( ?var4 - ?var7 ) * ( ?var4 - ?var7 ) ) ) < ( ( ?var11 + ?var13 ) / 2 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { BIND(8.0 AS ?var4)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var5 .
+    ?var5  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var6
+    FILTER ( ( ( ( ?var3 >= ( ?var4 * 1000 ) ) && ( ?var6 = wde:Q11573 ) ) || ( ( ?var3 >= ( ?var4 * 3281 ) ) && ( ?var6 = wde:Q3710 ) ) ) || ( ( ?var3 >= ?var4 ) && ( ?var6 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  url:  <http://schema.org/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3Label ?var4 ?var5
+WHERE
+  { <http://www.bigdata.com/queryHints#Query>
+              <http://www.bigdata.com/queryHints#optimizer>  ""None"" .
+    ?var6     wikibase:timePrecision  11 ;
+              wikibase:timeValue    ?var4
+    FILTER ( day(?var4) = 29 )
+    FILTER ( month(?var4) = 2 )
+    FILTER ( ( year(?var4) - ( 5 * floor(( year(?var4) / 5 )) ) ) = 0 )
+    ?var7  ?var8      ?var6 .
+    ?var1  ?var2      ?var7 .
+    ?var5  url:about  ?var1
+    FILTER regex(str(?var5), ""string1"", ""i"")
+    ?var7  wikibase:rank   ?var9 .
+    ?var3  wikibase:claim  ?var2
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""pl,en""
+      }
+  }
+ORDER BY ASC(?var4)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1Label ?var2Label ?var3Label
+WHERE
+  { BIND(8.0 AS ?var4)
+    ?var1  wdt:P19    ?var5 .
+    ?var6  wdt:P17    wde:Q36 .
+    ?var1  wdt:P19    ?var6 ;
+           wdt:P20    ?var2 .
+    ?var2  wdt:P2044  ?var3
+    FILTER ( ( ( ( ?var3 > ( ?var4 * 1000 ) ) && ( ?var7 = wde:Q11573 ) ) || ( ( ?var3 > ( ?var4 * 3281 ) ) && ( ?var7 = wde:Q3710 ) ) ) || ( ( ?var3 > ?var4 ) && ( ?var7 = wde:Q828224 ) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,en""
+      }
+  }
+LIMIT   10
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { BIND(-0.01 AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var6 .
+    ?var6  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var7
+    FILTER ( ( ( ( ?var3 < ( ?var5 * 1000 ) ) && ( ?var7 = wde:Q11573 ) ) || ( ( ?var3 < ( ?var5 * 3281 ) ) && ( ?var7 = wde:Q3710 ) ) ) || ( ( ?var3 < ?var5 ) && ( ?var7 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var2
+    OPTIONAL
+      { ?var1  wdt:P18  ?var4 }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+LIMIT   35
+"
+"PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label ?var3
+WHERE
+  { { SELECT  ?var1 (AVG(?var4) AS ?var5) (AVG(?var6) AS ?var7) (( AVG(?var8) - ( AVG(?var4) * AVG(?var4) ) ) AS ?var9) (( AVG(?var10) - ( AVG(?var6) * AVG(?var6) ) ) AS ?var11)
+      WHERE
+        { VALUES ?var1 { wde:Q164098 wde:Q23814173 }
+          BIND(( ?var4 * ?var4 ) AS ?var8)
+          BIND(( ?var6 * ?var6 ) AS ?var10)
+          ?var2  wdt:P131              ?var1 ;
+                 <http://www.wikidata.org/prop/P625>  _:b0 .
+          _:b0   <http://www.wikidata.org/prop/statement/P625>  ?var3 ;
+                 psv:P625              _:b1 .
+          _:b1   wikibase:geoLongitude  ?var4 ;
+                 wikibase:geoLatitude  ?var6
+        }
+      GROUP BY ?var1
+    }
+    VALUES ?var1 { wde:Q164098 wde:Q23814173 }
+    ?var2  wdt:P131              ?var1 ;
+           <http://www.wikidata.org/prop/P625>  _:b2 .
+    _:b2   <http://www.wikidata.org/prop/statement/P625>  ?var3 ;
+           psv:P625              _:b3 .
+    _:b3   wikibase:geoLongitude  ?var4 ;
+           wikibase:geoLatitude  ?var6
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+    FILTER ( ( ( ( ?var4 - ?var5 ) * ( ?var4 - ?var5 ) ) + ( ( ?var6 - ?var7 ) * ( ?var6 - ?var7 ) ) ) > ( ( ?var9 + ?var11 ) * 16 ) )
+  }
+"
+"PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3 ?var4 (( ?var3 - ?var5 ) AS ?var6) (( ?var4 - ?var7 ) AS ?var8)
+WHERE
+  { { SELECT  ?var9 (AVG(?var3) AS ?var5) (AVG(?var4) AS ?var7) (( AVG(?var10) - ( AVG(?var3) * AVG(?var3) ) ) AS ?var11) (( AVG(?var12) - ( AVG(?var4) * AVG(?var4) ) ) AS ?var13)
+      WHERE
+        { VALUES ?var9 { wde:Q164098 wde:Q23814173 }
+          BIND(( ?var3 * ?var3 ) AS ?var10)
+          BIND(( ?var4 * ?var4 ) AS ?var12)
+          ?var1  wdt:P131              ?var9 ;
+                 <http://www.wikidata.org/prop/P625>  _:b0 .
+          _:b0   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+                 psv:P625              _:b1 .
+          _:b1   wikibase:geoLongitude  ?var3 ;
+                 wikibase:geoLatitude  ?var4
+        }
+      GROUP BY ?var9
+    }
+    VALUES ?var9 { wde:Q164098 wde:Q23814173 }
+    ?var1  wdt:P131              ?var9 ;
+           <http://www.wikidata.org/prop/P625>  _:b2 .
+    _:b2   <http://www.wikidata.org/prop/statement/P625>  ?var2 ;
+           psv:P625              _:b3 .
+    _:b3   wikibase:geoLongitude  ?var3 ;
+           wikibase:geoLatitude  ?var4
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""nl,en""
+      }
+    FILTER ( ( ( ( ?var3 - ?var5 ) * ( ?var3 - ?var5 ) ) + ( ( ?var4 - ?var7 ) * ( ?var4 - ?var7 ) ) ) > ( ( ?var11 + ?var13 ) * 16 ) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { BIND(0.00 AS ?var5)
+    ?var1 <http://www.wikidata.org/prop/P2044>/<http://www.wikidata.org/prop/statement/value/P2044> ?var6 .
+    ?var6  wikibase:quantityAmount  ?var3 ;
+           wikibase:quantityUnit  ?var7
+    FILTER ( ( ( ( ?var3 < ( ?var5 * 1000 ) ) && ( ?var7 = wde:Q11573 ) ) || ( ( ?var3 < ( ?var5 * 3281 ) ) && ( ?var7 = wde:Q3710 ) ) ) || ( ( ?var3 < ?var5 ) && ( ?var7 = wde:Q828224 ) ) )
+    ?var1  wdt:P625  ?var2
+    OPTIONAL
+      { ?var1  wdt:P18  ?var4 }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+LIMIT   35
+"

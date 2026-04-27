@@ -1,0 +1,45 @@
+"text"
+"PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2 ?var3 ?var4 ?var5
+WHERE
+  { ?var1  wdt:P31           wde:Q5 ;
+           url:description   ?var3 ;
+           rdfs:label        ?var2 ;
+           url:dateModified  ?var5 .
+    ?var1 <http://www.wikidata.org/prop/P569>/<http://www.wikidata.org/prop/statement/value/P569> ?var6 .
+    ?var6  wikibase:timeValue  ?var4
+    FILTER ( lang(?var3) = ""fi"" )
+    FILTER ( lang(?var2) = ""fi"" )
+    FILTER ( hours(?var5) = 16 )
+  }
+LIMIT   10
+"
+"PREFIX  mo:   <http://purl.org/ontology/mo/>
+PREFIX  dct:  <http://purl.org/dc/terms/>
+PREFIX  c4dm: <http://purl.org/NET/c4dm/event.owl#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  foaf: <http://xmlns.com/foaf/0.1/>
+
+SELECT  ?var1 ?var2 ?var3 ?var4 ?var5 ?var6
+WHERE
+  { ?var1  c4dm:product  ?var7 ;
+           dct:date      ?var2 .
+    ?var7  c4dm:product  ?var5 ;
+           mo:performer  ?var3 .
+    ?var5  rdfs:label    ?var6 .
+    ?var3  foaf:name     ?var4
+    FILTER ( year(?var2) = 1990 )
+    FILTER ( month(?var2) = 03 )
+    FILTER ( day(?var2) = 18 )
+    FILTER ( hours(?var2) = 15 )
+  }
+ORDER BY DESC(?var2)
+LIMIT   100
+"

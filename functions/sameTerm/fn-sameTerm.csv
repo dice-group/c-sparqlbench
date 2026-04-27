@@ -1,0 +1,813 @@
+"text"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label ?var3
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P31>  ?var4 .
+    ?var4  <http://www.wikidata.org/prop/statement/P31>  wde:Q17362920
+      { ?var4 <http://www.wikidata.org/prop/qualifier/P642>|<http://www.wikidata.org/prop/qualifier/P460> ?var2 }
+    UNION
+      { ?var1 <http://www.wikidata.org/prop/direct/P460>|<http://www.wikidata.org/prop/direct/P2959> ?var2 }
+    ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var5
+    OPTIONAL
+      { ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var6 }
+    FILTER ( bound(?var6) && ( ! sameTerm(?var5, ?var6) ) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,es""
+      }
+  }
+"
+"PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label
+WHERE
+  { ?var1  rdfs:label  ?var3 ;
+           wdt:P31     wde:Q5398426
+    FILTER sameTerm(lcase(?var3), ""grimm"")
+    ?var2  wdt:P31   wde:Q21191270 ;
+           wdt:P179  ?var1
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1  wdt:P31    wde:Q21286738 ;
+           wdt:P2959  ?var2 .
+    ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var3
+    OPTIONAL
+      { ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var4
+        FILTER sameTerm(?var3, ?var4)
+      }
+    FILTER ( ! bound(?var4) )
+  }
+ORDER BY ASC(xsd:integer(strafter(str(?var1), ""Q"")))
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P31>  ?var3 .
+    ?var3  <http://www.wikidata.org/prop/statement/P31>  wde:Q17362920
+      { ?var3 <http://www.wikidata.org/prop/qualifier/P642>|<http://www.wikidata.org/prop/qualifier/P460> ?var2 }
+    UNION
+      { ?var1 <http://www.wikidata.org/prop/direct/P460>|<http://www.wikidata.org/prop/direct/P2959> ?var2 }
+    MINUS
+      { ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var4 .
+        ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var5
+        FILTER sameTerm(?var4, ?var5)
+      }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,es""
+      }
+  }
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { ?var1  wdt:P225  ?var2 ;
+           wdt:P850  ?var5 ;
+           wdt:P105  wde:Q7432 .
+    ?var1 wdt:P171/wdt:P225 ?var3 .
+    ?var1 wdt:P171/wdt:P105 ?var4
+    FILTER sameTerm(?var4, wde:Q35409)
+    MINUS
+      { SELECT  ?var1 ?var2 ?var3 ?var4
+        WHERE
+          { ?var1  wdt:P225  ?var2 ;
+                   wdt:P105  wde:Q7432 .
+            ?var1 wdt:P171/wdt:P225 ?var3 .
+            ?var1 wdt:P171/wdt:P105 ?var4 .
+            ?var1 (wdt:P171)* wde:Q808
+          }
+      }
+    FILTER bound(?var5)
+  }
+ORDER BY ASC(?var2)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label ?var3
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P31>  ?var4 .
+    ?var4  <http://www.wikidata.org/prop/statement/P31>  wde:Q17362920
+      { ?var4 <http://www.wikidata.org/prop/qualifier/P642>|<http://www.wikidata.org/prop/qualifier/P460> ?var2 }
+    UNION
+      { ?var1 <http://www.wikidata.org/prop/direct/P460>|<http://www.wikidata.org/prop/direct/P2959> ?var2 }
+    ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var5
+    MINUS
+      { ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var6
+        FILTER sameTerm(?var5, ?var6)
+      }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,es""
+      }
+  }
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label ?var3 ?var4
+WHERE
+  { ?var1  wdt:P31       wde:Q21286738 ;
+           wdt:P2959     ?var2 .
+    _:b0   url:about     ?var1 ;
+           url:isPartOf  ?var3
+    OPTIONAL
+      { ?var2 ^url:about/url:isPartOf ?var4
+        FILTER sameTerm(?var3, ?var4)
+      }
+    FILTER ( ! bound(?var4) )
+  }
+LIMIT   100
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label ?var3
+WHERE
+  { ?var1  wdt:P31       wde:Q21286738 ;
+           wdt:P2959     ?var2 .
+    _:b0   url:about     ?var1 ;
+           url:isPartOf  ?var3
+    OPTIONAL
+      { ?var2 ^url:about _:b1 .
+        _:b1  url:isPartOf  ?var4 ;
+              url:name      ?var5
+        FILTER sameTerm(?var3, ?var4)
+      }
+    FILTER ( ! bound(?var5) )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  (""MERGE"" AS ?var1) (strafter(str(?var2), str(wde:)) AS ?var3) (strafter(str(?var4), str(wde:)) AS ?var5)
+WHERE
+  { ?var4 wdt:P31/(wdt:P279)* wde:Q8502 .
+    ?var4  wdt:P17   wde:Q213 ;
+           wdt:P625  ?var6
+    SERVICE wikibase:around
+      { ?var2     wdt:P625         ?var7 .
+        bd:serviceParam
+                  wikibase:center  ?var6 ;
+                  wikibase:radius  0.1
+      }
+    FILTER EXISTS { ?var2 wdt:P31/(wdt:P279)* wde:Q8502 }
+    FILTER ( str(?var2) > str(?var4) )
+    MINUS
+      { ?var4 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var8 .
+        ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var9
+        FILTER sameTerm(?var8, ?var9)
+      }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""cs,en,sv""
+      }
+  }
+ORDER BY ASC(?var4Label)
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label ?var3
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P31>  ?var4 .
+    ?var4  <http://www.wikidata.org/prop/statement/P31>  wde:Q17362920
+      { ?var4 <http://www.wikidata.org/prop/qualifier/P642>|<http://www.wikidata.org/prop/qualifier/P460> ?var2 }
+    UNION
+      { ?var1 <http://www.wikidata.org/prop/direct/P460>|<http://www.wikidata.org/prop/direct/P2959> ?var2 }
+    ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var3
+    OPTIONAL
+      { ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var5
+        FILTER sameTerm(?var3, ?var5)
+      }
+    FILTER ( ! bound(?var5) )
+  }
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P31       wde:Q21286738 ;
+           wdt:P2959     ?var3 .
+    _:b0   url:about     ?var1 ;
+           url:isPartOf  ?var2
+    OPTIONAL
+      { ?var3 ^url:about/url:isPartOf ?var4
+        FILTER sameTerm(?var2, ?var4)
+      }
+    FILTER ( ! bound(?var4) )
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3 ?var3Label ?var4
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q8502 .
+    ?var1  wdt:P17   wde:Q213 ;
+           wdt:P625  ?var5
+    SERVICE wikibase:around
+      { ?var3     wdt:P625         ?var6 .
+        bd:serviceParam
+                  wikibase:center  ?var5 ;
+                  wikibase:radius  0.1
+      }
+    FILTER EXISTS { ?var3 wdt:P31/(wdt:P279)* wde:Q8502 }
+    FILTER ( str(?var3) > str(?var1) )
+    MINUS
+      { ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var7 .
+        ?var3 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var8
+        FILTER sameTerm(?var7, ?var8)
+      }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""cs,en,sv""
+      }
+  }
+ORDER BY ASC(?var1Label)
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  wdt:P225  ?var2 ;
+           wdt:P105  wde:Q2455704 .
+    ?var1 wdt:P171/wdt:P225 ?var3 .
+    ?var1 wdt:P171/wdt:P105 ?var4
+    FILTER sameTerm(?var4, wde:Q227936)
+  }
+ORDER BY ASC(?var3) ASC(?var2)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P1476  ?var2
+    FILTER sameTerm(?var2, ""string1"")
+  }
+"
+"PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var1Label ?var2 ?var2Label ?var3
+WHERE
+  { ?var1  wdt:P31       wde:Q21286738 ;
+           wdt:P2959     ?var2 .
+    _:b0   url:about     ?var1 ;
+           url:isPartOf  ?var3
+    OPTIONAL
+      { ?var2 ^url:about/url:isPartOf ?var4
+        FILTER sameTerm(?var3, ?var4)
+      }
+    FILTER ( ! bound(?var4) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""cs,en""
+      }
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label ?var3
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P31>  ?var4 .
+    ?var4  <http://www.wikidata.org/prop/statement/P31>  wde:Q17362920
+      { ?var4 <http://www.wikidata.org/prop/qualifier/P642>|<http://www.wikidata.org/prop/qualifier/P460> ?var2 }
+    UNION
+      { ?var1 <http://www.wikidata.org/prop/direct/P460>|<http://www.wikidata.org/prop/direct/P2959> ?var2 }
+    ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var3
+    OPTIONAL
+      { ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var5
+        FILTER sameTerm(?var3, ?var5)
+      }
+    FILTER ( ! bound(?var5) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,es""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var2Label
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P31>  ?var3 .
+    ?var3  <http://www.wikidata.org/prop/statement/P31>  wde:Q17362920
+      { ?var3 <http://www.wikidata.org/prop/qualifier/P642>|<http://www.wikidata.org/prop/qualifier/P460> ?var2 }
+    UNION
+      { ?var1  wdt:P460  ?var2 }
+    MINUS
+      { ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var4 .
+        ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var5
+        FILTER sameTerm(?var4, ?var5)
+      }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,es""
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var2Label
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P31>  _:b0 .
+    _:b0   <http://www.wikidata.org/prop/statement/P31>  wde:Q17362920 .
+    _:b0 <http://www.wikidata.org/prop/qualifier/P642>|<http://www.wikidata.org/prop/qualifier/P460> ?var2
+    MINUS
+      { ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var3 .
+        ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var4
+        FILTER sameTerm(?var3, ?var4)
+      }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,es""
+      }
+  }
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P31>  _:b0 .
+    _:b0   <http://www.wikidata.org/prop/statement/P31>  wde:Q17362920 .
+    _:b0 <http://www.wikidata.org/prop/qualifier/P642>|<http://www.wikidata.org/prop/qualifier/P460> ?var2
+    MINUS
+      { ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var3 .
+        ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var4
+        FILTER sameTerm(?var3, ?var4)
+      }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q15416 .
+    ?var1  wdt:P1448  ?var2
+    FILTER sameTerm(?var3, ""string1"")
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label ?var3
+WHERE
+  { ?var1  <http://www.wikidata.org/prop/P31>  ?var4 .
+    ?var4  <http://www.wikidata.org/prop/statement/P31>  wde:Q17362920
+      { ?var4 <http://www.wikidata.org/prop/qualifier/P642>|<http://www.wikidata.org/prop/qualifier/P460> ?var2 }
+    UNION
+      { ?var1 <http://www.wikidata.org/prop/direct/P460>|<http://www.wikidata.org/prop/direct/P2959> ?var2 }
+    ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var3
+    MINUS
+      { ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var5
+        FILTER sameTerm(?var3, ?var5)
+      }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en,fr,es""
+      }
+  }
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { ?var1  wdt:P225  ?var2 ;
+           wdt:P105  wde:Q7432 .
+    ?var1 wdt:P171/wdt:P225 ?var3 .
+    ?var1 wdt:P171/wdt:P105 ?var4
+    FILTER sameTerm(?var4, wde:Q35409)
+    MINUS
+      { SELECT  ?var1 ?var2 ?var3 ?var4
+        WHERE
+          { ?var1  wdt:P225  ?var2 ;
+                   wdt:P105  wde:Q7432 .
+            ?var1 wdt:P171/wdt:P225 ?var3 .
+            ?var1 wdt:P171/wdt:P105 ?var4 .
+            ?var1 (wdt:P171)* wde:Q808
+          }
+      }
+  }
+ORDER BY ASC(?var3) ASC(?var2)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q15416 .
+    ?var1  wdt:P1448  ?var2
+    FILTER sameTerm(?var2, ""string1"")
+  }
+LIMIT   100
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P31       wde:Q21286738 ;
+           wdt:P2959     ?var3 .
+    _:b0   url:about     ?var1 ;
+           url:isPartOf  ?var2
+    OPTIONAL
+      { ?var3 ^url:about/url:isPartOf ?var4
+        FILTER sameTerm(?var2, ?var4)
+      }
+    FILTER ( ! bound(?var4) )
+  }
+"
+"SELECT  ?var1
+WHERE
+  { BIND(<https://query.wikidata.org/bigdata/namespace/wdq/exa> AS ?var1)
+    { SELECT  ?var1
+      WHERE
+        { FILTER sameTerm(?var1, <https://query.wikidata.org/bigdata/namespace/wdq/exa>) }
+    }
+  }
+"
+"SELECT  ?var1
+WHERE
+  { BIND(<ex:a> AS ?var1)
+    { SELECT  ?var1
+      WHERE
+        { FILTER sameTerm(?var1, <ex:a>) }
+    }
+  }
+"
+"PREFIX  dbpo: <http://dbpedia.org/ontology/>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  dbprop: <http://dbpedia.org/property/>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { { SELECT  ?var1 (MAX(str(?var5)) AS ?var6) (COUNT(DISTINCT ?var7) AS ?var3) (COUNT(?var7) AS ?var4)
+      WHERE
+        { ?var1  rdf:type  dbpo:Artist .
+          ?var5  ?var8     ?var1 .
+          ?var7  ?var8     ?var1
+          FILTER sameTerm(?var8, dbprop:artist)
+          FILTER ( str(?var5) < str(?var7) )
+        }
+      GROUP BY ?var1
+      LIMIT   5
+    }
+    ?var2  ?var8  ?var1
+    FILTER sameTerm(?var8, dbprop:artist)
+    FILTER ( str(?var2) < str(?var6) )
+  }
+"
+"SELECT  ?var1
+WHERE
+  { VALUES ?var1 { <ex:a> }
+    { SELECT  ?var1
+      WHERE
+        { FILTER sameTerm(?var1, <ex:a>) }
+    }
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 ?var1Label ?var2 ?var3 ?var3Label ?var4
+WHERE
+  { ?var1  wdt:P18  ?var2 .
+    ?var1 wdt:P31/(wdt:P279)* wde:Q486972 .
+    ?var1  wdt:P17  wde:Q38 .
+    ?var3  wdt:P18  ?var2
+    FILTER ( ! sameTerm(?var1, ?var3) )
+    FILTER NOT EXISTS { ?var3  wdt:P31  wde:Q4167410 }
+    ?var1  wdt:P625  ?var4
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en"" ;
+                  wikibase:language  ""it"" ;
+                  wikibase:language  ""fr"" ;
+                  wikibase:language  ""nl""
+      }
+  }
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label ?var3 ?var4
+WHERE
+  { ?var1  wdt:P31       wde:Q21286738 ;
+           wdt:P2959     ?var2 .
+    _:b0   url:about     ?var1 ;
+           url:isPartOf  ?var3
+    OPTIONAL
+      { ?var2 ^url:about _:b1 .
+        _:b1  url:isPartOf  ?var4 ;
+              url:name      ?var5
+        FILTER sameTerm(?var3, ?var4)
+      }
+    FILTER ( ! bound(?var4) )
+  }
+LIMIT   100
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label ?var3 ?var4
+WHERE
+  { ?var1  wdt:P31    wde:Q21286738 ;
+           wdt:P2959  ?var2 .
+    ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var3
+    OPTIONAL
+      { ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var4
+        FILTER sameTerm(?var3, ?var4)
+      }
+    FILTER ( ! bound(?var4) )
+  }
+LIMIT   100
+"
+"PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2Label ?var3 ?var4Label ?var5Label ?var6
+WHERE
+  { ?var1  wdt:P836  ?var7
+    FILTER strstarts(?var7, ""E04"")
+    OPTIONAL
+      { ?var1  url:description  ?var3
+        FILTER ( lang(?var3) = ""en"" )
+      }
+    OPTIONAL
+      { VALUES ?var8 { wde:Q1002812 wde:Q1187580 wde:Q1136601 }
+        ?var1  wdt:P131  ?var4 .
+        ?var4  wdt:P31   ?var8
+      }
+    OPTIONAL
+      { ?var1 (wdt:P131)* ?var5 .
+        ?var5  wdt:P31  wde:Q180673
+      }
+    OPTIONAL
+      { ?var1  wdt:P31  ?var2 .
+        ?var2 (wdt:P279)* wde:Q486972
+      }
+    OPTIONAL
+      { ?var6  url:about     ?var1 ;
+               url:isPartOf  <https://en.wikipedia.org/>
+      }
+    FILTER sameTerm(?var5, wde:Q23287)
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""en""
+      }
+  }
+ORDER BY ASC(?var3) ASC(?var4Label) ASC(?var1Label)
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { ?var1  wdt:P31   wde:Q23038290 ;
+           wdt:P225  ?var2 .
+    ?var1 ^wdt:P171/wdt:P31 ?var4
+    FILTER ( ! sameTerm(?var4, wde:Q23038290) )
+  }
+ORDER BY ASC(?var2)
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label ?var3
+WHERE
+  { ?var1  wdt:P31       wde:Q21286738 ;
+           wdt:P2959     ?var2 .
+    _:b0   url:about     ?var1 ;
+           url:isPartOf  ?var3
+    OPTIONAL
+      { ?var2 ^url:about _:b1 .
+        _:b1  url:isPartOf  ?var4 ;
+              url:name      ?var5
+        FILTER sameTerm(?var3, ?var4)
+      }
+    FILTER ( ! bound(?var4) )
+  }
+LIMIT   100
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label ?var3 ?var4
+WHERE
+  { ?var1  wdt:P31    wde:Q21286738 ;
+           wdt:P2959  ?var2 .
+    ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var3
+    OPTIONAL
+      { ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var4
+        FILTER sameTerm(?var3, ?var4)
+      }
+    FILTER ( ! bound(?var4) )
+  }
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3 ?var3Label ?var4 ?var5
+WHERE
+  { ?var1  wdt:P31    wde:Q21286738 ;
+           wdt:P2959  ?var3 .
+    ?var1 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var5
+    OPTIONAL
+      { ?var3 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var6
+        FILTER sameTerm(?var5, ?var6)
+      }
+    FILTER ( ! bound(?var6) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""cs,en""
+      }
+  }
+ORDER BY ASC(xsd:integer(strafter(str(?var1), ""Q"")))
+"
+"PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var2Label ?var3
+WHERE
+  { ?var1  wdt:P31       wde:Q21286738 ;
+           wdt:P2959     ?var2 .
+    _:b0   url:about     ?var1 ;
+           url:isPartOf  ?var3
+    OPTIONAL
+      { ?var2 ^url:about/url:isPartOf ?var4
+        FILTER sameTerm(?var3, ?var4)
+      }
+    FILTER ( ! bound(?var4) )
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""cs,en""
+      }
+  }
+LIMIT   100
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  (""MERGE"" AS ?var1) (strafter(str(?var2), str(wde:)) AS ?var3) (strafter(str(?var4), str(wde:)) AS ?var5)
+WHERE
+  { ?var4 wdt:P31/(wdt:P279)* wde:Q8502 .
+    ?var4  wdt:P17   wde:Q213 ;
+           wdt:P625  ?var6
+    SERVICE wikibase:around
+      { ?var2     wdt:P625         ?var7 .
+        bd:serviceParam
+                  wikibase:center  ?var6 ;
+                  wikibase:radius  0.1
+      }
+    FILTER EXISTS { ?var2 wdt:P31/(wdt:P279)* wde:Q8502 }
+    FILTER ( xsd:integer(strafter(str(?var4), str(wde:Q))) < xsd:integer(strafter(str(?var2), str(wde:Q))) )
+    MINUS
+      { ?var4 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var8 .
+        ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var9
+        FILTER sameTerm(?var8, ?var9)
+      }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""cs,en,sv""
+      }
+  }
+ORDER BY ASC(?var4Label)
+"
+"PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  bd:   <http://www.bigdata.com/rdf#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT DISTINCT  (""MERGE"" AS ?var1) (strafter(str(?var2), str(wde:)) AS ?var3) (strafter(str(?var2), str(wde:)) AS ?var4)
+WHERE
+  { ?var5 wdt:P31/(wdt:P279)* wde:Q8502 .
+    ?var5  wdt:P17   wde:Q213 ;
+           wdt:P625  ?var6
+    SERVICE wikibase:around
+      { ?var2     wdt:P625         ?var7 .
+        bd:serviceParam
+                  wikibase:center  ?var6 ;
+                  wikibase:radius  0.1
+      }
+    FILTER EXISTS { ?var2 wdt:P31/(wdt:P279)* wde:Q8502 }
+    FILTER ( str(?var2) > str(?var5) )
+    MINUS
+      { ?var5 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var8 .
+        ?var2 ^<http://schema.org/about>/<http://schema.org/isPartOf> ?var9
+        FILTER sameTerm(?var8, ?var9)
+      }
+    SERVICE wikibase:label
+      { bd:serviceParam
+                  wikibase:language  ""cs,en,sv""
+      }
+  }
+ORDER BY ASC(?var5Label)
+"
+"PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { ?var1  wdt:P225  ?var2 ;
+           wdt:P105  ?var3 .
+    ?var1 wdt:P171/wdt:P105 ?var4
+    FILTER sameTerm(?var4, ?var3)
+  }
+ORDER BY ASC(?var2)
+"
+"PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { ?var1  wdt:P31   wde:Q23038290 ;
+           wdt:P225  ?var2 .
+    ?var1 ^wdt:P171/wdt:P31 ?var4
+    FILTER ( ! strstarts(?var2, ?var5) )
+    FILTER ( ! sameTerm(?var4, wde:Q23038290) )
+  }
+ORDER BY ASC(?var2)
+"
