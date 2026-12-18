@@ -1,7 +1,6 @@
 # C-SPARQLBench results website
 
-A static website that shows the per-query results of every triple store in the
-same style as the [QLever evaluation](https://qlever.dev/evaluation/www/#/).
+A static website that shows the per-query results of every triple store.
 It needs no server and can be hosted on GitHub Pages.
 
 ## Pages
