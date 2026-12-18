@@ -1,0 +1,5 @@
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1  wdt:P356  ?var2 }

@@ -1,0 +1,22 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  (MIN(?var1) AS ?var2) (GROUP_CONCAT(DISTINCT ?var3Label ; separator=' / ') AS ?var2Label)
+WHERE
+  {   { ?var1  <http://www.wikidata.org/prop/P460>  _:b0 .
+        _:b0   <http://www.wikidata.org/prop/statement/P460>  ?var4 .
+        _:b0 (<http://www.w3.org/ns/prov#wasDerivedFrom>/<http://www.wikidata.org/prop/reference/P248>)/<http://www.wikidata.org/prop/direct/P50> wde:Q26456 .
+        ?var1  wikibase:sitelinks  ?var5 ;
+               rdfs:label          ?var3Label
+        FILTER ( LANG(?var3Label) = "he" )
+      }
+    UNION
+      { ?var6  <http://www.wikidata.org/prop/P460>  _:b1 .
+        _:b1   <http://www.wikidata.org/prop/statement/P460>  ?var1 .
+        _:b1 (<http://www.w3.org/ns/prov#wasDerivedFrom>/<http://www.wikidata.org/prop/reference/P248>)/<http://www.wikidata.org/prop/direct/P50> wde:Q26456 .
+        ?var6  rdfs:label  ?var3Label
+        FILTER ( LANG(?var3Label) = "he" )
+      }
+  }

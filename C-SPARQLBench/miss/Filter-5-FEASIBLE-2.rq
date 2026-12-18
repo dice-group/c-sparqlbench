@@ -1,0 +1,17 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var1Label
+WHERE
+  { ?var1  wdt:P31     wde:Q5 ;
+           wdt:P166    ?var2 ;
+           wdt:P106    wde:Q33999 ;
+           wdt:P27     wde:Q30 ;
+           wdt:P21     wde:Q6581097 ;
+           wdt:P569    ?var3 ;
+           rdfs:label  ?var1Label
+    FILTER ( ?var3 < "1968-01-01T00:00:00"^^xsd:dateTime )
+    FILTER ( LANG(?var1Label) = "en" )
+  }

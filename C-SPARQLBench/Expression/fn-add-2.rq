@@ -1,0 +1,18 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { ?var1 (<http://www.wikidata.org/prop/direct/P279>)* wde:Q7946 .
+    ?var1  rdfs:label  ?var3 ;
+           rdfs:label  ?var2
+    FILTER ( LANG(?var3) = "en" )
+    FILTER ( LANG(?var2) = "ca" )
+    FILTER ( SUBSTR(?var2, 1, 1) != LCASE(SUBSTR(?var2, 1, 1)) )
+    FILTER ( ?var3 = LCASE(?var3) )
+    FILTER STRENDS(?var2, "a")
+    FILTER STRENDS(?var3, "e")
+    FILTER STRSTARTS(?var3, REPLACE(LCASE(SUBSTR(?var2, 1, ( STRLEN(?var2) + -1 ))), "ï", "i"))
+  }
+LIMIT   1000

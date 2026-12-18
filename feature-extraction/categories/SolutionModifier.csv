@@ -1,0 +1,9 @@
+Solution Modifier,,,,,,
+,,,,,,
+,,,,,,
+,,,,,,GroupClause  HavingClause  LimitOffsetClauses  OrderClause
+COUNT,,,,,,
+1,GROUP BY,,,LimitOffsetClauses,,
+2,HAVING,,4,LIMIT,,
+,LimitOffsetClauses,,5,OFFSET ,,
+3,ORDER BY,,,,,

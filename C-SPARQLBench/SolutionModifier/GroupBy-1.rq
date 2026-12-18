@@ -1,0 +1,7 @@
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT  (COUNT(?var1) AS ?var2) (?var3 AS ?var4)
+WHERE
+  { ?var1  rdf:type  ?var3 }
+GROUP BY ?var3
+ORDER BY DESC(?var2)

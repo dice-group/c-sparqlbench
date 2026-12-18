@@ -1,0 +1,9 @@
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 (COUNT(*) AS ?var3)
+WHERE
+  { ?var4  wdt:P27  ?var1 .
+    ?var4 wdt:P735/wdt:P1705 ?var2
+    FILTER ( ! ( ISBLANK(?var1) || ISBLANK(?var2) ) )
+  }
+GROUP BY ?var1 ?var2

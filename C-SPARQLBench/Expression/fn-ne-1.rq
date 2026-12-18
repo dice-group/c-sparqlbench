@@ -1,0 +1,11 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)* wde:Q178561 .
+    ?var1  rdfs:label  ?var3Label
+    FILTER ( LANG(?var3Label) = "ca" )
+    FILTER ( SUBSTR(?var3Label, 1, 1) != LCASE(SUBSTR(?var3Label, 1, 1)) )
+  }

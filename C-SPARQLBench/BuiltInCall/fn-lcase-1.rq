@@ -1,0 +1,14 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2Label
+WHERE
+  { ?var1  rdfs:label  ?var2Label ;
+           wdt:P31     ?var3 .
+    ?var3 (wdt:P279)* wde:Q847017
+    FILTER ( LANG(?var2Label) = "fa" )
+    FILTER CONTAINS(LCASE(?var2Label), "استقلال"@fa)
+  }

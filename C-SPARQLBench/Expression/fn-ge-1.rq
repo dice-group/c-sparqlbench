@@ -1,0 +1,8 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1  wdt:P569  ?var2
+    FILTER ( ( ?var2 >= "1791-01-01T00:00:00Z"^^xsd:dateTime ) && ( ?var2 <= "1791-12-31T23:59:59Z"^^xsd:dateTime ) )
+  }

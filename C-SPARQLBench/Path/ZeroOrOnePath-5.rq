@@ -1,0 +1,18 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2
+WHERE
+  {   {   { ?var1 wdt:P1629/(wdt:P361)? wde:Q866 }
+        UNION
+          { ?var1  wdt:P2378  wde:Q866 }
+      }
+    UNION
+      {   { ?var1 wdt:P1629/(wdt:P361)? wde:Q866 }
+        UNION
+          { ?var1  wdt:P2378  wde:Q866 }
+        wde:Q866  wdt:P921  ?var3 .
+        ?var3 (wdt:P279)+ wde:Q6942562
+      }
+    ?var1  wdt:P1630  ?var2
+  }

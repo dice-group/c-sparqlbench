@@ -1,0 +1,10 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?item ?v (xsd:integer(?v) AS ?integer)
+WHERE {
+  ?item wdt:P1082 ?v .
+}
+ORDER BY ?item ?v
+LIMIT 10

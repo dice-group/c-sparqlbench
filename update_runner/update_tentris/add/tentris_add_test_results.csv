@@ -1,0 +1,9 @@
+Test ID,Test Name,Request,Runtime (seconds),Result
+wkadd01,Wikidata ADD 1,add-01.ru,0.24282928183674812,PASS
+wkadd02,Wikidata ADD 2,add-01.ru,0.0371461259201169,PASS
+wkadd03,Wikidata ADD 3,add-03.ru,0.1623406382277608,PASS
+wkadd04,Wikidata ADD 4,add-03.ru,0.029539654031395912,PASS
+wkadd05,Wikidata ADD 5,add-05.ru,0.1234405217692256,PASS
+wkadd06,Wikidata ADD 6,add-06.ru,0.0067876121029257774,PASS
+wkadd07,Wikidata ADD 7,add-07.ru,0.15032006707042456,PASS
+wkadd08,Wikidata ADD 8,add-08.ru,0.004775136709213257,PASS

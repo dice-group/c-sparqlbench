@@ -1,0 +1,38 @@
+PREFIX wd:     <http://www.wikidata.org/entity/>
+PREFIX wdt:    <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT
+    ?entity
+    ?entityLabel
+    ?category
+    ?categoryLabel
+    ?instance
+    ?country
+    ?countryLabel
+WHERE {
+    ?entity wdt:P910 ?category ;
+            rdfs:label ?entityLabel .
+
+    ?category rdfs:label ?categoryLabel .
+
+    FILTER(LANG(?entityLabel) = "en")
+    FILTER(LANG(?categoryLabel) = "en")
+
+    MINUS {
+        ?entity wdt:P31/wdt:P279* wd:Q5 .
+    }
+
+    OPTIONAL {
+        ?entity wdt:P31 ?instance .
+    }
+
+    OPTIONAL {
+        ?entity wdt:P17 ?country .
+        ?country rdfs:label ?countryLabel .
+        FILTER(LANG(?countryLabel) = "en")
+    }
+
+    FILTER(STRLEN(STR(?entityLabel)) > 2)
+}
+

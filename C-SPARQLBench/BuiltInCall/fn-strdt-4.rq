@@ -1,0 +1,11 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { BIND(IRI(CONCAT("string1", ?var1)) AS ?var2)
+    wde:Q11874312
+              wdt:P2347  ?var1
+    FILTER ( STRDT(?var1, xsd:integer) > 50000 )
+  }

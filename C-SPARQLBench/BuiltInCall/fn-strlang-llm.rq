@@ -1,0 +1,48 @@
+PREFIX wd:     <http://www.wikidata.org/entity/>
+PREFIX wdt:    <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+
+SELECT DISTINCT
+    ?entity
+    ?label
+    ?englishLabel
+    ?description
+    ?englishDescription
+    ?instance
+    ?instanceLabel
+    ?country
+WHERE {
+    ?entity rdfs:label ?label .
+
+    FILTER(LANG(?label) = "en")
+
+    OPTIONAL {
+        ?entity schema:description ?description .
+        FILTER(LANG(?description) = "en")
+    }
+
+    OPTIONAL {
+        ?entity wdt:P31 ?instance .
+        ?instance rdfs:label ?instanceLabel .
+        FILTER(LANG(?instanceLabel) = "en")
+    }
+
+    OPTIONAL {
+        ?entity wdt:P17 ?country .
+    }
+
+    BIND(STRLANG(STR(?label), "en") AS ?englishLabel)
+
+    BIND(
+        IF(
+            BOUND(?description),
+            STRLANG(STR(?description), "en"),
+            STRLANG("", "en")
+        )
+        AS ?englishDescription
+    )
+
+    FILTER(STRLEN(STR(?englishLabel)) > 2)
+}
+LIMIT 2000

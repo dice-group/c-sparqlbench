@@ -1,0 +1,10 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P21  wde:Q6581072
+    OPTIONAL
+      { ?var1  wdt:P106  ?var2 }
+    FILTER ( ! bound(?var2) )
+  }

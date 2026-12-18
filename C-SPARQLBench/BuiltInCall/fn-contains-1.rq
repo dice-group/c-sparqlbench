@@ -1,0 +1,15 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P31     wde:Q13442814 ;
+           rdfs:label  ?var1Label
+    OPTIONAL
+      { ?var1  wdt:P698  ?var2 }
+    FILTER CONTAINS(LCASE(?var1Label), "zika")
+    FILTER ( LANG(?var1Label) = "en" )
+  }
+LIMIT   10

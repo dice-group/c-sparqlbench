@@ -1,0 +1,51 @@
+PREFIX wd:  <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT
+    ?entity
+    ?coordinates
+    ?longitude
+    ?latitude
+    ?roundedLongitude
+    ?roundedLatitude
+    ?difference
+    ?instance
+    ?country
+WHERE {
+    ?entity wdt:P625 ?coordinates .
+
+    BIND(
+        xsd:double(REPLACE(STR(?coordinates),
+            "POINT\\(([^ ]+) ([^)]+)\\)", "$1"))
+        AS ?longitude
+    )
+
+    BIND(
+        xsd:double(REPLACE(STR(?coordinates),
+            "POINT\\(([^ ]+) ([^)]+)\\)", "$2"))
+        AS ?latitude
+    )
+
+    BIND(ROUND(?longitude * 100) / 100 AS ?roundedLongitude)
+    BIND(ROUND(?latitude * 100) / 100 AS ?roundedLatitude)
+
+    BIND(
+        ABS(?longitude - ?roundedLongitude) +
+        ABS(?latitude - ?roundedLatitude)
+        AS ?difference
+    )
+
+    OPTIONAL {
+        ?entity wdt:P31 ?instance .
+    }
+
+    OPTIONAL {
+        ?entity wdt:P17 ?country .
+    }
+
+    FILTER(?longitude >= -180 && ?longitude <= 180)
+    FILTER(?latitude >= -90 && ?latitude <= 90)
+}
+ORDER BY DESC(?difference)
+LIMIT 30000

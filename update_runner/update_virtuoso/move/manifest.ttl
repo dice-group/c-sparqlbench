@@ -1,0 +1,99 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix :      <http://www.wikidata.org/benchmark/sparql11/move/manifest#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mf:    <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix ut:    <http://www.w3.org/2009/sparql/tests/test-update#> .
+@prefix dawgt: <http://www.w3.org/2001/sw/DataAccess/tests/test-dawg#> .
+
+<>  rdf:type mf:Manifest ;
+    rdfs:label "Wikidata MOVE Tests" ;
+    rdfs:comment "Tests for SPARQL 1.1 UPDATE MOVE against real Wikidata data" ;
+    mf:entries
+    ( 
+    :wkmove-01
+    :wkmove-02
+    :wkmove-03
+    :wkmove-04
+    :wkmove-06
+    :wkmove-07
+    ) .
+
+:wkmove-01 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata MOVE 1" ;
+    rdfs:comment "Move the default graph to an existing named graph g1" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <move-01.ru> ;
+                ut:data <move-default.ttl> ;
+                ut:graphData [ ut:graph <move-g1.ttl> ;
+                               rdfs:label "http://example.org/g1" ]
+              ] ;
+    mf:result [ ut:graphData [ ut:graph <move-01-post.ttl> ;
+                               rdfs:label "http://example.org/g1" ]
+              ] .
+
+:wkmove-02 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata MOVE 2" ;
+    rdfs:comment "Move the default graph to a non-existing named graph g1" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <move-01.ru> ;
+                ut:data <move-default.ttl> ;
+              ] ;
+    mf:result [ ut:graphData [ ut:graph <move-02-post.ttl> ;
+                               rdfs:label "http://example.org/g1" ]
+              ] .
+
+:wkmove-03 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata MOVE 3" ;
+    rdfs:comment "Move a named graph g1 to an existing named graph g2" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <move-03.ru> ;
+                ut:data <move-default.ttl> ;
+                ut:graphData [ ut:graph <move-g1.ttl> ;
+                               rdfs:label "http://example.org/g1" ] ;
+                ut:graphData [ ut:graph <move-g2.ttl> ;
+                               rdfs:label "http://example.org/g2" ]
+              ] ;
+    mf:result [ ut:data <move-default.ttl> ;
+                ut:graphData [ ut:graph <move-03-post.ttl> ;
+                               rdfs:label "http://example.org/g2" ]
+              ] .
+
+:wkmove-04 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata MOVE 4" ;
+    rdfs:comment "Move a named graph g1 to a non-existing named graph g2" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <move-03.ru> ;
+                ut:data <move-default.ttl> ;
+                ut:graphData [ ut:graph <move-g1.ttl> ;
+                               rdfs:label "http://example.org/g1" ]
+              ] ;
+    mf:result [ ut:data <move-default.ttl> ;
+                ut:graphData [ ut:graph <move-04-post.ttl> ;
+                               rdfs:label "http://example.org/g2" ]
+              ] .
+
+:wkmove-06 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata MOVE 6" ;
+    rdfs:comment "Move an existing named graph g1 to the default graph" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <move-06.ru> ;
+                ut:data <move-default.ttl> ;
+                ut:graphData [ ut:graph <move-g1.ttl> ;
+                               rdfs:label "http://example.org/g1" ]
+              ] ;
+    mf:result [ ut:data <move-06-post.ttl> ;
+              ] .
+
+:wkmove-07 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata MOVE 7" ;
+    rdfs:comment "Move a graph to itself (should be no-op)" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <move-07.ru> ;
+                ut:data <move-default.ttl> ;
+                ut:graphData [ ut:graph <move-g1.ttl> ;
+                               rdfs:label "http://example.org/g1" ]
+              ] ;
+    mf:result [ ut:data <move-default.ttl> ;
+                ut:graphData [ ut:graph <move-07-post.ttl> ;
+                               rdfs:label "http://example.org/g1" ]
+              ] .

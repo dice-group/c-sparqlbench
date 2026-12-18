@@ -1,0 +1,5 @@
+test_id,test_name,runtime_seconds,result,pre_triples,post_triples,modified,operation,notes
+delete-using-01,DELETE USING: Remove all triples of taxa from g01,0,SKIP,0,0,0,DELETE,No data loaded
+delete-using-02,DELETE USING: Remove properties by NCBI Gene ID,0,SKIP,0,0,0,DELETE,No data loaded
+insert-using-01,INSERT USING: Copy UniProt IDs from two graphs,0,SKIP,0,0,0,INSERT,No data loaded
+insert-using-02,INSERT USING: Add property to genes with NCBI Gene ID,0,SKIP,0,0,0,INSERT,No data loaded

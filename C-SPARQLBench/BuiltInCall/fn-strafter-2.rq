@@ -1,0 +1,20 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { ?var1  wdt:P1566  ?var2
+    MINUS
+      { ?var1  rdf:type  <http://www.wikidata.org/prop/novalue/P17> }
+    MINUS
+      { ?var1  wdt:P31  wde:Q17362920 }
+    MINUS
+      { ?var1  wdt:P131  wde:Q9648 }
+    FILTER ( xsd:integer(STRAFTER(STR(?var1), "Q")) < 21000000 )
+    OPTIONAL
+      { ?var1  wdt:P17  ?var3 }
+    FILTER ( ! BOUND(?var3) )
+  }
+LIMIT   1000

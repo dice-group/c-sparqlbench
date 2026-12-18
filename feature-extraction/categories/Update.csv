@@ -1,0 +1,14 @@
+,,,,
+,,,,
+COUNT,,,,
+1,LOAD,,COUNT,Modify
+2,CLEAR,,11,delete using 
+3,DROP,,12,insert using
+4,CREATE,,13,insert with
+5,ADD,,,
+6,MOVE,,,
+7,COPY,,,
+8,InsertData,,,
+9,DeleteData,,,
+10,DeleteWhere,,,
+,Modify,,,

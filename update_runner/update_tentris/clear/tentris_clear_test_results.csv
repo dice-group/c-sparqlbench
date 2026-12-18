@@ -1,0 +1,5 @@
+Test ID,Test Name,Request,Runtime (seconds),Result
+wkclear-default-01,Wikidata CLEAR DEFAULT,clear-default-01.ru,0.007846716791391373,PASS
+wkclear-graph-01,Wikidata CLEAR GRAPH,clear-graph-01.ru,0.007404005154967308,PASS
+wkclear-named-01,Wikidata CLEAR NAMED,clear-named-01.ru,0.01087972056120634,PASS
+wkclear-all-01,Wikidata CLEAR ALL,clear-all-01.ru,0.013246637769043446,PASS

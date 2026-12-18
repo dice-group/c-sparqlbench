@@ -1,0 +1,11 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P31  wde:Q5
+    MINUS
+      { ?var1  wdt:P18  ?var2 }
+  }
+OFFSET  500000
+LIMIT   100000

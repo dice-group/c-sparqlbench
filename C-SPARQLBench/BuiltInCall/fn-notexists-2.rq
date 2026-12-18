@@ -1,0 +1,9 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var2Label
+WHERE
+  { ?var1  wdt:P31  wde:Q5
+    FILTER NOT EXISTS { ?var1  wdt:P27  wde:Q45 }
+  }
+LIMIT   50

@@ -1,0 +1,11 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { ?var1  wdt:P3373  ?var2 ;
+           wdt:P569   ?var3 .
+    ?var2  wdt:P3373  ?var1 ;
+           wdt:P569   ?var4
+    FILTER ( ABS(( ?var3 - ?var4 )) > 40000 )
+  }

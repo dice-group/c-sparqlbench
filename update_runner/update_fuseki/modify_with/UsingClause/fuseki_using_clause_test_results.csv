@@ -1,0 +1,5 @@
+test_id,test_name,runtime_seconds,result,pre_triples,post_triples,modified,operation,notes
+delete-using-01,DELETE USING: Remove all triples of taxa from g01,0.8002520315349102,PASS,100000,41941,58059,DELETE,DELETE changed -58059 triples (expected -58059)
+delete-using-02,DELETE USING: Remove properties by NCBI Gene ID,0.009351951070129871,PASS,100000,99799,201,DELETE,DELETE changed -201 triples (expected -201)
+insert-using-01,INSERT USING: Copy UniProt IDs from two graphs,0.012480244040489197,PASS,0,665,665,INSERT,INSERT changed +665 triples (expected +665)
+insert-using-02,INSERT USING: Add property to genes with NCBI Gene ID,0.002918682061135769,PASS,0,186,186,INSERT,INSERT changed +186 triples (expected +186)

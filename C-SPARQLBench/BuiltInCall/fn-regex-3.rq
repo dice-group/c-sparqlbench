@@ -1,0 +1,8 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1  wdt:P18  ?var2
+    FILTER ( REGEX(STR(?var2), "^[a-z]", "i") = true )
+  }

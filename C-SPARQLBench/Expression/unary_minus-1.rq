@@ -1,0 +1,28 @@
+PREFIX wd:  <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT ?person ?occupation ?birthDate ?adjustedValue
+WHERE {
+  VALUES ?person {
+    wd:Q42
+    wd:Q937
+    wd:Q5296
+    wd:Q80
+    wd:Q16158566
+  }
+
+  ?person wdt:P106 ?occupation ;
+          wdt:P569 ?birthDate .
+
+  OPTIONAL {
+    ?person wdt:P27 ?country .
+  }
+
+  BIND(YEAR(?birthDate) AS ?birthYear)
+  BIND(2026 - ?birthYear AS ?age)
+
+  BIND(-?age AS ?adjustedValue)
+
+  FILTER(?age > 20)
+  FILTER(?adjustedValue < -20)
+}

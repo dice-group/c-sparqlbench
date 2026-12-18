@@ -1,0 +1,9 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT  ?var1 ?var2Label
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)+ wde:Q163359
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2Label }
+  }

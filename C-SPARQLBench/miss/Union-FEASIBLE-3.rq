@@ -1,0 +1,54 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  {   { ?var2  wdt:P463   wde:Q35637 ;
+               wdt:P1006  ?var1
+      }
+    UNION
+      { ?var2  wdt:P39    wde:Q35637 ;
+               wdt:P1006  ?var1
+      }
+    UNION
+      { ?var2  wdt:P166   wde:Q35637 ;
+               wdt:P1006  ?var1
+      }
+    UNION
+      { ?var2  wdt:P31    wde:Q35637 ;
+               wdt:P1006  ?var1
+      }
+    UNION
+      { ?var2  wdt:P102   wde:Q35637 ;
+               wdt:P1006  ?var1
+      }
+    UNION
+      { ?var2  wdt:P106   wde:Q35637 ;
+               wdt:P1006  ?var1
+      }
+    UNION
+      { ?var2  wdt:P463   wde:Q3231462 ;
+               wdt:P1006  ?var1
+      }
+    UNION
+      { ?var2  wdt:P39    wde:Q3231462 ;
+               wdt:P1006  ?var1
+      }
+    UNION
+      { ?var2  wdt:P166   wde:Q3231462 ;
+               wdt:P1006  ?var1
+      }
+    UNION
+      { ?var2  wdt:P31    wde:Q3231462 ;
+               wdt:P1006  ?var1
+      }
+    UNION
+      { ?var2  wdt:P102   wde:Q3231462 ;
+               wdt:P1006  ?var1
+      }
+    UNION
+      { ?var2  wdt:P106   wde:Q3231462 ;
+               wdt:P1006  ?var1
+      }
+  }
+LIMIT   1000

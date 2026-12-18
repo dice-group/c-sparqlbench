@@ -1,0 +1,12 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { { SELECT  ?var1 (COUNT(?var2) AS ?var3) (GROUP_CONCAT(?var2 ; separator=' , ') AS ?var4)
+      WHERE
+        { ?var2  wdt:P2748  ?var1 }
+      GROUP BY ?var1
+    }
+    FILTER ( ?var3 > 1 )
+  }

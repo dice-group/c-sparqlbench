@@ -1,0 +1,15 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1Label ?var2 (LANG(?var1Label) AS ?var3)
+WHERE
+  { ?var4 wdt:P31/(wdt:P279)* wde:Q515 .
+    ?var4  wdt:P17  ?var2
+    OPTIONAL
+      { ?var2  rdfs:label  ?var1Label }
+    FILTER ( LANG(?var1Label) IN ("fr", "en", "nl", "no", "de", "it", "da", "pl", "fi", "sv", "es", "hu", "cs", "sk") )
+  }
+OFFSET  2000
+LIMIT   500

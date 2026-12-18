@@ -1,0 +1,1 @@
+prefix pdbjrdf: <https://rdf.wwpdb.org/pdb/>prefix pdbjschema:<https://rdf.wwpdb.org/schema/pdbx-v50.owl#>select  ?authorname  where { 	               pdbjrdf:107L    pdbjschema:has_audit_authorCategory ?authorCategory.            ?authorCategory  pdbjschema:has_audit_author ?audit_author.?audit_author    pdbjschema:audit_author.name ?authorname .}

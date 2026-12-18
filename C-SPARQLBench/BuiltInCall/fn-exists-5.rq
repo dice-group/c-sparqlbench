@@ -1,0 +1,28 @@
+PREFIX  psv:  <http://www.wikidata.org/prop/statement/value/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT  *
+WHERE
+  { ?var1  wdt:P31     wde:Q1221156 ;
+           rdfs:label  ?var2 ;
+           wdt:P17     ?var3 ;
+           wdt:P1448   ?var4 .
+    ?var3  wdt:P297    ?var5 .
+    ?var1 wdt:P31/(wdt:P279)* ?var6 .
+    ?var6  wdt:P2452  "A.ADM1" ;
+           wdt:P2452  ?var7
+    OPTIONAL
+      { ?var1  <http://www.wikidata.org/prop/P625>  ?var8 .
+        ?var8  psv:P625              ?var9 .
+        ?var9  wikibase:geoLatitude  ?var10 ;
+               wikibase:geoLongitude  ?var11
+      }
+    FILTER EXISTS { ?var1  wdt:P300  ?var12 }
+  }
+ORDER BY ASC(LCASE(?var2))
+OFFSET  0
+LIMIT   200

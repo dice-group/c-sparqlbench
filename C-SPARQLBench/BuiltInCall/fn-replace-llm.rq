@@ -1,0 +1,77 @@
+PREFIX wdt:    <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+
+SELECT
+    ?entity
+    ?label
+    ?normalizedLabel
+    ?category
+    ?normalizedCategory
+    ?description
+    ?normalizedDescription
+    ?country
+    ?countryLabel
+WHERE {
+    ?entity rdfs:label ?label ;
+            wdt:P373 ?category .
+
+    FILTER(LANG(?label) = "en")
+
+    OPTIONAL {
+        ?entity schema:description ?description .
+        FILTER(LANG(?description) = "en")
+    }
+
+    OPTIONAL {
+        ?entity wdt:P17 ?country .
+        ?country rdfs:label ?countryLabel .
+        FILTER(LANG(?countryLabel) = "en")
+    }
+
+  
+    BIND(
+        LCASE(
+            REPLACE(
+                REPLACE(STR(?label), "[^A-Za-z0-9 ]", " "),
+                " +", " "
+            )
+        )
+        AS ?normalizedLabel
+    )
+
+   
+    BIND(
+        LCASE(
+            REPLACE(
+                REPLACE(STR(?category), "[_-]", " "),
+                " +", " "
+            )
+        )
+        AS ?normalizedCategory
+    )
+
+    
+    BIND(
+        LCASE(
+            REPLACE(
+                REPLACE(STR(?description), "[^A-Za-z0-9 ]", " "),
+                " +", " "
+            )
+        )
+        AS ?normalizedDescription
+    )
+
+    FILTER(STRLEN(?normalizedLabel) > 2)
+
+    FILTER(
+        !BOUND(?description) ||
+        STRLEN(?normalizedDescription) > 3
+    )
+
+    FILTER(
+        !BOUND(?countryLabel) ||
+        STRLEN(STR(?countryLabel)) > 2
+    )
+}
+LIMIT 5000

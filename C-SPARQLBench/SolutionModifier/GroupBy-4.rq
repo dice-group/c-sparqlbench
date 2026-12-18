@@ -1,0 +1,11 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (STRLEN(?var1) AS ?var2) (COUNT(*) AS ?var3) (SAMPLE(?var4) AS ?var5)
+WHERE
+  { ?var4  wdt:P1030  ?var1
+    FILTER CONTAINS(?var1, "<br")
+  }
+GROUP BY ?var1
+ORDER BY ASC(?var2) ASC(?var3)
+LIMIT   5000

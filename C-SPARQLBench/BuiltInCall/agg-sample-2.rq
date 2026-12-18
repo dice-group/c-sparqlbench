@@ -1,0 +1,15 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  (wde:Q847 AS ?var1) (SAMPLE(?var2) AS ?var3) (COUNT(DISTINCT ?var2) AS ?var4) ("" AS ?var5) ("string1" AS ?var6) ("string2" AS ?var7)
+WHERE
+  {   { ?var8 wdt:P31/wdt:P279 wde:Q13219666 }
+    UNION
+      { ?var8  wdt:P31  wde:Q47345468 }
+    UNION
+      { ?var8 wdt:P31|wdt:P3450 wde:Q206984 }
+    UNION
+      { ?var8 wdt:P31|wdt:P3450 wde:Q132377 }
+    ?var2  wdt:P1269  ?var8
+  }

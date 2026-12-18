@@ -1,0 +1,10 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P1566  ?var2
+    FILTER NOT EXISTS { ?var1  wdt:P268  ?var3 }
+    FILTER ( STRLEN(STR(?var2)) > 5 )
+  }
+LIMIT   1000000

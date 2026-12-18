@@ -1,0 +1,30 @@
+PREFIX wd:  <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT
+       ?person
+       ?birthPlace
+       ?birthCountry
+       ?citizenship
+       ?occupation
+       ?birthDate
+WHERE {
+    ?person wdt:P31 wd:Q5 ;
+            wdt:P19 ?birthPlace ;
+            wdt:P27 ?citizenship ;
+            wdt:P106 ?occupation .
+
+    ?birthPlace wdt:P17 ?birthCountry .
+
+    FILTER SAMETERM(?birthCountry, ?citizenship)
+
+    OPTIONAL {
+        ?person wdt:P569 ?birthDate .
+    }
+
+    OPTIONAL {
+        ?birthPlace wdt:P625 ?coordinates .
+    }
+}
+ORDER BY ?person
+LIMIT 100

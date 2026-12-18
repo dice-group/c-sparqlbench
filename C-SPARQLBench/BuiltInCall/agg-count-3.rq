@@ -1,0 +1,9 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (COUNT(?var2) AS ?var3)
+WHERE
+  { ?var1  wdt:P84  ?var2 }
+GROUP BY ?var1
+HAVING ( COUNT(?var2) > 1 )
+ORDER BY ASC(?var1)

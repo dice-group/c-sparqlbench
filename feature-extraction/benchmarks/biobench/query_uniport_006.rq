@@ -1,0 +1,1 @@
+PREFIX :<http://purl.uniprot.org/core/>  PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#> PREFIX db:<http://purl.uniprot.org/database/> SELECT ?protein  WHERE { ?protein a :Protein . ?protein rdfs:seeAlso ?db . ?db :database db:PDB }

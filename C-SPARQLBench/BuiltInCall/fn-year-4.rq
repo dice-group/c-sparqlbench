@@ -1,0 +1,16 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1  rdfs:label  ?var2 ;
+           wdt:P31     wde:Q5
+    OPTIONAL
+      { ?var1  wdt:P569  ?var3 }
+    VALUES ?var2 { "朱讓栩"@zh "朱让栩"@zh }
+    FILTER ( ( YEAR(?var3) < 1860 ) || ( ! BOUND(?var3) ) )
+  }
+LIMIT   2

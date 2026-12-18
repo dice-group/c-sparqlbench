@@ -1,0 +1,11 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P345  ?var3
+    FILTER EXISTS { ?var1  wdt:P31  ?var4 }
+    ?var1  rdfs:label  ?var5Label
+    FILTER ( LANG(?var5Label) IN ("en", "ko") )
+  }

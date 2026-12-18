@@ -1,0 +1,11 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P31     wde:Q4167836 ;
+           rdfs:label  ?var2Label
+    FILTER REGEX(STR(?var2Label), "^[^A-Z]")
+  }

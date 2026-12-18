@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>C-SPARQLBench – Triple Store Evaluation on Wikidata</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet" />
+        <link href="css/style.css" rel="stylesheet" />
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/ag-grid-community@33.3.2/dist/ag-grid-community.min.js"></script>
+        <script src="data/results.js"></script>
+        <script src="js/statistics.js"></script>
+        <script src="js/benchmark.js" defer></script>
+    </head>
+    <body>
+        <nav class="navbar sticky-top border-bottom bg-body">
+            <div class="container-fluid px-2 px-md-4 flex-nowrap">
+                <a href="#/" class="btn d-flex align-items-center" title="Overview">
+                    <i class="bi bi-house-fill fs-5"></i>
+                </a>
+                <div class="container-lg d-flex justify-content-between align-items-center ps-0">
+                    <div id="page-title" class="fw-bold fs-4 text-truncate"></div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button id="theme-toggle" class="btn btn-outline-theme" title="Toggle light/dark mode">
+                            <i class="bi bi-moon-fill" id="theme-icon"></i>
+                        </button>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-theme dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-link-45deg"></i><span class="d-none d-md-inline"> Resources</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" id="resources-menu"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Overview: aggregate metrics per triple store -->
+        <main id="page-overview" class="page container-lg py-3">
+            <div class="accordion mb-3" id="help-accordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed bg-info bg-opacity-25 py-2" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#help-body">
+                            What am I looking at here?
+                        </button>
+                    </h2>
+                    <div id="help-body" class="accordion-collapse collapse" data-bs-parent="#help-accordion">
+                        <div class="accordion-body bg-info bg-opacity-10 pb-1">
+                            <p>
+                                The table shows <strong>aggregate metrics</strong> for every triple store on the
+                                C-SPARQLBench queries. Each query tests one SPARQL&nbsp;1.1 feature.
+                            </p>
+                            <ul>
+                                <li><strong>Column headers</strong>: hover to see how a metric is computed.
+                                    Failed and timed-out queries are penalised with a runtime of timeout&nbsp;×&nbsp;P.</li>
+                                <li><strong>Feature category</strong>: restrict all metrics to one SPARQL&nbsp;1.1 category.</li>
+                                <li><strong>Rows</strong>: click a row to see the per-query results of that triple store.</li>
+                                <li><strong>Detailed Results per Query</strong>: compare all triple stores query by query.
+                                    The fastest system per query is green, timeouts are orange and errors are red.</li>
+                                <li><strong>Queries</strong>: click a query to see its SPARQL text and error messages.</li>
+                                <li><strong>Download</strong>: export the table as <code>TSV</code>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body small" id="setup-info"></div>
+            </div>
+
+            <div class="section-header">
+                <div>
+                    <div class="fs-5 fw-bold">Aggregate metrics</div>
+                    <div class="text-body-secondary small" id="overview-subtitle"></div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap justify-content-end">
+                    <select id="overview-category" class="form-select form-select-sm w-auto" title="Feature category"></select>
+                    <button class="btn btn-outline-theme btn-sm" id="overview-download" title="Download as TSV">
+                        <i class="bi bi-download"></i>
+                    </button>
+                    <a class="btn btn-outline-theme btn-sm" id="overview-compare" href="#/comparison">
+                        <i class="bi bi-table d-inline d-md-none"></i><span class="d-none d-md-inline">Detailed Results per Query</span>
+                    </a>
+                </div>
+            </div>
+            <div id="overview-grid" class="grid mb-5"></div>
+
+            <div class="section-header">
+                <div>
+                    <div class="fs-5 fw-bold">Results per feature category</div>
+                    <div class="text-body-secondary small">
+                        Successful queries / total and geometric mean runtime (P=2). Click a row to compare its queries.
+                    </div>
+                </div>
+                <button class="btn btn-outline-theme btn-sm" id="category-download" title="Download as TSV">
+                    <i class="bi bi-download"></i>
+                </button>
+            </div>
+            <div id="category-grid" class="grid mb-4"></div>
+        </main>
+
+        <!-- Comparison: per-query runtimes of all triple stores -->
+        <main id="page-comparison" class="page container-fluid px-2 px-md-4 py-3 d-none">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                <input id="comparison-search" class="form-control form-control-sm w-auto" type="search" placeholder="Search queries…" />
+                <select id="comparison-category" class="form-select form-select-sm w-auto"></select>
+                <select id="comparison-status" class="form-select form-select-sm w-auto">
+                    <option value="all">All queries</option>
+                    <option value="anyFailed">Failed on at least one system</option>
+                    <option value="allSuccess">Successful on all systems</option>
+                    <option value="resultMismatch">Different result sizes</option>
+                </select>
+                <span class="legend ms-md-2">
+                    <span class="legend-box cell-best"></span>fastest
+                    <span class="legend-box cell-timeout"></span>timeout
+                    <span class="legend-box cell-failed"></span>error
+                    <i class="bi bi-exclamation-triangle-fill text-warning ms-2"></i> result size differs from majority
+                </span>
+                <span class="ms-auto text-body-secondary small" id="comparison-count"></span>
+                <button class="btn btn-outline-theme btn-sm" id="comparison-download" title="Download as TSV">
+                    <i class="bi bi-download"></i>
+                </button>
+            </div>
+            <div id="comparison-grid" class="grid grid-fill"></div>
+        </main>
+
+        <!-- Details: per-query results of one triple store -->
+        <main id="page-details" class="page container-fluid px-2 px-md-4 py-3 d-none">
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                <input id="details-search" class="form-control form-control-sm w-auto" type="search" placeholder="Search queries…" />
+                <select id="details-category" class="form-select form-select-sm w-auto"></select>
+                <span class="text-body-secondary small" id="details-summary"></span>
+                <button class="btn btn-outline-theme btn-sm ms-auto" id="details-download" title="Download as TSV">
+                    <i class="bi bi-download"></i>
+                </button>
+            </div>
+            <div id="details-grid" class="grid grid-fill"></div>
+        </main>
+
+        <!-- Query modal -->
+        <div class="modal fade" id="query-modal" tabindex="-1">
+            <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="query-modal-title"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="small text-body-secondary mb-2" id="query-modal-meta"></div>
+                        <div class="position-relative">
+                            <button class="btn btn-sm btn-outline-theme copy-btn" id="query-copy" title="Copy query">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                            <pre class="sparql" id="query-modal-text"></pre>
+                        </div>
+                        <table class="table table-sm align-middle mt-3 mb-0">
+                            <thead>
+                                <tr><th>System</th><th>Runtime</th><th>Results</th><th>Status</th><th>Error</th></tr>
+                            </thead>
+                            <tbody id="query-modal-results"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center text-body-secondary small py-3" id="footer"></footer>
+    </body>
+</html>

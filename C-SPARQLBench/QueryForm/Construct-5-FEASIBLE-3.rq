@@ -1,0 +1,34 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+CONSTRUCT 
+  { 
+    ?var1 rdfs:label ?var2Label .
+    ?var1 wdt:P373 ?var3 .
+    ?var1 wdt:P569 ?var4 .
+    ?var1 wdt:P570 ?var5 .
+    ?var1 wdt:P18 ?var6 .
+    ?var1 wdt:P112 ?var7 .
+    ?var1 wdt:P17 ?var8 .
+    ?var1 wdt:P625 ?var9 .
+  }
+WHERE
+  { BIND(wde:Q9235 AS ?var1)
+    ?var1  rdfs:label  ?var2Label ;
+           wdt:P373    ?var3
+    OPTIONAL
+      { ?var1  wdt:P569  ?var4 }
+    OPTIONAL
+      { ?var1  wdt:P570  ?var5 }
+    OPTIONAL
+      { ?var1  wdt:P18  ?var6 }
+    OPTIONAL
+      { ?var1  wdt:P112  ?var7 }
+    OPTIONAL
+      { ?var1  wdt:P17  ?var8 }
+    OPTIONAL
+      { ?var1  wdt:P625  ?var9 }
+    FILTER LANGMATCHES(LANG(?var2Label), "SV")
+  }

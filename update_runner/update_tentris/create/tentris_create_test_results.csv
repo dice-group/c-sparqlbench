@@ -1,0 +1,7 @@
+Test ID,Test Name,Request,Runtime (seconds),Result
+wkcreate-01,Wikidata CREATE 1,create-01.ru,0.004775970242917538,PASS
+wkcreate-02,Wikidata CREATE 2,create-02.ru,0.004491209052503109,PASS
+wkcreate-03,Wikidata CREATE 3,create-03.ru,0.0052884966135025024,PASS
+wkcreate-04,Wikidata CREATE 4,create-04.ru,0.0047916145995259285,PASS
+wkcreate-05,Wikidata CREATE 5,create-05.ru,0.005002931691706181,PASS
+wkcreate-06,Wikidata CREATE 6,create-06.ru,0.005620889365673065,PASS

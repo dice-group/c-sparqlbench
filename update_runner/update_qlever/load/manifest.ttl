@@ -1,0 +1,78 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix :      <http://www.wikidata.org/benchmark/sparql11/load/manifest#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mf:    <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix qt:    <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
+@prefix ut:    <http://www.w3.org/2009/sparql/tests/test-update#> .
+@prefix dawgt: <http://www.w3.org/2001/sw/DataAccess/tests/test-dawg#> .
+
+<>  rdf:type mf:Manifest ;
+    rdfs:label "Wikidata LOAD Tests" ;
+    rdfs:comment "Tests for SPARQL 1.1 UPDATE LOAD against real Wikidata data" ;
+    mf:entries
+    ( 
+    :wkload01
+    :wkload02
+    :wkload03
+    :wkload04
+    :wkload05
+    :wkload06
+    ) .
+
+:wkload01 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata LOAD 1" ;
+    rdfs:comment "Load RDF file into default graph" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <load-default-01.ru> ;
+              ] ;
+    mf:result [ ut:data <load-default-post.ttl> ;
+              ] .
+
+:wkload02 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata LOAD 2" ;
+    rdfs:comment "Load RDF file silently into default graph" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <load-default-silent-02.ru> ;
+              ] ;
+    mf:result [ ut:data <load-default-silent-post.ttl> ;
+              ] .
+
+:wkload03 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata LOAD 3" ;
+    rdfs:comment "Load RDF file into named graph g1" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <load-graph-01.ru> ;
+              ] ;
+    mf:result [ ut:graphData [ ut:graph <load-g1-post.ttl> ;
+                               rdfs:label "http://example.org/g1" ]
+              ] .
+
+:wkload04 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata LOAD 4" ;
+    rdfs:comment "Load RDF file silently into named graph g1" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <load-graph-silent-02.ru> ;
+              ] ;
+    mf:result [ ut:graphData [ ut:graph <load-g1-silent-post.ttl> ;
+                               rdfs:label "http://example.org/g1" ]
+              ] .
+
+:wkload05 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata LOAD 5" ;
+    rdfs:comment "Load RDF file into named graph g2" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <load-g2-01.ru> ;
+              ] ;
+    mf:result [ ut:graphData [ ut:graph <load-g2-post.ttl> ;
+                               rdfs:label "http://example.org/g2" ]
+              ] .
+
+:wkload06 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata LOAD 6" ;
+    rdfs:comment "Load RDF file silently into multiple named graphs" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <load-multi-03.ru> ;
+              ] ;
+    mf:result [ ut:graphData [ ut:graph <load-g3-post.ttl> ;
+                               rdfs:label "http://example.org/g3" ]
+              ] .

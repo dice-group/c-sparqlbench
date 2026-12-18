@@ -1,0 +1,18 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  ?var1 (COUNT(?var1) AS ?var2)
+WHERE
+  { { SELECT  ?var1
+      WHERE
+        { ?var3  ?var4                 wde:Q40966 .
+          ?var1  wikibase:directClaim  ?var4 ;
+                 rdf:type              wikibase:Property
+        }
+      LIMIT   10000
+    }
+  }
+GROUP BY ?var1
+ORDER BY DESC(?var2)
+LIMIT   1

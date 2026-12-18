@@ -1,0 +1,11 @@
+,Expression ,,,,,,,,,,
+,,,,,,,,,,,
+,,,,,,,,,,,
+,COUNT,Logical ,COUNT,Numeric,COUNT,Relational,count,UnaryExpression,,,
+,1,ConditionalAND,3,Addition,7,Equal,15,unary_plus,,COUNT,membership
+,2,ConditionalOR,4,Subtraction,8,GreaterThan,16,unary_not,,13,IN
+,,,5,Multiplication,9,GreaterThanOrEqual,17,unary_minus,,14,NOT IN
+,,,6,Division,10,notEqual ,,,,,
+,,,,,11,lessThan,,,,,
+,,,,,12,lessThanOrEqual,,,,,
+,,,,,,membership,,,,,

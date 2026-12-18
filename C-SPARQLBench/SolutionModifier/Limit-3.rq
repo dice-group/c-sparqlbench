@@ -1,0 +1,9 @@
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT  ?var1
+WHERE
+  { VALUES ?var2 { wdt:P244 wdt:P214 wdt:P4801 wdt:P1014 wdt:P486 }
+    ?var3  rdfs:label  ?var1
+  }
+LIMIT   100

@@ -1,0 +1,9 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  *
+WHERE
+  { wde:Q720  ?var1  ?var2
+    FILTER ( ( ( ! ISLITERAL(?var2) ) || ( LANG(?var2) = "" ) ) || LANGMATCHES(LANG(?var2), "EN") )
+  }
+LIMIT   1000

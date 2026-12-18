@@ -1,0 +1,11 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var3  wdt:P1476  ?var1 ;
+           wdt:P50    wde:Q3309133
+    FILTER LANGMATCHES(LANG(?var1), "FR")
+    ?var4  wdt:P1448  ?var2
+  }

@@ -1,0 +1,8 @@
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { _:b0  wdt:P180  ?var1
+    FILTER ISIRI(?var1)
+  }
+LIMIT   10000

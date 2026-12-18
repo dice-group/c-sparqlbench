@@ -1,0 +1,41 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  *
+WHERE
+  {   { ?var1  wdt:P106  wde:Q177220
+        MINUS
+          { ?var1  wdt:P106  wde:Q10800557 }
+        MINUS
+          { ?var1  wdt:P106  wde:Q33999 }
+        ?var1  wdt:P31  wde:Q5
+        MINUS
+          { ?var1  wdt:P570  ?var2 }
+        ?var1  rdfs:label       ?var3Label ;
+               url:description  ?var4 ;
+               wdt:P18          ?var5 ;
+               wdt:P2850        ?var6 .
+        ?var7  url:about        ?var1
+        FILTER ( ( LANG(?var3Label) = "en" ) && ( LANG(?var4) = "en" ) )
+      }
+    UNION
+      { ?var1  wdt:P106  wde:Q2252262
+        MINUS
+          { ?var1  wdt:P106  wde:Q10800557 }
+        MINUS
+          { ?var1  wdt:P106  wde:Q33999 }
+        ?var1  wdt:P31  wde:Q5
+        MINUS
+          { ?var1  wdt:P570  ?var2 }
+        ?var1  rdfs:label       ?var3Label ;
+               url:description  ?var4 ;
+               wdt:P18          ?var5 ;
+               wdt:P2850        ?var6 .
+        ?var7  url:about        ?var1
+        FILTER ( ( LANG(?var3Label) = "en" ) && ( LANG(?var4) = "en" ) )
+      }
+  }
+LIMIT   100

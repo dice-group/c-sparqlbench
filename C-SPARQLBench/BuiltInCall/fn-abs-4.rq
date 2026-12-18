@@ -1,0 +1,11 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3
+WHERE
+  { wde:Q12892  wdt:P1082  ?var4 .
+    ?var1     wdt:P1082  ?var2 ;
+              wdt:P625   ?var3
+    FILTER ( ABS(( ?var4 - ?var2 )) < 1000 )
+  }

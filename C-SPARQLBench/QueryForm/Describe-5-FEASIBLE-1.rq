@@ -1,0 +1,5 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+DESCRIBE wde:Q47447
+WHERE
+  { wde:Q47447  ?var1  ?var2 }

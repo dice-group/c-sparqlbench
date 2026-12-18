@@ -1,0 +1,7 @@
+Test ID,Test Name,Request,Runtime (seconds),Result
+wkmove-01,Wikidata MOVE 1,move-01.ru,5.1549311419948936,PASS
+wkmove-02,Wikidata MOVE 2,move-01.ru,3.3925721729174256,PASS
+wkmove-03,Wikidata MOVE 3,move-03.ru,6.590289890766144,PASS
+wkmove-04,Wikidata MOVE 4,move-03.ru,5.078659933060408,PASS
+wkmove-06,Wikidata MOVE 6,move-06.ru,6.08943285793066,PASS
+wkmove-07,Wikidata MOVE 7,move-07.ru,0.3546509789302945,PASS

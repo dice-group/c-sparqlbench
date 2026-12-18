@@ -1,0 +1,7 @@
+Test ID,Test Name,Request,Runtime (seconds),Result
+wkcopy-01,Wikidata COPY 1,copy-01.ru,0.04187667276710272,PASS
+wkcopy-02,Wikidata COPY 2,copy-01.ru,0.046201120130717754,PASS
+wkcopy-03,Wikidata COPY 3,copy-03.ru,0.04376636166125536,PASS
+wkcopy-04,Wikidata COPY 4,copy-03.ru,0.038013541139662266,PASS
+wkcopy-06,Wikidata COPY 6,copy-06.ru,0.04234218969941139,PASS
+wkcopy-07,Wikidata COPY 7,copy-07.ru,0.005890415981411934,PASS

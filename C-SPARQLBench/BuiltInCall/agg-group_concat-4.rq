@@ -1,0 +1,22 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 (GROUP_CONCAT(DISTINCT ?var2 ; separator='، و') AS ?var3) (GROUP_CONCAT(DISTINCT ?var4 ; separator=',') AS ?var5)
+WHERE
+  { BIND(YEAR(?var6) AS ?var4)
+    ?var1  wdt:P57     ?var7 ;
+           wdt:P31     wde:Q11424 ;
+           wdt:P577    ?var6 .
+    ?var7  rdfs:label  ?var2
+    FILTER ( LANG(?var2) = "ar" )
+    OPTIONAL
+      { ?var1  url:description  ?var8
+        FILTER ( LANG(?var8) = "ar" )
+      }
+    FILTER ( ! bound(?var8) )
+  }
+GROUP BY ?var1
+LIMIT   80

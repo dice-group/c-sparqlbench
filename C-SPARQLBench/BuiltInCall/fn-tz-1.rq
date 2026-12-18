@@ -1,0 +1,8 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT ?item (TZ(?date) AS ?TIMEZONE)
+WHERE {
+  ?item wdt:P569 ?date .
+}
+LIMIT 10

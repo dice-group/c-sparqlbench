@@ -1,0 +1,10 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT  ?var1 (SAMPLE(?var2Label) AS ?var3Label)
+WHERE
+  { VALUES ?var4 { wde:Q215627 }
+    ?var1 (<http://www.wikidata.org/prop/direct/P279>)* ?var4 .
+    ?var1  rdfs:label  ?var2Label
+  }
+GROUP BY ?var1

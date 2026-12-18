@@ -1,0 +1,5 @@
+Test ID,Test Name,Request,Runtime (seconds),Result
+wkdeletewhere01,Wikidata DELETE WHERE 1 - Property Pattern,delete-where-01.ru,0.10826427489519119,PASS
+wkdeletewhere02,Wikidata DELETE WHERE 2 - Idempotent,delete-where-02.ru,0.013951573520898819,PASS
+wkdeletewhere03,Wikidata DELETE WHERE 3 - Subject Pattern,delete-where-03.ru,0.018519744277000427,PASS
+wkdeletewhere04,Wikidata DELETE WHERE 4 - Idempotent Named Graph,delete-where-04.ru,0.00666467659175396,PASS

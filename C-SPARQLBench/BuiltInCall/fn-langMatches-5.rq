@@ -1,0 +1,24 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { ?var1  wdt:P171  wde:Q17170 ;
+           wdt:P225  ?var2
+    OPTIONAL
+      { ?var1  wdt:P18     ?var3 ;
+               rdfs:label  ?var1Label
+        FILTER ( ( LANG(?var1Label) = "" ) || LANGMATCHES(LANG(?var1Label), "en") )
+      }
+    OPTIONAL
+      { ?var4  wdt:P171  ?var1 ;
+               wdt:P225  ?var5
+        OPTIONAL
+          { ?var4  wdt:P18     ?var6 ;
+                   rdfs:label  ?var4Label
+            FILTER ( ( LANG(?var4Label) = "" ) || LANGMATCHES(LANG(?var4Label), "en") )
+          }
+      }
+  }

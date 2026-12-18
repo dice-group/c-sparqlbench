@@ -1,0 +1,15 @@
+,Miscellaneous,,
+,,,
+,,,
+,,,
+COUNT,,,
+1,Bind,COUNT,Casting
+,Casting,10,xsd_boolean
+2,Distinct,11,xsd_decimal
+3,Filter,12,xsd_double
+4,Named,13,xsd_float
+5,Optional,14,xsd_integer
+6,Reduced,15,xsd_string
+7,Union,,
+8,Values,,
+9,Minus,,

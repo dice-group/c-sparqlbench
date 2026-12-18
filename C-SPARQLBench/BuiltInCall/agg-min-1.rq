@@ -1,0 +1,10 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (MIN(?var2) AS ?var3)
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q11424 .
+    ?var1  wdt:P577  ?var2
+    FILTER EXISTS { ?var1  wdt:P161  ?var4 }
+  }
+GROUP BY ?var1

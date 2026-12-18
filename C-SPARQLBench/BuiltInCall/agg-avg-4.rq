@@ -1,0 +1,16 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  (?var1 AS ?var2) (?var3 AS ?var4) (AVG(?var5) AS ?var6)
+WHERE
+  { ?var7  wdt:P31    wde:Q11424 ;
+           wdt:P2047  ?var5 ;
+           wdt:P31    wde:Q11424 ;
+           wdt:P57    ?var1 .
+    ?var1  wdt:P31    wde:Q5 .
+    ?var7  wdt:P31    wde:Q11424 ;
+           wdt:P495   ?var3 .
+    ?var3  wdt:P31    wde:Q6256
+    FILTER ( ?var3 = wde:Q145 )
+  }
+GROUP BY ?var1 ?var3

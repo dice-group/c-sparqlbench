@@ -1,0 +1,19 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  wdt:P31  wde:Q3305213
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( LANG(?var2) = "en" )
+      }
+    OPTIONAL
+      { ?var3  url:about       ?var1 ;
+               url:inLanguage  "en"
+        FILTER ( SUBSTR(STR(?var3), 1, 25) = "string1" )
+      }
+  }

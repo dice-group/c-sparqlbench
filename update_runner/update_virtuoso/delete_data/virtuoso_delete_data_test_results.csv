@@ -1,0 +1,5 @@
+Test ID,Test Name,Request,Runtime (seconds),Result
+wkdeletedata01,Wikidata DELETE DATA 1,delete-data-01.ru,0.0037544332444667816,PASS
+wkdeletedata02,Wikidata DELETE DATA 2,delete-data-02.ru,0.0034680450335144997,PASS
+wkdeletedata03,Wikidata DELETE DATA 3,delete-data-03.ru,0.0037215808406472206,PASS
+wkdeletedata04,Wikidata DELETE DATA 4,delete-data-04.ru,0.00989458803087473,PASS

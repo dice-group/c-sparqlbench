@@ -1,0 +1,1 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>  PREFIX allie: <http://purl.org/allie/ontology/201108#>  select distinct ?X ?Y where {  [] allie:inResearchAreaOf ?X;  allie:contains [  allie:hasMemberOf [  allie:hasShortFormOf [  rdfs:label "SPF"@EN ];  allie:hasLongFormOf [  rdfs:label ?Y ];  ]].  FILTER ( lang(?Y) = "en" )}

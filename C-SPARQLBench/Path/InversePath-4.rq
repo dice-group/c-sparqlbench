@@ -1,0 +1,11 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT  ?var1 ?var2 ?var3Label (LANG(?var3Label) AS ?var4)
+WHERE
+  { wde:Q5  rdfs:label  ?var3Label .
+    ?var3Label ^rdfs:label ?var2
+    FILTER ( ?var2 != wde:Q5 )
+    ?var2 ^<http://www.wikidata.org/prop/direct/P31> ?var1
+  }
+LIMIT   100

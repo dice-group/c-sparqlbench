@@ -1,0 +1,1 @@
+PREFIX :<http://purl.uniprot.org/core/> SELECT ?protein WHERE { ?protein a :Protein . ?protein :mnemonic "A4_HUMAN" }

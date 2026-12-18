@@ -1,0 +1,11 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2Label
+WHERE
+  { ?var1  wdt:P735    wde:Q2958359 ;
+           rdfs:label  ?var3Label
+    FILTER CONTAINS(LCASE(STR(?var3Label)), "lindbergh")
+  }

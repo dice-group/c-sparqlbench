@@ -1,0 +1,1 @@
+PREFIX ssb:<http://www.semantic-systems-biology.org/SSB#> PREFIX cco:<http://www.semantic-systems-biology.org/cco#> SELECT distinct count(?term_id) WHERE {     ?term_id ssb:is_a cco:CCO_U0000008.  ?term_id ssb:has_source cco:CCO_T0000017. }

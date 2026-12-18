@@ -1,0 +1,16 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { BIND(LANG(?var1Label) AS ?var2)
+    ?var3  wdt:P31     wde:Q577 ;
+           wdt:P585    ?var4 ;
+           rdfs:label  ?var1Label
+    FILTER ( STR(?var1Label) != STR(YEAR(?var4)) )
+    FILTER ( ?var2 NOT IN ("gan", "ja", "yue", "zh", "wuu", "zh-cn", "zh-hans", "zh-hant", "gan-hans", "gan-hant", "zh-hk", "zh-mo", "zh-my", "zh-sg", "zh-tw", "ko", "nan", "cdo", "hak", "am", "kk", "hr", "lt", "mrj", "os", "ru", "tt", "ur", "tg", "sd", "lv", "krc", "bxr", "ba", "ce", "mn", "lez", "jbo", "ksh", "kv", "myv", "udm", "xal", "za", "th", "lzh", "bho", "hi", "mai", "pi", "sa", "mr", "bn", "bpy", "pa", "kn", "or", "my", "ckb", "fa", "ne", "new") )
+    FILTER ( ?var3 NOT IN (wde:Q3342801, wde:Q16131968) )
+  }
+LIMIT   5000

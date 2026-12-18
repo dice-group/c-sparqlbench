@@ -1,0 +1,60 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix :      <http://www.wikidata.org/benchmark/sparql11/delete-where/manifest#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mf:    <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix qt:    <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
+@prefix ut:    <http://www.w3.org/2009/sparql/tests/test-update#> .
+@prefix dawgt: <http://www.w3.org/2001/sw/DataAccess/tests/test-dawg#> .
+
+<>  rdf:type mf:Manifest ;
+    rdfs:label "Wikidata DELETE WHERE Tests" ;
+    rdfs:comment "Tests for SPARQL 1.1 UPDATE DELETE WHERE against real Wikidata data" ;
+    mf:entries
+    ( 
+    :wkdeletewhere01
+    :wkdeletewhere02
+    :wkdeletewhere03
+    :wkdeletewhere04
+    ) .
+
+:wkdeletewhere01 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata DELETE WHERE 1 - Property Pattern" ;
+    rdfs:comment "DELETE WHERE matching a property pattern on default graph - removes P31 Q16521 triples" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <delete-where-01.ru> ;
+                ut:data <delete-where-default.ttl> ;
+              ] ;
+    mf:result [ ut:data <delete-where-01-post.ttl> ;
+              ] .
+
+:wkdeletewhere02 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata DELETE WHERE 2 - Idempotent" ;
+    rdfs:comment "DELETE WHERE with non-existent subject - tests idempotency of DELETE" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <delete-where-02.ru> ;
+                ut:data <delete-where-default.ttl> ;
+              ] ;
+    mf:result [ ut:data <delete-where-02-post.ttl> ;
+              ] .
+
+:wkdeletewhere03 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata DELETE WHERE 3 - Subject Pattern" ;
+    rdfs:comment "DELETE WHERE matching specific subject on default graph - removes Q140 triples" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <delete-where-03.ru> ;
+                ut:data <delete-where-default.ttl> ;
+              ] ;
+    mf:result [ ut:data <delete-where-03-post.ttl> ;
+              ] .
+
+:wkdeletewhere04 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata DELETE WHERE 4 - Idempotent Named Graph" ;
+    rdfs:comment "DELETE WHERE with non-existent subject on named graph - tests idempotency" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <delete-where-04.ru> ;
+                ut:graphData [ ut:graph <g02.ttl> ;
+                               rdfs:label "http://example.org/g2" ]
+              ] ;
+    mf:result [ ut:graphData [ ut:graph <delete-where-04-post.ttl> ;
+                                rdfs:label "http://example.org/g2" ]
+              ] .

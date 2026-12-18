@@ -1,0 +1,29 @@
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT
+    ?entity
+    ?entityLabel
+    ?country
+    ?countryLabel
+    ?commonsCategory
+    ?encodedCategory
+WHERE {
+    ?entity
+        wdt:P17 ?country ;
+        wdt:P373 ?commonsCategory ;
+        rdfs:label ?entityLabel .
+
+    ?country rdfs:label ?countryLabel .
+
+    FILTER(LANG(?entityLabel) = "en")
+    FILTER(LANG(?countryLabel) = "en")
+
+    BIND(
+        ENCODE_FOR_URI(STR(?commonsCategory))
+        AS ?encodedCategory
+    )
+
+    FILTER(STRLEN(?encodedCategory) > 0)
+}
+LIMIT 100

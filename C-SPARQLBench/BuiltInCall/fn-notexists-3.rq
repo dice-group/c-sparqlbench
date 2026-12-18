@@ -1,0 +1,20 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1Label ?var2 (COUNT(DISTINCT ?var3) AS ?var4)
+WHERE
+  { ?var3  url:about   ?var2 .
+    ?var2  wdt:P641    wde:Q718 ;
+           rdfs:label  ?var1Label
+    FILTER ( LANG(?var1Label) = "de" )
+    FILTER ( ( ( ( ( ( ( ( ( CONTAINS(?var1Label, "annschaft") || CONTAINS(?var1Label, "League") ) || CONTAINS(?var1Label, "Divisi") ) || CONTAINS(?var1Label, "lasse") ) || CONTAINS(?var1Label, "club") ) || CONTAINS(?var1Label, "serien") ) || CONTAINS(?var1Label, "Top 1") ) || CONTAINS(?var1Label, "Nationale") ) || CONTAINS(?var1Label, "csoport") ) || CONTAINS(?var1Label, "liga") )
+    FILTER NOT EXISTS { ?var5  url:about       ?var2 ;
+                               url:inLanguage  "fr"
+                      }
+  }
+GROUP BY ?var2 ?var1Label
+ORDER BY DESC(?var4)
+LIMIT   1000

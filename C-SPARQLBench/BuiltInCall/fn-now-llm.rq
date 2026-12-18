@@ -1,0 +1,94 @@
+PREFIX wd:  <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT
+    ?person
+    ?birthDate
+    ?currentDateTime
+    ?timeSinceBirth
+    ?birthYear
+    ?birthMonth
+    ?birthDay
+    ?birthHour
+    ?birthMinute
+    ?birthSecond
+    ?elapsedSeconds
+    ?birthCategory
+    ?ageGroup
+    ?monthCategory
+
+WHERE {
+    {
+        SELECT ?person ?birthDate
+        WHERE {
+            ?person wdt:P31 wd:Q5 ;
+                    wdt:P569 ?birthDate .
+
+            FILTER(
+                ?birthDate >= "1900-01-01T00:00:00Z"^^xsd:dateTime &&
+                ?birthDate < NOW()
+            )
+        }
+        ORDER BY DESC(?birthDate)
+       
+    }
+
+    BIND(NOW() AS ?currentDateTime)
+
+    BIND(
+        (?currentDateTime - ?birthDate)
+        AS ?timeSinceBirth
+    )
+
+    BIND(YEAR(?birthDate) AS ?birthYear)
+    BIND(MONTH(?birthDate) AS ?birthMonth)
+    BIND(DAY(?birthDate) AS ?birthDay)
+
+    BIND(HOURS(?birthDate) AS ?birthHour)
+    BIND(MINUTES(?birthDate) AS ?birthMinute)
+    BIND(SECONDS(?birthDate) AS ?birthSecond)
+
+    BIND(
+        (?timeSinceBirth / "PT1S"^^xsd:dayTimeDuration)
+        AS ?elapsedSeconds
+    )
+
+    BIND(
+        IF(?birthYear < 1950, "Before 1950",
+            IF(?birthYear < 1980, "1950-1979",
+                IF(?birthYear < 2000, "1980-1999",
+                    "2000 onwards"
+                )
+            )
+        )
+        AS ?birthCategory
+    )
+
+    BIND(
+        IF(?timeSinceBirth < "P365D"^^xsd:dayTimeDuration,
+            "Less than 1 year",
+            IF(?timeSinceBirth < "P3650D"^^xsd:dayTimeDuration,
+                "1-10 years",
+                IF(?timeSinceBirth < "P18250D"^^xsd:dayTimeDuration,
+                    "10-50 years",
+                    "More than 50 years"
+                )
+            )
+        )
+        AS ?ageGroup
+    )
+
+    BIND(
+        IF(?birthMonth <= 3, "First quarter",
+            IF(?birthMonth <= 6, "Second quarter",
+                IF(?birthMonth <= 9, "Third quarter",
+                    "Fourth quarter"
+                )
+            )
+        )
+        AS ?monthCategory
+    )
+}
+ORDER BY DESC(?timeSinceBirth)
+

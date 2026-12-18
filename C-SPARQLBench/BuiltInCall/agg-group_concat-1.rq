@@ -1,0 +1,22 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (GROUP_CONCAT(DISTINCT ?var2Label ; separator='|') AS ?var3) (GROUP_CONCAT(DISTINCT ?var4 ; separator='|') AS ?var5) (SAMPLE(?var6) AS ?var7)
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q10864048 .
+    ?var1  wdt:P17  wde:Q30
+    OPTIONAL
+      { ?var1  wdt:P625  ?var6 }
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2Label
+        FILTER ( LANG(?var2Label) IN ("en", "hy") )
+      }
+    OPTIONAL
+      { ?var1  skos:altLabel  ?var4
+        FILTER ( LANG(?var4) IN ("en", "hy") )
+      }
+  }
+GROUP BY ?var1

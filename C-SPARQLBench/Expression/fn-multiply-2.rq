@@ -1,0 +1,9 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label ?var2
+WHERE
+  { ?var1  wdt:P2048  ?var2
+    FILTER ( ( ?var2 * 1000 ) != xsd:integer(( ?var2 * 1000 )) )
+  }
+ORDER BY DESC(?var2)

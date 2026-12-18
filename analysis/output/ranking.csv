@@ -1,0 +1,9 @@
+Benchmark,Timeouts,Queries,System,1st,2nd,3rd,4th,AvgRank,Position
+C-SPARQLBench,excluding,164,Fuseki,34,29,46,55,2.74,3
+C-SPARQLBench,excluding,164,Virtuoso,58,52,33,21,2.10,1
+C-SPARQLBench,excluding,164,QLever,57,50,26,31,2.19,2
+C-SPARQLBench,excluding,164,Tentris,17,31,59,57,2.95,4
+C-SPARQLBench,including,206,Fuseki,39,30,53,84,2.88,3
+C-SPARQLBench,including,206,Virtuoso,76,66,39,25,2.06,1
+C-SPARQLBench,including,206,QLever,72,62,32,40,2.19,2
+C-SPARQLBench,including,206,Tentris,21,44,69,72,2.93,4

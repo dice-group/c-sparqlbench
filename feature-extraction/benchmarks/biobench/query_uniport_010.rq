@@ -1,0 +1,1 @@
+PREFIX : <http://purl.uniprot.org/core/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT ?related WHERE { ?protein a :Protein . ?protein :classifiedWith <http://purl.uniprot.org/keywords/3> . ?protein rdfs:seeAlso ?related }

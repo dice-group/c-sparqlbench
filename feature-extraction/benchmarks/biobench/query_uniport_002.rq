@@ -1,0 +1,1 @@
+PREFIX :<http://purl.uniprot.org/core/> SELECT ?x  WHERE { ?x a :Taxon . } limit 300 offset 200000

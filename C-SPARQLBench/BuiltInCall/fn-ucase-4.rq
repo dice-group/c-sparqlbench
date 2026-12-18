@@ -1,0 +1,18 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1  wdt:P31   wde:Q5 ;
+           wdt:P106  wde:Q937857 ;
+           wdt:P21   ?var2 ;
+           wdt:P27   ?var3
+    OPTIONAL
+      { ?var1  url:description  ?var4
+        FILTER ( LANG(?var4) = "es" )
+        FILTER CONTAINS(UCASE(?var4), "Futbolista")
+      }
+  }
+LIMIT   3

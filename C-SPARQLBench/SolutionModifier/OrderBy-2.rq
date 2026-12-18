@@ -1,0 +1,15 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2 (COUNT(?var1) AS ?var3)
+WHERE
+  { BIND(wde:Q127282 AS ?var4)
+    BIND(LANG(?var1) AS ?var2)
+    ?var5  url:description  ?var1 ;
+           wdt:P31          wde:Q16521 .
+    ?var5 (wdt:P171)* ?var4
+  }
+GROUP BY ?var1 ?var2
+ORDER BY DESC(?var3)
+LIMIT   100

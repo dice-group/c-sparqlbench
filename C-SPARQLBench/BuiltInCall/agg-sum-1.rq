@@ -1,0 +1,10 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (SUM(?var2) AS ?var3)
+WHERE
+  { ?var4  wdt:P31    wde:Q515 ;
+           wdt:P17    ?var1 ;
+           wdt:P1082  ?var2
+  }
+GROUP BY ?var1

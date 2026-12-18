@@ -1,0 +1,23 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { ?var1  wdt:P348  ?var2
+    OPTIONAL
+      { ?var1  <http://www.wikidata.org/prop/P348>  _:b0 .
+        _:b0   <http://www.wikidata.org/prop/qualifier/P548>  ?var3 ;
+               <http://www.wikidata.org/prop/qualifier/P306>  ?var4
+        OPTIONAL
+          { ?var3  rdfs:label  ?var5
+            FILTER ( LANG(?var5) = "en" )
+          }
+        OPTIONAL
+          { ?var4  rdfs:label  ?var6
+            FILTER ( LANG(?var6) = "en" )
+          }
+      }
+    ?var1  wdt:P3454  ?var7
+    FILTER ( ( ?var7 = "vlc" ) || ( ?var7 = "nginx" ) )
+  }

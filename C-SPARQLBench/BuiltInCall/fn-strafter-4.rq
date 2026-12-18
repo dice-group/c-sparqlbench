@@ -1,0 +1,15 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 (STR(?var2) AS ?var3)
+WHERE
+  {   { ?var1 wdt:P279/(wdt:P31)* wde:Q14827288 }
+    UNION
+      { ?var1 wdt:P137|wdt:P127 wde:Q180 }
+    ?var1  wdt:P856  ?var2
+    OPTIONAL
+      { ?var1  wdt:P576  ?var4 }
+    FILTER ( ! BOUND(?var4) )
+    FILTER ( ( STRAFTER(STR(?var2), ".org") != "/" ) || STRSTARTS(STR(?var2), "http:") )
+  }

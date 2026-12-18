@@ -1,0 +1,1 @@
+PREFIX :<http://purl.uniprot.org/core/> PREFIX skos:<http://www.w3.org/2004/02/skos/core#> SELECT ?protein ?name WHERE { ?protein a :Protein . ?protein :recommendedName ?nameH . ?nameH :fullName ?name . ?protein :encodedBy ?gene . ?gene skos:prefLabel ?text . FILTER REGEX(?text, "DNA") }

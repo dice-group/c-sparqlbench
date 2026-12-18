@@ -1,0 +1,7 @@
+test_id,test_name,runtime_seconds,result,pre_triples,post_triples,notes
+load-01,Wikidata LOAD 1,2.006812334060669,PASS,0,80000,Modified 80000 triples
+load-02,Wikidata LOAD 2,2.1503803730010986,PASS,0,80000,Modified 80000 triples
+load-03,Wikidata LOAD 3,2.893909215927124,PASS,0,100000,Modified 100000 triples
+load-04,Wikidata LOAD 4,2.7267098426818848,PASS,0,100000,Modified 100000 triples
+load-05,Wikidata LOAD 5,2.6584088802337646,PASS,0,100000,Modified 100000 triples
+load-06,Wikidata LOAD 6,2.79390549659729,PASS,0,100000,Modified 100000 triples

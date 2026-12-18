@@ -1,0 +1,24 @@
+PREFIX wd:  <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT
+    ?person
+    ?birthDate
+    ?currentDateTime
+    ?minute
+    ?birthMinute
+    ?elapsedTime
+WHERE {
+    ?person wdt:P31 wd:Q5 ;
+            wdt:P569 ?birthDate .
+
+    BIND(NOW() AS ?currentDateTime)
+
+    BIND(MINUTES(?currentDateTime) AS ?minute)
+
+    BIND(MINUTES(?birthDate) AS ?birthMinute)
+
+    BIND((?currentDateTime - ?birthDate) AS ?elapsedTime)
+}
+ORDER BY DESC(?birthDate)
+LIMIT 9500

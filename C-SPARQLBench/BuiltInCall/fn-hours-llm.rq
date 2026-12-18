@@ -1,0 +1,60 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT
+    ?person
+    ?personLabel
+    ?birthDate
+    ?birthYear
+    ?birthMonth
+    ?birthDay
+    ?birthHour
+    ?occupationLabel
+    ?countryLabel
+    ?birthPlaceLabel
+    ?timeCategory
+WHERE {
+    ?person
+        wdt:P31 wd:Q5 ;
+        wdt:P569 ?birthDate ;
+        wdt:P106 ?occupation ;
+        wdt:P27 ?country ;
+        wdt:P19 ?birthPlace ;
+        rdfs:label ?personLabel .
+
+    FILTER(LANG(?personLabel) = "en")
+
+    OPTIONAL {
+        ?occupation rdfs:label ?occupationLabel .
+        FILTER(LANG(?occupationLabel) = "en")
+    }
+
+    OPTIONAL {
+        ?country rdfs:label ?countryLabel .
+        FILTER(LANG(?countryLabel) = "en")
+    }
+
+    OPTIONAL {
+        ?birthPlace rdfs:label ?birthPlaceLabel .
+        FILTER(LANG(?birthPlaceLabel) = "en")
+    }
+
+    BIND(YEAR(?birthDate) AS ?birthYear)
+    BIND(MONTH(?birthDate) AS ?birthMonth)
+    BIND(DAY(?birthDate) AS ?birthDay)
+    BIND(HOURS(?birthDate) AS ?birthHour)
+
+    BIND(
+        IF(?birthHour < 6, "Night",
+            IF(?birthHour < 12, "Morning",
+                IF(?birthHour < 18, "Afternoon", "Evening")
+            )
+        ) AS ?timeCategory
+    )
+
+    FILTER(?birthYear >= 1900 && ?birthYear <= 2000)
+}
+ORDER BY DESC(?birthYear) DESC(?birthMonth)
+LIMIT 1000

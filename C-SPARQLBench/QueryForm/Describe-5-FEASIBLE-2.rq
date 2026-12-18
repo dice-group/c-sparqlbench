@@ -1,0 +1,7 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+DESCRIBE ?var1
+WHERE
+  { ?var1  wdt:P31  wde:Q571 }
+LIMIT   1000

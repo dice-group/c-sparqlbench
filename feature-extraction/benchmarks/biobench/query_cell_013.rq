@@ -1,0 +1,1 @@
+PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#> PREFIX ssb:<http://www.semantic-systems-biology.org/SSB#> PREFIX cco:<http://www.semantic-systems-biology.org/cco#> SELECT ?name ?CCO_id WHERE {    ?CCO_id   ssb:is_a     cco:CCO_P0000160.   ?CCO_id   rdfs:label   ?name.  }

@@ -1,0 +1,12 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label
+WHERE
+  { ?var1  wdt:P932    _:b0 ;
+           rdfs:label  ?var1Label
+    FILTER ( LANG(?var1Label) = "en" )
+    FILTER STRENDS(STR(?var1Label), "*.")
+  }
+LIMIT   400

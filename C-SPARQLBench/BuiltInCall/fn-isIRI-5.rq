@@ -1,0 +1,17 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  *
+WHERE
+  { wde:Q18605540
+              ?var1       ?var2 .
+    ?var3     ?var4       ?var1 ;
+              rdf:type    wikibase:Property ;
+              rdfs:label  ?var5Label
+    FILTER ( LANG(?var5Label) = "en" )
+    FILTER ISIRI(?var2)
+  }
+ORDER BY ASC(xsd:integer(?var6))

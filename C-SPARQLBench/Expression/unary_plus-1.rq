@@ -1,0 +1,22 @@
+PREFIX wd:  <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT ?person ?occupation ?score
+WHERE {
+  VALUES ?person {
+    wd:Q42
+    wd:Q937
+    wd:Q5296
+  }
+
+  ?person wdt:P106 ?occupation .
+
+  OPTIONAL {
+    ?person wdt:P569 ?birthDate .
+  }
+
+  BIND(10 AS ?x)
+  BIND(+?x AS ?score)
+
+  FILTER(?score >= 5)
+}

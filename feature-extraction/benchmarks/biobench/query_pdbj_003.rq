@@ -1,0 +1,1 @@
+prefix pdbjrdf: <https://rdf.wwpdb.org/pdb/>prefix pdbjschema:<https://rdf.wwpdb.org/schema/pdbx-v50.owl#>select ?citation ?predicate ?contents where { 	               <https://rdf.wwpdb.org/pdb/107L>     pdbjschema:has_citationCategory  ?citationCategory.            ?citationCategory pdbjschema:has_citation ?citation. ?citation ?predicate ?contents}

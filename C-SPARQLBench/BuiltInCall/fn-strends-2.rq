@@ -1,0 +1,14 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2Label
+WHERE
+  {   { ?var1 wdt:P31/(wdt:P279)* wde:Q8502 }
+    UNION
+      { ?var1 wdt:P31/(wdt:P279)* wde:Q54050 }
+    ?var1  wdt:P17     wde:Q213 ;
+           rdfs:label  ?var2Label
+    FILTER ( ( LANG(?var2Label) = "cs" ) && STRENDS(?var2Label, " m)") )
+  }

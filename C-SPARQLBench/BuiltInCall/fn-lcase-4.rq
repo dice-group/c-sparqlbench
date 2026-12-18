@@ -1,0 +1,30 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  {   { BIND("string1" AS ?var3)
+        ?var1  wdt:P31          wde:Q39715 ;
+               url:description  ?var2
+        FILTER ( LANG(?var2) = "en" )
+        ?var1  wdt:P17     ?var4 ;
+               rdfs:label  ?var4Label
+        FILTER ( LANG(?var4Label) = "en" )
+        FILTER CONTAINS(STR(?var2), STR(?var4Label))
+      }
+    UNION
+      { BIND("string2" AS ?var3)
+        ?var1  wdt:P31          wde:Q39715 ;
+               url:description  ?var2
+        FILTER ( LANG(?var2) = "en" )
+        FILTER STRSTARTS(LCASE(STR(?var2)), "a ")
+      }
+    UNION
+      { BIND(wde:Q884375 AS ?var1)
+        BIND("string3" AS ?var2)
+        BIND("n/a" AS ?var3)
+      }
+  }

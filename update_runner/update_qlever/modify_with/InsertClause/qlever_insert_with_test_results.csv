@@ -1,0 +1,5 @@
+Test ID,Test Name,Request,Runtime (seconds),Result
+insert-with-01,INSERT WITH: Add end date to organizations,insert-with-01.ru,0.5669504068791866,PASS
+insert-with-02,INSERT WITH: Add start date to classified items,insert-with-02.ru,0.7928899172693491,PASS
+insert-with-03,INSERT WITH: Add animal classification to gene IDs,insert-with-03.ru,0.26597194839268923,PASS
+insert-with-04,INSERT WITH: Copy UniProt IDs to new property,insert-with-04.ru,0.26997117325663567,PASS

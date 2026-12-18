@@ -1,0 +1,11 @@
+PATH,
+,
+,
+count,
+1,AltPath
+2,InversePath
+3,negated_path
+4,oneOrMorePath
+5,SeqPath
+6,ZeroOrMorePath
+7,ZeroOrOnePath

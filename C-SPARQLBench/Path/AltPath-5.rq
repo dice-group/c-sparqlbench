@@ -1,0 +1,38 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 (GROUP_CONCAT(?var2) AS ?var3) (GROUP_CONCAT(?var4) AS ?var5)
+WHERE
+  { ?var1  wdt:P31    wde:Q21191270 ;
+           wdt:P4908  ?var6 ;
+           wdt:P179   wde:Q147235
+    OPTIONAL
+      { ?var6  <http://www.wikidata.org/prop/P179>  _:b0 .
+        _:b0   <http://www.wikidata.org/prop/qualifier/P1545>  ?var7
+      }
+    OPTIONAL
+      { ?var1  <http://www.wikidata.org/prop/P4908>  _:b1 .
+        _:b1   <http://www.wikidata.org/prop/qualifier/P1545>  ?var8
+      }
+    OPTIONAL
+      { ?var1  <http://www.wikidata.org/prop/P179>  _:b2 .
+        _:b2   <http://www.wikidata.org/prop/qualifier/P1545>  ?var9
+      }
+    OPTIONAL
+      { _:b3  url:about       ?var1 ;
+              url:inLanguage  ?var2 ;
+              url:name        ?var10 .
+        _:b3 url:isPartOf/<http://wikiba.se/ontology#wikiGroup> "wikipedia"
+      }
+    OPTIONAL
+      { ?var1   wdt:P361        ?var11 .
+        ?var11  wdt:P31         wde:Q21664088 .
+        _:b4    url:about       ?var11 ;
+                url:inLanguage  ?var4 ;
+                url:name        ?var10 .
+        _:b4 url:isPartOf/<http://wikiba.se/ontology#wikiGroup> "wikipedia"
+      }
+  }
+GROUP BY ?var1

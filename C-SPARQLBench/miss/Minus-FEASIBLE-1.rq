@@ -1,0 +1,44 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 (GROUP_CONCAT(?var3 ; separator='<br />') AS ?var4) ?var5 ?var6 (GROUP_CONCAT(?var7 ; separator='<br />') AS ?var8) ?var9 (COUNT(?var10) AS ?var11) (GROUP_CONCAT(?var12 ; separator='<br />') AS ?var13) ?var14
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q10864048 .
+    ?var1  wdt:P17  wde:Q884
+    OPTIONAL
+      { ?var1  wdt:P1313  ?var2 .
+        ?var2  wdt:P31    ?var3
+        MINUS
+          { ?var2  wdt:P576  _:b0 }
+      }
+    OPTIONAL
+      { ?var5  wdt:P1001  ?var1 .
+        ?var5 wdt:P31/wdt:P279 wde:Q11204
+        OPTIONAL
+          { ?var5  wdt:P4253  ?var9 }
+        OPTIONAL
+          { ?var6  wdt:P361  ?var5 ;
+                   wdt:P279  wde:Q4175034 ;
+                   wdt:P31   ?var7
+            MINUS
+              { ?var6  wdt:P576  _:b1 }
+          }
+        OPTIONAL
+          { ?var15  <http://www.wikidata.org/prop/statement/P279>  wde:Q192611 ;
+                    <http://www.wikidata.org/prop/qualifier/P642>  ?var5 .
+            ?var14  <http://www.wikidata.org/prop/P279>  ?var15 .
+            ?var10 wdt:P31/(wdt:P279)* ?var14 .
+            ?var10  rdfs:label  ?var12
+            FILTER ( LANG(?var12) = "en" )
+            MINUS
+              { ?var10  wdt:P576  _:b2 }
+          }
+        MINUS
+          { ?var5  wdt:P576  _:b3 }
+      }
+    MINUS
+      { ?var1  wdt:P576  _:b4 }
+  }
+GROUP BY ?var1 ?var2 ?var3 ?var5 ?var6 ?var7 ?var9 ?var14

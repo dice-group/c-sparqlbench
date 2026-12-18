@@ -1,0 +1,1 @@
+PREFIX  skos: <http://www.w3.org/2004/02/skos/core#>  SELECT  ?film ?x ?y WHERE   { ?film skos:subject <http://dbpedia.org/resource/Category:American_films> .     ?film ?x ?y   }

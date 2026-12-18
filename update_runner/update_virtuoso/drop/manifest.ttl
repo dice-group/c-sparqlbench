@@ -1,0 +1,77 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix :      <http://www.wikidata.org/benchmark/sparql11/drop/manifest#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mf:    <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix ut:    <http://www.w3.org/2009/sparql/tests/test-update#> .
+@prefix dawgt: <http://www.w3.org/2001/sw/DataAccess/tests/test-dawg#> .
+
+<>  rdf:type mf:Manifest ;
+    rdfs:label "Wikidata DROP Tests" ;
+    rdfs:comment "Tests for SPARQL 1.1 UPDATE DROP against real Wikidata data" ;
+    mf:entries
+    ( 
+    :wkdrop-01
+    :wkdrop-02
+    :wkdrop-03
+    :wkdrop-04
+    ) .
+
+:wkdrop-01 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata DROP DEFAULT" ;
+    rdfs:comment "This is a DROP of the default graph" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <drop-01.ru> ;
+                ut:data <drop-default.ttl> ;
+                ut:graphData [ ut:graph <drop-g1.ttl> ;
+                               rdfs:label "http://example.org/g1" ] ;
+                ut:graphData [ ut:graph <drop-g2.ttl> ;
+                               rdfs:label "http://example.org/g2" ]
+              ] ;
+    mf:result [ ut:graphData [ ut:graph <drop-g1.ttl> ;
+                               rdfs:label "http://example.org/g1" ] ;
+                ut:graphData [ ut:graph <drop-g2.ttl> ;
+                               rdfs:label "http://example.org/g2" ]
+              ] .
+
+:wkdrop-02 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata DROP GRAPH" ;
+    rdfs:comment "This is a DROP of an existing named graph" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <drop-02.ru> ;
+                ut:data <drop-default.ttl> ;
+                ut:graphData [ ut:graph <drop-g1.ttl> ;
+                               rdfs:label "http://example.org/g1" ] ;
+                ut:graphData [ ut:graph <drop-g2.ttl> ;
+                               rdfs:label "http://example.org/g2" ]
+              ] ;
+    mf:result [ ut:data <drop-default.ttl> ;
+                ut:graphData [ ut:graph <drop-g2.ttl> ;
+                               rdfs:label "http://example.org/g2" ]
+              ] .
+
+:wkdrop-03 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata DROP NAMED" ;
+    rdfs:comment "This is a DROP of all the named graphs" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <drop-03.ru> ;
+                ut:data <drop-default.ttl> ;
+                ut:graphData [ ut:graph <drop-g1.ttl> ;
+                               rdfs:label "http://example.org/g1" ] ;
+                ut:graphData [ ut:graph <drop-g2.ttl> ;
+                               rdfs:label "http://example.org/g2" ]
+              ] ;
+    mf:result [ ut:data <drop-default.ttl> ;
+              ] .
+
+:wkdrop-04 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata DROP ALL" ;
+    rdfs:comment "This is a DROP of all graphs (default and named)" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <drop-04.ru> ;
+                ut:data <drop-default.ttl> ;
+                ut:graphData [ ut:graph <drop-g1.ttl> ;
+                               rdfs:label "http://example.org/g1" ] ;
+                ut:graphData [ ut:graph <drop-g2.ttl> ;
+                               rdfs:label "http://example.org/g2" ]
+              ] ;
+    mf:result [ ] .

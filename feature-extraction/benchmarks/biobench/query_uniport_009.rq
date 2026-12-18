@@ -1,0 +1,1 @@
+PREFIX :<http://purl.uniprot.org/core/> SELECT ?protein ?begin ?end WHERE { ?protein a :Protein . ?protein :annotation ?annotation . ?annotation a :Transmembrane_Annotation . ?annotation :range ?range . ?range :begin ?begin . ?range :end ?end } limit 200 offset 30000

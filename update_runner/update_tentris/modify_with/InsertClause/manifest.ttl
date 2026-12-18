@@ -1,0 +1,82 @@
+@prefix mf:     <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix ut:     <http://www.w3.org/2009/sparql/tests/test-update#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcat:   <http://www.w3.org/ns/dcat#> .
+
+<> a mf:Manifest ;
+   dcat:title "SPARQL 1.1 INSERT WITH Benchmark Tests - Wikidata" ;
+   dcat:description "Benchmark tests for INSERT WITH operations on Wikidata subgraph data" ;
+   mf:entries (
+      <#insert-with-01>
+      <#insert-with-02>
+      <#insert-with-03>
+      <#insert-with-04>
+   ) .
+
+<#insert-with-01> a mf:UpdateEvaluationTest ;
+   mf:name "INSERT WITH: Add end date to organizations" ;
+   rdfs:comment "Uses WITH clause to add end date (P582) to all organization entities (Q16521) in named graph" ;
+   mf:action [
+      ut:request <insert-with-01.ru> ;
+      ut:graphData [
+         rdfs:label "http://example.org/g1" ;
+         ut:graph <g01.ttl>
+      ]
+   ] ;
+   mf:result [
+      ut:graphData [
+         rdfs:label "http://example.org/g1" ;
+         ut:graph <insert-with-01-post.ttl>
+      ]
+   ] .
+
+<#insert-with-02> a mf:UpdateEvaluationTest ;
+   mf:name "INSERT WITH: Add start date to classified items" ;
+   rdfs:comment "Uses WITH clause to add start date (P580) to all entities with classification (P31) in named graph" ;
+   mf:action [
+      ut:request <insert-with-02.ru> ;
+      ut:graphData [
+         rdfs:label "http://example.org/g1" ;
+         ut:graph <g01.ttl>
+      ]
+   ] ;
+   mf:result [
+      ut:graphData [
+         rdfs:label "http://example.org/g1" ;
+         ut:graph <insert-with-02-post.ttl>
+      ]
+   ] .
+
+<#insert-with-03> a mf:UpdateEvaluationTest ;
+   mf:name "INSERT WITH: Add animal classification to gene IDs" ;
+   rdfs:comment "Uses WITH clause to add animal (Q140) classification to entities with gene IDs (P685) in named graph" ;
+   mf:action [
+      ut:request <insert-with-03.ru> ;
+      ut:graphData [
+         rdfs:label "http://example.org/g1" ;
+         ut:graph <g01.ttl>
+      ]
+   ] ;
+   mf:result [
+      ut:graphData [
+         rdfs:label "http://example.org/g1" ;
+         ut:graph <insert-with-03-post.ttl>
+      ]
+   ] .
+
+<#insert-with-04> a mf:UpdateEvaluationTest ;
+   mf:name "INSERT WITH: Copy UniProt IDs to new property" ;
+   rdfs:comment "Uses WITH clause to copy UniProt IDs (P846) to new property (P244) in named graph via pattern matching" ;
+   mf:action [
+      ut:request <insert-with-04.ru> ;
+      ut:graphData [
+         rdfs:label "http://example.org/g1" ;
+         ut:graph <g01.ttl>
+      ]
+   ] ;
+   mf:result [
+      ut:graphData [
+         rdfs:label "http://example.org/g1" ;
+         ut:graph <insert-with-04-post.ttl>
+      ]
+   ] .

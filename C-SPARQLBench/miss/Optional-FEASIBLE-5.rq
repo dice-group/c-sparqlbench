@@ -1,0 +1,12 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { ?var1  wdt:P220  ?var2
+    OPTIONAL
+      { ?var1  rdfs:label  ?var3
+        FILTER ( LANG(?var3) = "tpi" )
+      }
+  }

@@ -1,0 +1,12 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (MIN(?var1Label) AS ?var2)
+WHERE
+  { ?var1  wdt:P31     wde:Q5741069 ;
+           rdfs:label  ?var1Label
+    FILTER STRSTARTS(?var1Label, "M")
+  }
+GROUP BY ?var1

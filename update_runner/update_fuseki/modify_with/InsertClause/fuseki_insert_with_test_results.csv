@@ -1,0 +1,5 @@
+test_id,test_name,runtime_seconds,result,pre_triples,post_triples,inserted,notes
+insert-with-01,INSERT WITH: Add end date to organizations,0.1283021541312337,PASS,100000,119353,19353,Inserted 19353 triples (expected 19353)
+insert-with-02,INSERT WITH: Add start date to classified items,0.1528405286371708,PASS,100000,119353,19353,Inserted 19353 triples (expected 19353)
+insert-with-03,INSERT WITH: Add animal classification to gene IDs,0.0033535435795783997,PASS,100000,100189,189,Inserted 189 triples (expected 189)
+insert-with-04,INSERT WITH: Copy UniProt IDs to new property,0.00569233950227499,PASS,100000,100454,454,Inserted 454 triples (expected 454)

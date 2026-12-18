@@ -1,0 +1,5 @@
+Test ID,Test Name,Request,Runtime (seconds),Result
+wkdrop-01,Wikidata DROP DEFAULT,drop-01.ru,0.007748255506157875,PASS
+wkdrop-02,Wikidata DROP GRAPH,drop-02.ru,0.008300566114485264,PASS
+wkdrop-03,Wikidata DROP NAMED,drop-03.ru,0.01149296760559082,PASS
+wkdrop-04,Wikidata DROP ALL,drop-04.ru,0.01325716357678175,PASS

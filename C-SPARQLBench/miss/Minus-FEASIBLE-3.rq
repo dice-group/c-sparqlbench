@@ -1,0 +1,23 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3
+WHERE
+  { ?var1  wdt:P31  wde:Q484170
+    MINUS
+      { ?var1  wdt:P576  _:b0 }
+    MINUS
+      { ?var1  <http://www.wikidata.org/prop/P31>  _:b1 .
+        _:b1   <http://www.wikidata.org/prop/statement/P31>  wde:Q484170 ;
+               <http://www.wikidata.org/prop/qualifier/P582>  _:b2
+      }
+    ?var1  wdt:P131  ?var2 .
+    ?var2  wdt:P31   wde:Q6465 .
+    ?var1  wdt:P131  ?var3 .
+    ?var3  wdt:P31   wde:Q6465
+    MINUS
+      { ?var2  wdt:P576  _:b3 }
+    MINUS
+      { ?var3  wdt:P576  _:b4 }
+    FILTER ( ?var2 != ?var3 )
+  }

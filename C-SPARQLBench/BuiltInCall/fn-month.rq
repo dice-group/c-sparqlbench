@@ -1,0 +1,10 @@
+PREFIX wd:  <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT ?person ?birthDate ?birthMonth
+WHERE {
+    ?person wdt:P569 ?birthDate .
+
+    BIND(MONTH(?birthDate) AS ?birthMonth)
+}
+LIMIT 1000

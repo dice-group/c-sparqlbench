@@ -1,0 +1,18 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { ?var1  wdt:P31   wde:Q783794 ;
+           wdt:P571  ?var2 ;
+           wdt:P17   ?var5
+    OPTIONAL
+      { ?var1  rdfs:label  ?var4 .
+        ?var5  rdfs:label  ?var3
+        FILTER ( LANG(?var4) = "en" )
+        FILTER ( LANG(?var3) = "en" )
+      }
+  }
+LIMIT   100

@@ -1,0 +1,19 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  (AVG(?var1) AS ?var2) (COUNT(?var3) AS ?var4) ?var5 ?var6
+WHERE
+  { ?var3  wdt:P31    wde:Q11424 ;
+           wdt:P57    ?var5 .
+    ?var5  wdt:P31    wde:Q5 .
+    ?var3  wdt:P577   ?var7 ;
+           wdt:P136   ?var8 .
+    ?var8  wdt:P31    wde:Q201658 .
+    ?var3  wdt:P495   ?var6 .
+    ?var6  wdt:P31    wde:Q6256 .
+    ?var3  wdt:P2047  ?var1
+    FILTER ( ?var8 = wde:Q157443 )
+    FILTER ( ?var7 >= "2017-07-01T00:00:00Z"^^xsd:dateTime )
+  }
+GROUP BY ?var5 ?var6

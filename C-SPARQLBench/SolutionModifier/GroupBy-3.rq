@@ -1,0 +1,38 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3 (COUNT(DISTINCT ?var4Label) AS ?var5)
+WHERE
+  {   { ?var1  wdt:P361  wde:Q7460345 }
+    UNION
+      { ?var1  wdt:P361  wde:Q19847194 }
+    UNION
+      { ?var1  wdt:P361  wde:Q7460348 }
+    UNION
+      { ?var1  wdt:P361  wde:Q19847180 }
+    UNION
+      { ?var1  wdt:P361  wde:Q7460342 }
+    UNION
+      { ?var1  wdt:P361  wde:Q7460344 }
+    UNION
+      { ?var1  wdt:P361  wde:Q19847189 }
+    UNION
+      { ?var1  wdt:P361  wde:Q3958716 }
+    UNION
+      { ?var1  wdt:P361  wde:Q7460350 }
+    UNION
+      { ?var1  wdt:P361  wde:Q7460340 }
+    UNION
+      { ?var1  wdt:P279  wde:Q1075 }
+    UNION
+      { ?var1  wdt:P31  wde:Q1075 }
+    ?var1  wdt:P465    ?var3 ;
+           rdfs:label  ?var4Label
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2 }
+    FILTER ( LANG(?var2) = "en" )
+  }
+GROUP BY ?var1 ?var2 ?var3
+ORDER BY DESC(?var5)

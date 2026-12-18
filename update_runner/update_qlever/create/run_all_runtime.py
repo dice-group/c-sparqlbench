@@ -1,0 +1,1537 @@
+#!/usr/bin/env python3
+
+import csv
+import json
+import re
+import os
+import base64
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+from rdflib import Graph, URIRef, Literal, BNode
+from rdflib.namespace import RDF
+
+
+# ============================================================
+# Configuration
+# ============================================================
+
+BASE_DIR = Path(__file__).resolve().parent
+
+# Qlever server (dedicated instance; see ../README.md)
+QLEVER_URL = os.environ.get(
+    "QLEVER_URL",
+    "http://127.0.0.1:7001"
+).rstrip("/")
+
+SPARQL_UPDATE_ENDPOINT = os.environ.get(
+    "SPARQL_UPDATE_ENDPOINT",
+    f"{QLEVER_URL}/api/update"
+)
+
+SPARQL_ENDPOINT = os.environ.get(
+    "SPARQL_ENDPOINT",
+    f"{QLEVER_URL}/api/sparql"
+)
+
+# Authentication is off by default in Qlever; set both to enable Basic auth
+QLEVER_USER = os.environ.get("QLEVER_USER", "")
+
+QLEVER_TOKEN = os.environ.get("QLEVER_TOKEN", "benchmark-token")
+
+MANIFEST_FILE = BASE_DIR / "manifest.ttl"
+
+CSV_FILE = BASE_DIR / "qlever_create_test_results.csv"
+
+# The manifest uses this stand-in IRI to identify the default graph.
+DEFAULT_GRAPH = "http://example.org/default"
+
+# QLever's unqualified triple patterns use a union default graph. This
+# special dataset URI selects only QLever's actual default graph.
+QLEVER_DEFAULT_GRAPH_URI = (
+    "http://qlever.cs.uni-freiburg.de/"
+    "builtin-functions/default-graph"
+)
+
+# Each INSERT DATA request stays far below Qlever's request size limits
+LOAD_BATCH_SIZE = 1000
+
+
+# ============================================================
+# RDF namespaces
+# ============================================================
+
+MF = "http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#"
+UT = "http://www.w3.org/2009/sparql/tests/test-update#"
+RDFS = "http://www.w3.org/2000/01/rdf-schema#"
+
+MF_NAME = URIRef(MF + "name")
+MF_ACTION = URIRef(MF + "action")
+MF_RESULT = URIRef(MF + "result")
+MF_ENTRIES = URIRef(MF + "entries")
+
+UT_REQUEST = URIRef(UT + "request")
+UT_DATA = URIRef(UT + "data")
+UT_GRAPH_DATA = URIRef(UT + "graphData")
+UT_GRAPH = URIRef(UT + "graph")
+
+RDFS_LABEL = URIRef(RDFS + "label")
+
+
+# ============================================================
+# Qlever SPARQL Protocol over HTTP (/update, /sparql)
+# ============================================================
+
+def _headers(content_type, accept=None):
+
+    headers = {"Content-Type": content_type}
+
+    if accept:
+        headers["Accept"] = accept
+
+    if QLEVER_TOKEN:
+        headers["Authorization"] = f"Bearer {QLEVER_TOKEN}"
+
+    return headers
+
+
+def _post(url, body, content_type, accept=None, timeout=300):
+
+    request = urllib.request.Request(
+        url,
+        data=body.encode("utf-8"),
+        headers=_headers(content_type, accept),
+        method="POST"
+    )
+
+    try:
+        with urllib.request.urlopen(
+            request,
+            timeout=timeout
+        ) as response:
+            return response.read().decode("utf-8")
+
+    except urllib.error.HTTPError as e:
+        text = e.read().decode(
+            "utf-8",
+            errors="replace"
+        )[:500]
+        raise RuntimeError(
+            f"HTTP {e.code} from {url}: {text}"
+        )
+
+    except urllib.error.URLError as e:
+        raise RuntimeError(
+            f"Cannot reach {url}: {e.reason}"
+        )
+
+
+def run_update(update):
+
+    return _post(
+        SPARQL_UPDATE_ENDPOINT,
+        update,
+        "application/sparql-update"
+    )
+
+
+def query_json(query, default_graph_uri=None):
+
+    url = SPARQL_ENDPOINT
+
+    # SPARQL Protocol dataset parameter. Keep the existing endpoint and
+    # all existing callers unchanged unless a specific default graph is
+    # requested.
+    if default_graph_uri:
+
+        separator = "&" if "?" in url else "?"
+
+        url += (
+            separator
+            + urllib.parse.urlencode({
+                "default-graph-uri": default_graph_uri
+            })
+        )
+
+    return json.loads(
+        _post(
+            url,
+            query,
+            "application/sparql-query",
+            accept="application/sparql-results+json",
+            timeout=180
+        )
+    )
+
+
+def list_example_graphs():
+
+    data = query_json(
+        "SELECT DISTINCT ?g "
+        "WHERE { GRAPH ?g { ?s ?p ?o } }"
+    )
+
+    return [
+        b["g"]["value"]
+        for b in data["results"]["bindings"]
+        if b["g"]["value"].startswith("http://example.org/")
+    ]
+
+
+def count_default_graph():
+
+    data = query_json(
+        "SELECT (COUNT(*) AS ?c) WHERE { ?s ?p ?o }",
+        default_graph_uri=QLEVER_DEFAULT_GRAPH_URI
+    )
+
+    return int(
+        data["results"]["bindings"][0]["c"]["value"]
+    )
+
+
+# ============================================================
+# RDF helpers
+# ============================================================
+
+def parse_ttl(filename):
+
+    graph = Graph()
+
+    graph.parse(
+        filename,
+        format="turtle"
+    )
+
+    return graph
+
+
+def rdf_file_path(uri):
+
+    # Handle relative and absolute URIs
+    uri_str = str(uri).strip()
+    
+    # Remove angle brackets if present
+    if uri_str.startswith("<") and uri_str.endswith(">"):
+        uri_str = uri_str[1:-1]
+    
+    # Handle file:// URIs - extract path with subdirectories
+    if uri_str.startswith("file://"):
+        path = uri_str[7:]  # Remove "file://"
+        full_path = Path(path)
+        # Look for subdirectory markers and reconstruct relative path
+        parts_list = list(full_path.parts)
+        for i, part in enumerate(parts_list):
+            if part in ["pre", "post", "queries"]:
+                rel_path = "/".join(parts_list[i:])
+                return BASE_DIR / rel_path
+        # If no subdirectory found, just return filename
+        return BASE_DIR / full_path.name
+    
+    # Handle relative paths with subdirectories like "pre/add-01-pre.ttl"
+    if "/" in uri_str:
+        return BASE_DIR / uri_str
+    
+    # Handle simple filenames like "add-01-pre.ttl" or "add-default.ttl"
+    return BASE_DIR / uri_str
+
+
+# ============================================================
+# Load named graph
+# ============================================================
+
+def load_graph(ttl_file, graph_uri):
+
+    graph = parse_ttl(
+        ttl_file
+    )
+
+    triples = [
+        f"{s.n3()} {p.n3()} {o.n3()} ."
+        for s, p, o in graph
+    ]
+
+    if not triples:
+        return graph
+
+    for i in range(0, len(triples), LOAD_BATCH_SIZE):
+        batch = triples[i:i + LOAD_BATCH_SIZE]
+        triple_text = " ".join(batch)
+
+        query = (
+            f"INSERT DATA {{ "
+            f"GRAPH <{graph_uri}> {{ "
+            f"{triple_text} "
+            f"}} "
+            f"}}"
+        )
+
+        run_update(
+            query
+        )
+
+    return graph
+
+
+# ============================================================
+# Load default graph
+# ============================================================
+
+def load_default_graph(ttl_file):
+
+    graph = parse_ttl(
+        ttl_file
+    )
+
+    triples = [
+        f"{s.n3()} {p.n3()} {o.n3()} ."
+        for s, p, o in graph
+    ]
+
+    if not triples:
+        return graph
+
+    for i in range(0, len(triples), LOAD_BATCH_SIZE):
+        batch = triples[i:i + LOAD_BATCH_SIZE]
+        triple_text = " ".join(batch)
+
+        query = (
+            f"INSERT DATA {{ "
+            f"{triple_text} "
+            f"}}"
+        )
+
+        run_update(
+            query
+        )
+
+    return graph
+
+
+# ============================================================
+# Clear named graph
+# ============================================================
+
+def clear_graph(graph_uri):
+
+    run_update(
+        f"CLEAR SILENT GRAPH <{graph_uri}>"
+    )
+
+
+# ============================================================
+# Clear default graph
+# ============================================================
+
+def clear_default_graph():
+
+    run_update(
+        "CLEAR SILENT DEFAULT"
+    )
+
+
+# ============================================================
+# Execute update and measure runtime
+# ============================================================
+
+def execute_update(update_file):
+
+    update = update_file.read_text().strip()
+
+    command = update
+
+    start_time = time.perf_counter()
+
+    run_update(
+        command
+    )
+
+    end_time = time.perf_counter()
+
+    runtime = end_time - start_time
+
+    return runtime
+
+
+# ============================================================
+# Parse an "ADD [SILENT] <source> TO <target>" statement
+# ============================================================
+
+ADD_PATTERN = re.compile(
+    r"ADD\s+(SILENT\s+)?"
+    r"(DEFAULT|<[^>]+>)\s+TO\s+"
+    r"(DEFAULT|<[^>]+>)",
+    re.IGNORECASE
+)
+
+
+def parse_add_statement(update_text):
+    """
+    Extract (silent, source, target) from an ADD update request.
+    `source`/`target` are either the literal string "DEFAULT" or the
+    graph IRI (without angle brackets). Returns None if the request
+    text does not contain a recognizable ADD statement.
+    """
+
+    match = ADD_PATTERN.search(
+        update_text
+    )
+
+    if not match:
+        return None
+
+    silent = bool(
+        match.group(1)
+    )
+
+    def clean(token):
+        if token.upper() == "DEFAULT":
+            return "DEFAULT"
+        return token[1:-1]  # strip surrounding < >
+
+    source = clean(
+        match.group(2)
+    )
+
+    target = clean(
+        match.group(3)
+    )
+
+    return {
+        "silent": silent,
+        "source": source,
+        "target": target
+    }
+
+
+# ============================================================
+# SPARQL JSON -> RDFLib term
+# ============================================================
+
+def binding_to_term(binding):
+
+    value_type = binding["type"]
+
+    value = binding["value"]
+
+    if value_type == "uri":
+
+        return URIRef(
+            value
+        )
+
+    if value_type == "bnode":
+
+        return BNode(
+            value
+        )
+
+    if value_type == "literal":
+
+        datatype = binding.get(
+            "datatype"
+        )
+
+        language = binding.get(
+            "xml:lang"
+        )
+
+        if language:
+
+            return Literal(
+                value,
+                lang=language
+            )
+
+        if datatype:
+
+            return Literal(
+                value,
+                datatype=URIRef(
+                    datatype
+                )
+            )
+
+        return Literal(
+            value
+        )
+
+    raise ValueError(
+        f"Unknown SPARQL result type: "
+        f"{value_type}"
+    )
+
+
+# ============================================================
+# Extract named graph from Qlever
+# ============================================================
+
+def get_named_graph(graph_uri):
+
+    query = (
+        "SELECT ?s ?p ?o "
+        f"WHERE {{ "
+        f"GRAPH <{graph_uri}> "
+        f"{{ ?s ?p ?o }} "
+        f"}}"
+    )
+
+    data = query_json(
+        query
+    )
+
+    graph = Graph()
+
+    for result in data[
+        "results"
+    ]["bindings"]:
+
+        s = binding_to_term(
+            result["s"]
+        )
+
+        p = binding_to_term(
+            result["p"]
+        )
+
+        o = binding_to_term(
+            result["o"]
+        )
+
+        graph.add(
+            (s, p, o)
+        )
+
+    return graph
+
+
+# ============================================================
+# Extract default graph from Qlever
+# ============================================================
+
+def get_default_graph():
+
+    query = (
+        "SELECT ?s ?p ?o "
+        "WHERE { ?s ?p ?o }"
+    )
+
+    data = query_json(
+        query,
+        default_graph_uri=QLEVER_DEFAULT_GRAPH_URI
+    )
+
+    graph = Graph()
+
+    for result in data[
+        "results"
+    ]["bindings"]:
+
+        s = binding_to_term(
+            result["s"]
+        )
+
+        p = binding_to_term(
+            result["p"]
+        )
+
+        o = binding_to_term(
+            result["o"]
+        )
+
+        graph.add(
+            (s, p, o)
+        )
+
+    return graph
+
+
+# ============================================================
+# Compare RDF graphs
+# ============================================================
+
+def compare_graphs(
+    expected,
+    actual
+):
+
+    missing = expected - actual
+
+    extra = actual - expected
+
+    return missing, extra
+
+
+# ============================================================
+# Print graph differences
+# ============================================================
+
+def print_difference(
+    missing,
+    extra
+):
+
+    if missing:
+
+        print(
+            "\n    Missing triples:"
+        )
+
+        for s, p, o in sorted(
+            missing,
+            key=lambda x:
+                tuple(
+                    str(v)
+                    for v in x
+                )
+        ):
+
+            print(
+                f"      {s.n3()} "
+                f"{p.n3()} "
+                f"{o.n3()}"
+            )
+
+    if extra:
+
+        print(
+            "\n    Extra triples:"
+        )
+
+        for s, p, o in sorted(
+            extra,
+            key=lambda x:
+                tuple(
+                    str(v)
+                    for v in x
+                )
+        ):
+
+            print(
+                f"      {s.n3()} "
+                f"{p.n3()} "
+                f"{o.n3()}"
+            )
+
+
+# ============================================================
+# Read manifest
+# ============================================================
+
+def load_manifest():
+
+    manifest = Graph()
+
+    manifest.parse(
+        MANIFEST_FILE,
+        format="turtle"
+    )
+
+    return manifest
+
+
+# ============================================================
+# Get tests from mf:entries
+# ============================================================
+
+def get_test_entries(
+    manifest
+):
+
+    entries = list(
+        manifest.objects(
+            None,
+            MF_ENTRIES
+        )
+    )
+
+    if not entries:
+
+        raise RuntimeError(
+            "mf:entries not found in manifest."
+        )
+
+    head = entries[0]
+
+    tests = []
+
+    while head != RDF.nil:
+
+        first = manifest.value(
+            head,
+            RDF.first
+        )
+
+        if first is None:
+
+            break
+
+        tests.append(
+            first
+        )
+
+        head = manifest.value(
+            head,
+            RDF.rest
+        )
+
+    return tests
+
+
+# ============================================================
+# Parse one test
+# ============================================================
+
+def parse_test(
+    manifest,
+    test_uri
+):
+
+    name = manifest.value(
+        test_uri,
+        MF_NAME
+    )
+
+    action = manifest.value(
+        test_uri,
+        MF_ACTION
+    )
+
+    result = manifest.value(
+        test_uri,
+        MF_RESULT
+    )
+
+    request_uri = manifest.value(
+        action,
+        UT_REQUEST
+    )
+
+    request_file = rdf_file_path(
+        request_uri
+    )
+
+    action_data = list(
+        manifest.objects(
+            action,
+            UT_DATA
+        )
+    )
+
+    action_graphs = []
+
+    for graph_data in manifest.objects(
+        action,
+        UT_GRAPH_DATA
+    ):
+
+        graph_file = manifest.value(
+            graph_data,
+            UT_GRAPH
+        )
+
+        graph_label = manifest.value(
+            graph_data,
+            RDFS_LABEL
+        )
+
+        action_graphs.append(
+            (
+                rdf_file_path(
+                    graph_file
+                ),
+                str(
+                    graph_label
+                )
+            )
+        )
+
+    result_data = list(
+        manifest.objects(
+            result,
+            UT_DATA
+        )
+    )
+
+    result_graphs = []
+
+    for graph_data in manifest.objects(
+        result,
+        UT_GRAPH_DATA
+    ):
+
+        graph_file = manifest.value(
+            graph_data,
+            UT_GRAPH
+        )
+
+        graph_label = manifest.value(
+            graph_data,
+            RDFS_LABEL
+        )
+
+        result_graphs.append(
+            (
+                rdf_file_path(
+                    graph_file
+                ),
+                str(
+                    graph_label
+                )
+            )
+        )
+
+    return {
+        "id": str(
+            test_uri
+        ).split("#")[-1],
+
+        "name": str(
+            name
+        ),
+
+        "request": request_file,
+
+        "action_data": [
+            rdf_file_path(x)
+            for x in action_data
+        ],
+
+        "action_graphs":
+            action_graphs,
+
+        "result_data": [
+            rdf_file_path(x)
+            for x in result_data
+        ],
+
+        "result_graphs":
+            result_graphs
+    }
+
+
+# ============================================================
+# Run one test
+# ============================================================
+
+def run_test(
+    test
+):
+
+    name = test["name"]
+
+    test_id = test["id"]
+
+    print(
+        "\n" + "=" * 70
+    )
+
+    print(
+        f"{name}"
+    )
+
+    print(
+        "=" * 70
+    )
+
+    print(
+        f"Request: "
+        f"{test['request'].name}"
+    )
+
+    query_text = test["request"].read_text().strip()
+
+    print(
+        "\n  Query:"
+    )
+
+    for line in query_text.splitlines():
+
+        print(
+            f"    {line}"
+        )
+
+    # --------------------------------------------------------
+    # Collect named graphs
+    # --------------------------------------------------------
+
+    graph_uris = set()
+
+    for _, uri in test[
+        "action_graphs"
+    ]:
+
+        graph_uris.add(
+            uri
+        )
+
+    for _, uri in test[
+        "result_graphs"
+    ]:
+
+        graph_uris.add(
+            uri
+        )
+
+    # --------------------------------------------------------
+    # Clear named graphs
+    # --------------------------------------------------------
+
+    print(
+        "\n  Clearing test graphs..."
+    )
+
+    for uri in graph_uris:
+
+        if uri != DEFAULT_GRAPH:
+
+            clear_graph(
+                uri
+            )
+
+    # --------------------------------------------------------
+    # Clear default graph
+    # --------------------------------------------------------
+
+    print(
+        "  Clearing default graph..."
+    )
+
+    try:
+
+        clear_default_graph()
+
+    except RuntimeError as e:
+
+        print(
+            "  WARNING: Could not "
+            "clear default graph."
+        )
+
+        print(
+            "  Qlever could not clear "
+            "the default graph."
+        )
+
+        print(
+            f"  {e}"
+        )
+
+    # --------------------------------------------------------
+    # Load default graph data
+    # --------------------------------------------------------
+
+    loaded_default = Graph()
+
+    for data_file in test[
+        "action_data"
+    ]:
+
+        print(
+            f"  Loading default data: "
+            f"{data_file.name}"
+        )
+
+        default_chunk = load_default_graph(
+            data_file
+        )
+
+        for triple in default_chunk:
+            loaded_default.add(triple)
+
+    print(
+        f"    -> {len(loaded_default)} triples "
+        f"loaded into DEFAULT graph"
+    )
+
+    # --------------------------------------------------------
+    # Load named graph data
+    # --------------------------------------------------------
+
+    # Track the RDF content actually loaded into each named graph
+    # (keyed by graph URI) so ADD overlap/union statistics can be
+    # computed after the update runs.
+    loaded_graphs = {}
+
+    for data_file, graph_uri in test[
+        "action_graphs"
+    ]:
+
+        print(
+            f"  Loading "
+            f"{data_file.name} "
+            f"into {graph_uri}"
+        )
+
+        graph_data = load_graph(
+            data_file,
+            graph_uri
+        )
+
+        loaded_graphs[graph_uri] = graph_data
+
+        print(
+            f"    -> {len(graph_data)} triples "
+            f"loaded into {graph_uri}"
+        )
+
+    # --------------------------------------------------------
+    # Execute update
+    # --------------------------------------------------------
+
+    print(
+        "\n  Executing update..."
+    )
+
+    runtime = ""
+
+    try:
+
+        runtime = execute_update(
+            test["request"]
+        )
+
+        print(
+            f"  Runtime: "
+            f"{runtime:.6f} seconds"
+        )
+
+    except RuntimeError as e:
+
+        print(
+            "\n  FAIL - update rejected by the endpoint"
+        )
+
+        print(
+            f"  {e}"
+        )
+
+        return {
+            "id": test_id,
+            "name": name,
+            "request": test[
+                "request"
+            ].name,
+            "runtime": "",
+            "result": "FAIL"
+        }
+
+    # --------------------------------------------------------
+    # Compare results
+    # --------------------------------------------------------
+
+    passed = True
+
+    # --------------------------------------------------------
+    # ADD source/target overlap analysis
+    # --------------------------------------------------------
+
+    # Resolve the RDF content each graph key ("DEFAULT" or a graph URI)
+    # held immediately BEFORE the update ran, so we can prove the
+    # expected result accounts for any duplicate triples between the
+    # ADD source and target (set union, not a naive triple-count sum).
+    def resolve_graph(key):
+        if key == "DEFAULT":
+            return loaded_default
+        return loaded_graphs.get(key, Graph())
+
+    add_info = parse_add_statement(
+        query_text
+    )
+
+    def print_add_overlap(target_key):
+        """Print source/target/overlap counts for the ADD target graph."""
+
+        if not add_info:
+            return
+
+        if add_info["target"] != target_key:
+            return
+
+        source_graph = resolve_graph(
+            add_info["source"]
+        )
+
+        target_before = resolve_graph(
+            add_info["target"]
+        )
+
+        overlap = len(
+            set(source_graph) & set(target_before)
+        )
+
+        naive_sum = len(source_graph) + len(target_before)
+
+        expected_union = naive_sum - overlap
+
+        source_label = (
+            "DEFAULT graph"
+            if add_info["source"] == "DEFAULT"
+            else add_info["source"]
+        )
+
+        target_label = (
+            "DEFAULT graph"
+            if add_info["target"] == "DEFAULT"
+            else add_info["target"]
+        )
+
+        print(
+            f"    ADD source ({source_label}): "
+            f"{len(source_graph)} triples"
+        )
+
+        print(
+            f"    ADD target ({target_label}) before: "
+            f"{len(target_before)} triples"
+        )
+
+        print(
+            f"    Overlapping triples (source ∩ target): "
+            f"{overlap}"
+        )
+
+        print(
+            f"    Naive sum (source + target, no dedup): "
+            f"{naive_sum}"
+        )
+
+        print(
+            f"    Expected distinct union "
+            f"(naive sum - overlap): {expected_union}"
+        )
+
+    # --------------------------------------------------------
+    # Default graph
+    # --------------------------------------------------------
+
+    if test[
+        "result_data"
+    ]:
+
+        expected_default = Graph()
+
+        for data_file in test[
+            "result_data"
+        ]:
+
+            expected_default.parse(
+                data_file,
+                format="turtle"
+            )
+
+        print(
+            "\n  Checking default graph..."
+        )
+
+        print_add_overlap(
+            "DEFAULT"
+        )
+
+        try:
+
+            actual_default = (
+                get_default_graph()
+            )
+
+            missing, extra = (
+                compare_graphs(
+                    expected_default,
+                    actual_default
+                )
+            )
+
+            print(
+                f"    Expected triples: "
+                f"{len(expected_default)}"
+            )
+
+            print(
+                f"    Actual triples:   "
+                f"{len(actual_default)}"
+            )
+
+            if missing or extra:
+
+                passed = False
+
+                print_difference(
+                    missing,
+                    extra
+                )
+
+            else:
+
+                print(
+                    "    PASS"
+                )
+
+        except Exception as e:
+
+            print(
+                "    ERROR"
+            )
+
+            print(
+                f"    {e}"
+            )
+
+            passed = False
+
+    # --------------------------------------------------------
+    # Named graphs
+    # --------------------------------------------------------
+
+    for expected_file, graph_uri in test[
+        "result_graphs"
+    ]:
+
+        print(
+            f"\n  Checking graph: "
+            f"{graph_uri}"
+        )
+
+        print_add_overlap(
+            graph_uri
+        )
+
+        expected = parse_ttl(
+            expected_file
+        )
+
+        try:
+
+            actual = get_named_graph(
+                graph_uri
+            )
+
+            missing, extra = (
+                compare_graphs(
+                    expected,
+                    actual
+                )
+            )
+
+            print(
+                f"    Expected triples: "
+                f"{len(expected)}"
+            )
+
+            print(
+                f"    Actual triples:   "
+                f"{len(actual)}"
+            )
+
+            if missing or extra:
+
+                passed = False
+
+                print_difference(
+                    missing,
+                    extra
+                )
+
+            else:
+
+                print(
+                    "    PASS"
+                )
+
+        except Exception as e:
+
+            print(
+                "    ERROR"
+            )
+
+            print(
+                f"    {e}"
+            )
+
+            passed = False
+
+    # --------------------------------------------------------
+    # Final test result
+    # --------------------------------------------------------
+
+    if passed:
+
+        print(
+            "\n  >>> PASS"
+        )
+
+        result = "PASS"
+
+    else:
+
+        print(
+            "\n  >>> FAIL"
+        )
+
+        result = "FAIL"
+
+    return {
+        "id": test_id,
+        "name": name,
+        "request": test[
+            "request"
+        ].name,
+        "runtime": runtime,
+        "result": result
+    }
+
+
+# ============================================================
+# Write CSV results
+# ============================================================
+
+def write_csv(
+    results
+):
+
+    with open(
+        CSV_FILE,
+        "w",
+        newline="",
+        encoding="utf-8"
+    ) as file:
+
+        writer = csv.writer(
+            file
+        )
+
+        writer.writerow(
+            [
+                "Test ID",
+                "Test Name",
+                "Request",
+                "Runtime (seconds)",
+                "Result"
+            ]
+        )
+
+        for result in results:
+
+            writer.writerow(
+                [
+                    result["id"],
+                    result["name"],
+                    result["request"],
+                    result["runtime"],
+                    result["result"]
+                ]
+            )
+
+
+# ============================================================
+# Cleanup - Clear all graphs from the dedicated Qlever instance
+# ============================================================
+
+def cleanup_qlever():
+    """CLEAR ALL on the dedicated Qlever instance and verify it is empty"""
+
+    print("\n" + "=" * 70)
+    print("CLEANUP: Removing all graphs from Qlever...")
+    print("=" * 70)
+
+    try:
+        print("  Scanning for test graphs...")
+        found = list_example_graphs()
+
+        if found:
+            print(f"    Found {len(found)} test graphs to remove:")
+            for graph_uri in found:
+                print(f"      - {graph_uri}")
+        else:
+            print("    No non-empty test graphs found (already clean)")
+
+        print("  Clearing all graphs (CLEAR ALL)...")
+        run_update("CLEAR ALL")
+
+        print("  Verifying cleanup...")
+        remaining = list_example_graphs()
+        default_triples = count_default_graph()
+
+        for graph_uri in remaining:
+            print(f"    Still present: {graph_uri}")
+
+        if default_triples:
+            print(f"    Default graph still has {default_triples} triples")
+
+        if not remaining and not default_triples:
+            print("    All graphs successfully removed")
+        else:
+            print("    Warning: cleanup incomplete")
+        
+        print("  Removing log files...")
+        import os
+        log_files = [
+            os.path.expanduser("~/qlever_benchmark_data/benchmark.metrics-log.jsonl"),
+            os.path.expanduser("~/qlever_benchmark_data/benchmark.server.resource-usage-log.tsv")
+        ]
+        for log_file in log_files:
+            try:
+                if os.path.exists(log_file):
+                    os.remove(log_file)
+                    print(f"    Deleted: {log_file}")
+            except Exception as log_err:
+                print(f"    Warning: Could not delete {log_file}: {log_err}")
+
+    except Exception as e:
+        print(f"  Warning: Cleanup error: {e}")
+
+
+def main():
+
+    print(
+        "=" * 70
+    )
+
+    print(
+        "W3C SPARQL 1.1 UPDATE TEST RUNNER"
+    )
+
+    print(
+        "WIKIDATA ADD TEST SUITE"
+    )
+
+    print(
+        "=" * 70
+    )
+
+    # PRE-EXPERIMENT CLEANUP
+    cleanup_qlever()
+
+    manifest = load_manifest()
+
+    tests = get_test_entries(
+        manifest
+    )
+
+    print(
+        f"\nTests found in manifest: "
+        f"{len(tests)}"
+    )
+
+    results = []
+
+    for test_uri in tests:
+
+        test = parse_test(
+            manifest,
+            test_uri
+        )
+
+        result = run_test(
+            test
+        )
+
+        results.append(
+            result
+        )
+
+    # ========================================================
+    # Test summary
+    # ========================================================
+
+    print(
+        "\n"
+    )
+
+    print(
+        "=" * 70
+    )
+
+    print(
+        "TEST SUMMARY"
+    )
+
+    print(
+        "=" * 70
+    )
+
+    passed = 0
+    failed = 0
+    errors = 0
+
+    for result in results:
+
+        print(
+            f"{result['name']:<30} "
+            f"{result['result']:<7} "
+            f"{result['runtime']}"
+        )
+
+        if result["result"] == "PASS":
+
+            passed += 1
+
+        elif result["result"] == "FAIL":
+
+            failed += 1
+
+        else:
+
+            errors += 1
+
+    print(
+        "-" * 70
+    )
+
+    print(
+        f"Total:  {len(results)}"
+    )
+
+    print(
+        f"PASS:   {passed}"
+    )
+
+    print(
+        f"FAIL:   {failed}"
+    )
+
+    print(
+        f"ERROR:  {errors}"
+    )
+
+    print(
+        "=" * 70
+    )
+
+    # ========================================================
+    # CSV
+    # ========================================================
+
+    write_csv(
+        results
+    )
+
+    print(
+        f"\nRuntime results saved to:"
+    )
+
+    print(
+        f"{CSV_FILE}"
+    )
+
+    # ========================================================
+    # Cleanup - Clear all graphs before exit
+    # ========================================================
+    
+    cleanup_qlever()
+
+    return (
+        0
+        if failed == 0 and errors == 0
+        else 1
+    )
+
+
+if __name__ == "__main__":
+
+    raise SystemExit(
+        main()
+    )
+

@@ -1,0 +1,22 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { { SELECT  ?var1 (COUNT(*) AS ?var2)
+      WHERE
+        { ?var3  wdt:P31     wde:Q79007 ;
+                 wdt:P17     wde:Q55 ;
+                 rdfs:label  ?var4Label
+          MINUS
+            { ?var3  wdt:P138  _:b0 }
+          BIND(STRBEFORE(STR(?var4Label), "straat") AS ?var1)
+          FILTER ( ( ( LANG(?var4Label) = "nl" ) && STRENDS(STR(?var4Label), "straat") ) && CONTAINS(STR(?var4Label), " ") )
+        }
+      GROUP BY ?var1
+    }
+  }
+ORDER BY DESC(?var2)
+LIMIT   100

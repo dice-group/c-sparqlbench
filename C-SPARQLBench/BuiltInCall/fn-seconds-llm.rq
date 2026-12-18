@@ -1,0 +1,74 @@
+PREFIX wdt:      <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX wd:       <http://www.wikidata.org/entity/>
+PREFIX rdfs:     <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema:   <http://schema.org/>
+
+SELECT
+    ?person
+    ?label
+    ?description
+    ?birthYear
+    ?birthMonth
+    ?birthDay
+    ?birthPlaceLabel
+    ?occupationCount
+    ?second
+    ?minute
+    ?hour
+    ?timeCategory
+
+WHERE {
+    ?person wdt:P31 wd:Q5 ;
+            wdt:P569 ?birthDate .
+
+    OPTIONAL {
+        ?person rdfs:label ?label .
+        FILTER(LANG(?label) = "en")
+    }
+
+    OPTIONAL {
+        ?person schema:description ?description .
+        FILTER(LANG(?description) = "en")
+    }
+
+    OPTIONAL {
+        ?person wdt:P19 ?birthPlace .
+        ?birthPlace rdfs:label ?birthPlaceLabel .
+        FILTER(LANG(?birthPlaceLabel) = "en")
+    }
+
+    OPTIONAL {
+        ?person schema:dateModified ?modified .
+
+        BIND(SECONDS(?modified) AS ?second)
+        BIND(MINUTES(?modified) AS ?minute)
+        BIND(HOURS(?modified) AS ?hour)
+
+        BIND(
+            IF(?second >= 40, "high",
+                IF(?second >= 20, "medium", "low")
+            ) AS ?timeCategory
+        )
+    }
+
+    OPTIONAL {
+        SELECT ?person (COUNT(DISTINCT ?occupation) AS ?occupationCount)
+        WHERE {
+            ?person wdt:P106 ?occupation .
+        }
+        GROUP BY ?person
+    }
+
+    BIND(YEAR(?birthDate) AS ?birthYear)
+    BIND(MONTH(?birthDate) AS ?birthMonth)
+    BIND(DAY(?birthDate) AS ?birthDay)
+
+    FILTER(?birthYear >= 1900 && ?birthYear <= 2000)
+}
+ORDER BY
+    DESC(?occupationCount)
+    DESC(?birthYear)
+    DESC(?second)
+
+LIMIT 8000

@@ -1,0 +1,1 @@
+PREFIX :<http://purl.uniprot.org/core/> PREFIX rdf:<http://www.w3.org/1999/02/22-rdf-syntax-ns#> PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#> SELECT ?protein ?aa WHERE { ?protein a :Protein . ?protein :organism ?organism. ?organism rdfs:subClassOf <http://purl.uniprot.org/taxonomy/2> . ?protein :sequence ?s . ?s rdf:value ?aa . } limit 200

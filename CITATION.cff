@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use C-SPARQLBench, please cite it as below."
+title: "C-SPARQLBench: A Comprehensive SPARQL 1.1 Benchmark"
+type: dataset
+license: MIT
+repository-code: "https://github.com/dice-group/c-sparqlbench"
+version: 1.0.0
+authors:
+  - family-names: Khan
+    given-names: Hashim
+    orcid: "https://orcid.org/0009-0006-5953-480X"
+    affiliation: "DICE Group, Paderborn University"
+  - family-names: Ali
+    given-names: Manzoor
+    orcid: "https://orcid.org/0000-0001-8403-5160"
+    affiliation: "DICE Group, Paderborn University"
+  - family-names: Nisar
+    given-names: Muhammad Sohail
+    orcid: "https://orcid.org/0009-0005-3378-896X"
+    affiliation: "DICE Group, Paderborn University"
+  - family-names: Saleem
+    given-names: Muhammad
+    orcid: "https://orcid.org/0000-0001-9648-5417"
+    affiliation: "DICE Group, Paderborn University"
+  - family-names: Ngonga Ngomo
+    given-names: Axel-Cyrille
+    orcid: "https://orcid.org/0000-0001-7112-3516"
+    affiliation: "DICE Group, Paderborn University"
+keywords:
+  - SPARQL 1.1
+  - benchmark
+  - triple stores
+  - Wikidata

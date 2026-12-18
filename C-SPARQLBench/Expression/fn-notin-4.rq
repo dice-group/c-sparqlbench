@@ -1,0 +1,9 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { BIND(LANG(?var1) AS ?var2)
+    ?var3  wdt:P2275  ?var1
+    FILTER ( ?var2 NOT IN ("en", "fr", "es", "la") )
+  }

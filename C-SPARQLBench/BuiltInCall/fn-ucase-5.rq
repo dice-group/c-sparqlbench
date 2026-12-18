@@ -1,0 +1,11 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT  ?var1 ?var2Label
+WHERE
+  { ?var1 <http://www.wikidata.org/prop/direct/P31>/(<http://www.wikidata.org/prop/direct/P279>)? wde:Q744099 .
+    ?var1  rdfs:label  ?var2Label
+    FILTER ( LANG(?var2Label) = "en" )
+    FILTER ( UCASE(?var2Label) != ?var2Label )
+  }

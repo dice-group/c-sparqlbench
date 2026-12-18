@@ -1,0 +1,14 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { ?var1  rdfs:label  "David Sant"@en
+      { ?var1 wdt:P106/(wdt:P279)* wde:Q33999 }
+    UNION
+      { ?var1  wdt:P106  wde:Q28389 }
+    UNION
+      { FILTER ISBLANK(wdt:P106) }
+  }

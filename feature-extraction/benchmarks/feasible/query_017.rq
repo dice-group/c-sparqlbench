@@ -1,0 +1,1 @@
+SELECT  ?property ?hasValue ?isValueOf WHERE   {   { <http://dbpedia.org/resource/Barack_Obama> ?property ?hasValue }     UNION       { ?isValueOf ?property <http://dbpedia.org/resource/Barack_Obama> }   }

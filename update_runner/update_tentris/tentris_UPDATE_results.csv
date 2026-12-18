@@ -1,0 +1,95 @@
+ADD
+Test ID,Test Name,Request,Runtime (seconds),Result,Query
+wkadd01,Wikidata ADD 1,add-01.ru,0.24282928183674812,PASS,PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> ADD DEFAULT TO <http://example.org/g1>
+wkadd02,Wikidata ADD 2,add-01.ru,0.0371461259201169,PASS,PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> ADD DEFAULT TO <http://example.org/g1>
+wkadd03,Wikidata ADD 3,add-03.ru,0.1623406382277608,PASS,PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> ADD <http://example.org/g1> TO <http://example.org/g2>
+wkadd04,Wikidata ADD 4,add-03.ru,0.029539654031395912,PASS,PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> ADD <http://example.org/g1> TO <http://example.org/g2>
+wkadd05,Wikidata ADD 5,add-05.ru,0.1234405217692256,PASS,PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> ADD <http://example.org/g1> TO <http://example.org/g3>
+wkadd06,Wikidata ADD 6,add-06.ru,0.0067876121029257774,PASS,PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> ADD SILENT <http://example.org/g4> TO <http://example.org/g1>
+wkadd07,Wikidata ADD 7,add-07.ru,0.15032006707042456,PASS,PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> ADD <http://example.org/g1> TO DEFAULT
+wkadd08,Wikidata ADD 8,add-08.ru,0.004775136709213257,PASS,PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> ADD <http://example.org/g1> TO <http://example.org/g1>
+
+CLEAR
+Test ID,Test Name,Request,Runtime (seconds),Result,Query
+wkclear-default-01,Wikidata CLEAR DEFAULT,clear-default-01.ru,0.007846716791391373,PASS,CLEAR DEFAULT
+wkclear-graph-01,Wikidata CLEAR GRAPH,clear-graph-01.ru,0.007404005154967308,PASS,CLEAR GRAPH <http://example.org/g1>
+wkclear-named-01,Wikidata CLEAR NAMED,clear-named-01.ru,0.01087972056120634,PASS,CLEAR NAMED
+wkclear-all-01,Wikidata CLEAR ALL,clear-all-01.ru,0.013246637769043446,PASS,CLEAR ALL
+
+COPY
+Test ID,Test Name,Request,Runtime (seconds),Result,Query
+wkcopy-01,Wikidata COPY 1,copy-01.ru,0.04187667276710272,PASS,PREFIX : <http://example.org/> COPY DEFAULT TO :g1
+wkcopy-02,Wikidata COPY 2,copy-01.ru,0.046201120130717754,PASS,PREFIX : <http://example.org/> COPY DEFAULT TO :g1
+wkcopy-03,Wikidata COPY 3,copy-03.ru,0.04376636166125536,PASS,PREFIX : <http://example.org/> COPY :g1 TO :g2
+wkcopy-04,Wikidata COPY 4,copy-03.ru,0.038013541139662266,PASS,PREFIX : <http://example.org/> COPY :g1 TO :g2
+wkcopy-06,Wikidata COPY 6,copy-06.ru,0.04234218969941139,PASS,PREFIX : <http://example.org/> COPY :g1 TO DEFAULT
+wkcopy-07,Wikidata COPY 7,copy-07.ru,0.005890415981411934,PASS,PREFIX : <http://example.org/> COPY :g1 TO :g1
+
+CREATE
+Test ID,Test Name,Request,Runtime (seconds),Result,Query
+wkcreate-01,Wikidata CREATE 1,create-01.ru,0.004775970242917538,PASS,PREFIX : <http://example.org/> CREATE GRAPH :g1
+wkcreate-02,Wikidata CREATE 2,create-02.ru,0.004491209052503109,PASS,PREFIX : <http://example.org/> CREATE SILENT GRAPH :g1
+wkcreate-03,Wikidata CREATE 3,create-03.ru,0.0052884966135025024,PASS,PREFIX : <http://example.org/> CREATE GRAPH :g2
+wkcreate-04,Wikidata CREATE 4,create-04.ru,0.0047916145995259285,PASS,PREFIX : <http://example.org/> CREATE SILENT GRAPH :g2
+wkcreate-05,Wikidata CREATE 5,create-05.ru,0.005002931691706181,PASS,PREFIX : <http://example.org/> CREATE GRAPH :g3
+wkcreate-06,Wikidata CREATE 6,create-06.ru,0.005620889365673065,PASS,PREFIX : <http://example.org/> CREATE SILENT GRAPH :g3
+
+DELETE DATA
+Test ID,Test Name,Request,Runtime (seconds),Result,Query
+wkdeletedata01,Wikidata DELETE DATA 1,delete-data-01.ru,0.018006796948611736,PASS,"PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> DELETE DATA { wd:Q5 rdfs:label ""Human""@en . wd:Q5 wdt:P31 wd:Q6581097 . }"
+wkdeletedata02,Wikidata DELETE DATA 2,delete-data-02.ru,0.008776945993304253,PASS,"PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> DELETE DATA { GRAPH <http://example.org/g1> { wd:Q42 rdfs:label ""Douglas Adams""@en . wd:Q42 wdt:P31 wd:Q5 . } }"
+wkdeletedata03,Wikidata DELETE DATA 3,delete-data-03.ru,0.016976562328636646,PASS,"PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> DELETE DATA { wd:Q30 rdfs:label ""United States""@en . wd:Q30 wdt:P31 wd:Q6256 . }"
+wkdeletedata04,Wikidata DELETE DATA 4,delete-data-04.ru,0.009283224120736122,PASS,"PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> DELETE DATA { GRAPH <http://example.org/g2> { wd:Q145 rdfs:label ""United Kingdom""@en . wd:Q145 wdt:P31 wd:Q6256 . } }"
+
+DELETE WHERE
+Test ID,Test Name,Request,Runtime (seconds),Result,Query
+wkdeletewhere01,Wikidata DELETE WHERE 1 - Property Pattern,delete-where-01.ru,0.10826427489519119,PASS,PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wd: <http://www.wikidata.org/entity/> DELETE WHERE { ?s wdt:P31 wd:Q16521 . }
+wkdeletewhere02,Wikidata DELETE WHERE 2 - Idempotent,delete-where-02.ru,0.013951573520898819,PASS,PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wd: <http://www.wikidata.org/entity/> DELETE WHERE { wd:Q2000001 ?p ?o . }
+wkdeletewhere03,Wikidata DELETE WHERE 3 - Subject Pattern,delete-where-03.ru,0.018519744277000427,PASS,PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wd: <http://www.wikidata.org/entity/> DELETE WHERE { wd:Q140 ?p ?o . }
+wkdeletewhere04,Wikidata DELETE WHERE 4 - Idempotent Named Graph,delete-where-04.ru,0.00666467659175396,PASS,PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wd: <http://www.wikidata.org/entity/> DELETE WHERE { wd:Q2000001 ?p ?o . }
+
+DROP
+Test ID,Test Name,Request,Runtime (seconds),Result,Query
+wkdrop-01,Wikidata DROP DEFAULT,drop-01.ru,0.007748255506157875,PASS,PREFIX : <http://example.org/> DROP DEFAULT
+wkdrop-02,Wikidata DROP GRAPH,drop-02.ru,0.008300566114485264,PASS,PREFIX : <http://example.org/> DROP GRAPH :g1
+wkdrop-03,Wikidata DROP NAMED,drop-03.ru,0.01149296760559082,PASS,PREFIX : <http://example.org/> DROP NAMED
+wkdrop-04,Wikidata DROP ALL,drop-04.ru,0.01325716357678175,PASS,PREFIX : <http://example.org/> DROP ALL
+
+INSERT DATA
+Test ID,Test Name,Request,Runtime (seconds),Result,Query
+wkinsertdata01,Wikidata INSERT DATA 1,insert-data-01.ru,0.022814649157226086,PASS,"PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> INSERT DATA { wd:Q5 rdfs:label ""Human""@en ; wdt:P31 wd:Q6581097 . wd:Q42 rdfs:label ""Douglas Adams""@en ; wdt:P31 wd:Q5 . }"
+wkinsertdata02,Wikidata INSERT DATA 2,insert-data-named-01.ru,0.011895601637661457,PASS,"PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> INSERT DATA { GRAPH <http://example.org/g1> { wd:Q5 rdfs:label ""Human""@en ; wdt:P31 wd:Q6581097 . wd:Q42 rdfs:label ""Douglas Adams""@en ; wdt:P31 wd:Q5 . } }"
+wkinsertdata03,Wikidata INSERT DATA 3,insert-data-named-02.ru,0.011802918277680874,PASS,"PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> INSERT DATA { GRAPH <http://example.org/g1> { wd:Q30 rdfs:label ""United States""@en ; wdt:P31 wd:Q6256 . wd:Q145 rdfs:label ""United Kingdom""@en ; wdt:P31 wd:Q6256 . } }"
+wkinsertdata04,Wikidata INSERT DATA 4,insert-data-multi-graph.ru,0.020058016292750835,PASS,"PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> INSERT DATA { GRAPH <http://example.org/default> { wd:Q5 rdfs:label ""Human""@en ; wdt:P31 wd:Q6581097 . } GRAPH <http://example.org/g2> { wd:Q30 rdfs:label ""United States""@en ; wdt:P31 wd:Q6256 . } GRAPH <http://example.org/g3> { wd:Q145 rdfs:label ""United Kingdom""@en ; wdt:P31 wd:Q6256 . } }"
+
+LOAD
+test_id,test_name,runtime_seconds,result,pre_triples,post_triples,notes,Query
+load-01,Wikidata LOAD 1,0.38611507415771484,PASS,0,80000,Modified 80000 triples,LOAD <http://localhost:8889/load-default.ttl> INTO GRAPH <http://example.org/default>
+load-02,Wikidata LOAD 2,0.326678991317749,PASS,0,80000,Modified 80000 triples,LOAD SILENT <http://localhost:8889/load-default.ttl> INTO GRAPH <http://example.org/default>
+load-03,Wikidata LOAD 3,0.4306044578552246,PASS,0,100000,Modified 100000 triples,LOAD <http://localhost:8889/load-g1.ttl> INTO GRAPH <http://example.org/g1>
+load-04,Wikidata LOAD 4,0.49300599098205566,PASS,0,100000,Modified 100000 triples,LOAD SILENT <http://localhost:8889/load-g1.ttl> INTO GRAPH <http://example.org/g1>
+load-05,Wikidata LOAD 5,0.49855685234069824,PASS,0,100000,Modified 100000 triples,LOAD <http://localhost:8889/load-g2.ttl> INTO GRAPH <http://example.org/g2>
+load-06,Wikidata LOAD 6,0.4090406894683838,PASS,0,100000,Modified 100000 triples,LOAD SILENT <http://localhost:8889/load-g2.ttl> INTO GRAPH <http://example.org/g3>
+
+MOVE
+Test ID,Test Name,Request,Runtime (seconds),Result,Query
+wkmove-01,Wikidata MOVE 1,move-01.ru,0.04016051720827818,PASS,PREFIX : <http://example.org/> MOVE DEFAULT TO :g1
+wkmove-02,Wikidata MOVE 2,move-01.ru,0.04366987477988005,PASS,PREFIX : <http://example.org/> MOVE DEFAULT TO :g1
+wkmove-03,Wikidata MOVE 3,move-03.ru,0.1296812668442726,PASS,PREFIX : <http://example.org/> MOVE :g1 TO :g2
+wkmove-04,Wikidata MOVE 4,move-03.ru,0.049260133877396584,PASS,PREFIX : <http://example.org/> MOVE :g1 TO :g2
+wkmove-06,Wikidata MOVE 6,move-06.ru,0.05345554184168577,PASS,PREFIX : <http://example.org/> MOVE :g1 TO DEFAULT
+wkmove-07,Wikidata MOVE 7,move-07.ru,0.008082405664026737,PASS,PREFIX : <http://example.org/> MOVE :g1 TO :g1
+
+MODIFY WITH - INSERT CLAUSE
+test_id,test_name,runtime_seconds,result,pre_triples,post_triples,inserted,notes,Query
+insert-with-01,INSERT WITH: Add end date to organizations,0.14105406124144793,PASS,100000,119353,19353,Inserted 19353 triples (expected 19353),"PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wd: <http://www.wikidata.org/entity/> WITH <http://example.org/g1> INSERT { ?s wdt:P582 ""2024"" } WHERE { ?s wdt:P31 wd:Q16521 }"
+insert-with-02,INSERT WITH: Add start date to classified items,0.15053405333310366,PASS,100000,119353,19353,Inserted 19353 triples (expected 19353),"PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wd: <http://www.wikidata.org/entity/> WITH <http://example.org/g1> INSERT { ?s wdt:P580 ""2020"" } WHERE { ?s wdt:P31 ?classification }"
+insert-with-03,INSERT WITH: Add animal classification to gene IDs,0.033973400481045246,PASS,100000,100189,189,Inserted 189 triples (expected 189),PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wd: <http://www.wikidata.org/entity/> WITH <http://example.org/g1> INSERT { ?s wdt:P1566 wd:Q140 } WHERE { ?s wdt:P685 ?geneId }
+insert-with-04,INSERT WITH: Copy UniProt IDs to new property,0.024050267413258553,PASS,100000,100454,454,Inserted 454 triples (expected 454),PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wd: <http://www.wikidata.org/entity/> WITH <http://example.org/g1> INSERT { ?subject wdt:P244 ?object } WHERE { ?subject wdt:P846 ?object }
+
+MODIFY WITH - USING CLAUSE
+test_id,test_name,runtime_seconds,result,pre_triples,post_triples,modified,operation,notes,Query
+delete-using-01,DELETE USING: Remove all triples of taxa from g01,0.19861713517457247,PASS,100000,41941,58059,DELETE,DELETE changed -58059 triples (expected -58059),PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wd: <http://www.wikidata.org/entity/> DELETE { GRAPH <http://example.org/g01> { ?s ?p ?o } } USING <http://example.org/g01> WHERE { ?s wdt:P31 wd:Q16521 . ?s ?p ?o }
+delete-using-02,DELETE USING: Remove properties by NCBI Gene ID,0.02111572865396738,PASS,100000,99799,201,DELETE,DELETE changed -201 triples (expected -201),PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wd: <http://www.wikidata.org/entity/> DELETE { GRAPH <http://example.org/g02> { ?s ?p ?o } } USING <http://example.org/g02> WHERE { ?s wdt:P685 ?ncbiId . ?s ?p ?o }
+insert-using-01,INSERT USING: Copy UniProt IDs from two graphs,0.042789874598383904,PASS,0,665,665,INSERT,INSERT changed +665 triples (expected +665),PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wd: <http://www.wikidata.org/entity/> INSERT { GRAPH <http://example.org/default> { ?s wdt:P244 ?uniprotId } } USING <http://example.org/g01> USING <http://example.org/g02> WHERE { ?s wdt:P846 ?uniprotId }
+insert-using-02,INSERT USING: Add property to genes with NCBI Gene ID,0.03164611663669348,PASS,0,186,186,INSERT,INSERT changed +186 triples (expected +186),"PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wd: <http://www.wikidata.org/entity/> INSERT { GRAPH <http://example.org/default> { ?s wdt:P1566 ""benchmark"" } } USING <http://example.org/g03> WHERE { ?s wdt:P685 ?geneId }"

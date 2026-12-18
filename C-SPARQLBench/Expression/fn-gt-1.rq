@@ -1,0 +1,16 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P31     wde:Q5 ;
+           wdt:P569    ?var2 ;
+           rdfs:label  ?var1Label
+    OPTIONAL
+      { ?var1  wdt:P570  ?var3 }
+    FILTER ( ?var2 > "1880-01-01T00:00:00Z"^^xsd:dateTime )
+    FILTER ( ! bound(?var3) )
+  }
+LIMIT   10

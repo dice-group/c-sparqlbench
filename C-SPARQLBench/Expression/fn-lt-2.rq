@@ -1,0 +1,10 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P31   wde:Q13442814 ;
+           wdt:P577  ?var2
+    FILTER ( ( ?var2 > "1800-01-01T00:00:00Z"^^xsd:dateTime ) && ( ?var2 < "2000-01-01T00:00:00Z"^^xsd:dateTime ) )
+  }

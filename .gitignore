@@ -57,3 +57,9 @@ htmlcov/
 # data (optional — uncomment if large)
 #data/
 #datasets/
+
+# Initial and expected graphs of the update tests (stored compressed in
+# archives/update-data.tar.gz; unpack with scripts/extract_update_data.sh)
+update_runner/**/*.ttl
+!update_runner/**/manifest.ttl
+/update-data.tar.gz

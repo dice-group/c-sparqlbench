@@ -1,0 +1,51 @@
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT
+    ?person
+    ?personLabel
+    ?occupation
+    ?occupationLabel
+    ?country
+    ?countryLabel
+    ?birthDate
+    ?birthYear
+    ?propertyIRI
+WHERE {
+    ?person
+        wdt:P31 wd:Q5 ;
+        wdt:P106 ?occupation ;
+        wdt:P27 ?country ;
+        wdt:P569 ?birthDate ;
+        rdfs:label ?personLabel .
+
+    ?occupation rdfs:label ?occupationLabel .
+    ?country rdfs:label ?countryLabel .
+
+    BIND(YEAR(?birthDate) AS ?birthYear)
+
+    BIND(
+        IRI(CONCAT(
+            "http://www.wikidata.org/prop/direct/",
+            "P106"
+        )) AS ?propertyIRI
+    )
+
+    FILTER(
+        ?propertyIRI =
+        IRI(REPLACE(
+            STR(?propertyIRI),
+            "P106",
+            "P106"
+        ))
+    )
+
+    FILTER(LANG(?personLabel) = "en")
+    FILTER(LANG(?occupationLabel) = "en")
+    FILTER(LANG(?countryLabel) = "en")
+
+    FILTER(?birthYear > 1900 && ?birthYear <= 2000)
+}
+ORDER BY DESC(?birthYear)
+LIMIT 100

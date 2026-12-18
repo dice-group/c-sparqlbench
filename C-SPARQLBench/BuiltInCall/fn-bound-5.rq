@@ -1,0 +1,18 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { ?var1  wdt:P281  ?var2
+    OPTIONAL
+      { ?var1  wdt:P17  ?var3
+        OPTIONAL
+          { ?var3  rdfs:label  ?var3Label
+            FILTER ( LANG(?var3Label) = "en" )
+          }
+      }
+    FILTER ( ( ! BOUND(?var3) ) || ( ?var3 NOT IN (wde:Q213, wde:Q214) ) )
+  }
+LIMIT   5000

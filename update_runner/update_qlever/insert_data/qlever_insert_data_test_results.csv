@@ -1,0 +1,5 @@
+Test ID,Test Name,Request,Runtime (seconds),Result
+wkinsertdata01,Wikidata INSERT DATA 1,insert-data-01.ru,0.1821955991908908,PASS
+wkinsertdata02,Wikidata INSERT DATA 2,insert-data-named-01.ru,0.5871469816192985,PASS
+wkinsertdata03,Wikidata INSERT DATA 3,insert-data-named-02.ru,0.6723768953233957,PASS
+wkinsertdata04,Wikidata INSERT DATA 4,insert-data-multi-graph.ru,1.045244718901813,FAIL

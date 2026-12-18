@@ -1,0 +1,52 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+
+SELECT  (SUM(?var1) AS ?var2)
+WHERE
+  {   { SELECT  (COUNT(?var3) AS ?var1)
+        WHERE
+          { ?var3  <http://www.wikidata.org/prop/P40>  _:b0 .
+            _:b0   <http://www.wikidata.org/prop/statement/P40>  ?var4 .
+            _:b0 <http://www.w3.org/ns/prov#wasDerivedFrom>/<http://www.wikidata.org/prop/reference/P143> wde:Q20651139
+          }
+      }
+    UNION
+      { SELECT  (COUNT(?var3) AS ?var1)
+        WHERE
+          { ?var3  <http://www.wikidata.org/prop/P22>  _:b1 .
+            _:b1   <http://www.wikidata.org/prop/statement/P22>  ?var4 .
+            _:b1 <http://www.w3.org/ns/prov#wasDerivedFrom>/<http://www.wikidata.org/prop/reference/P143> wde:Q20651139
+          }
+      }
+    UNION
+      { SELECT  (COUNT(?var3) AS ?var1)
+        WHERE
+          { ?var3  <http://www.wikidata.org/prop/P25>  _:b2 .
+            _:b2   <http://www.wikidata.org/prop/statement/P25>  ?var4 .
+            _:b2 <http://www.w3.org/ns/prov#wasDerivedFrom>/<http://www.wikidata.org/prop/reference/P143> wde:Q20651139
+          }
+      }
+    UNION
+      { SELECT  (COUNT(?var3) AS ?var1)
+        WHERE
+          { ?var3  <http://www.wikidata.org/prop/P27>  _:b3 .
+            _:b3   <http://www.wikidata.org/prop/statement/P27>  ?var4 .
+            _:b3 <http://www.w3.org/ns/prov#wasDerivedFrom>/<http://www.wikidata.org/prop/reference/P143> wde:Q20651139
+          }
+      }
+    UNION
+      { SELECT  (COUNT(?var3) AS ?var1)
+        WHERE
+          { ?var3  <http://www.wikidata.org/prop/P2959>  _:b4 .
+            _:b4   <http://www.wikidata.org/prop/statement/P2959>  ?var4 .
+            _:b4 <http://www.w3.org/ns/prov#wasDerivedFrom>/<http://www.wikidata.org/prop/reference/P143> wde:Q20651139
+          }
+      }
+    UNION
+      { SELECT  (COUNT(?var3) AS ?var1)
+        WHERE
+          { ?var3  <http://www.wikidata.org/prop/P527>  _:b5 .
+            _:b5   <http://www.wikidata.org/prop/statement/P527>  ?var4 .
+            _:b5 <http://www.w3.org/ns/prov#wasDerivedFrom>/<http://www.wikidata.org/prop/reference/P143> wde:Q20651139
+          }
+      }
+  }

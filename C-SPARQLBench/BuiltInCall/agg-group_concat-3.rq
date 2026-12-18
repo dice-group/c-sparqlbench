@@ -1,0 +1,6 @@
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 (GROUP_CONCAT(?var2) AS ?var3)
+WHERE
+  { ?var1  wdt:P4075  ?var2 }
+GROUP BY ?var1

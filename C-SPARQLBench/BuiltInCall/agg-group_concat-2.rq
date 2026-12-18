@@ -1,0 +1,42 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2 (GROUP_CONCAT(CONCAT("[", STR(?var3), " ", ?var4, "]") ; separator=', ') AS ?var5) (GROUP_CONCAT(DISTINCT ?var6Label) AS ?var7) (COUNT(DISTINCT ?var3) AS ?var8)
+WHERE
+  {   { ?var1  wdt:P31  wde:Q506240 }
+    UNION
+      { ?var1  wdt:P31  wde:Q20667187 }
+    UNION
+      { ?var1  wdt:P31  wde:Q226730 }
+    UNION
+      { ?var1  wdt:P31  wde:Q11424 }
+    UNION
+      { ?var1  wdt:P31  wde:Q24869 }
+    BIND(xsd:integer(STRAFTER(STR(?var1), "Q")) AS ?var2)
+    ?var1  wdt:P364  wde:Q9610
+    OPTIONAL
+      { ?var3  url:about       ?var1 ;
+               url:inLanguage  ?var4
+      }
+    FILTER NOT EXISTS { ?var9  url:about       ?var1 ;
+                               url:inLanguage  "bn"
+                      }
+    FILTER NOT EXISTS { ?var1   wdt:P460        ?var10 .
+                        ?var11  url:about       ?var10 ;
+                                url:inLanguage  "bn"
+                      }
+    FILTER NOT EXISTS { ?var1   wdt:P361        ?var12 .
+                        ?var13  url:about       ?var12 ;
+                                url:inLanguage  "bn"
+                      }
+    OPTIONAL
+      { ?var1  rdfs:label  ?var6Label
+        FILTER ( LANG(?var6Label) = "en" )
+      }
+  }
+GROUP BY ?var1 ?var2
+ORDER BY DESC(?var2)
+LIMIT   5000

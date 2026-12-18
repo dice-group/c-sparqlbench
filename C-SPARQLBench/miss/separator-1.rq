@@ -1,0 +1,10 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT ?item
+       (GROUP_CONCAT(?country; SEPARATOR=", ") AS ?countries)
+WHERE {
+  ?item wdt:P17 ?country .
+}
+GROUP BY ?item
+LIMIT 10

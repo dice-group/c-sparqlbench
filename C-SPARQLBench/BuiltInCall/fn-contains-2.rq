@@ -1,0 +1,18 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label ?var2Label
+WHERE
+  { ?var1  wdt:P625    _:b0 ;
+           rdfs:label  ?var1Label .
+    ?var1 wdt:P31/(wdt:P279)* wde:Q811979 .
+    ?var1  wdt:P31     ?var2 .
+    ?var2  rdfs:label  ?var2Label
+    OPTIONAL
+      { wdt:P31  wde:Q7075  ?var3 }
+    FILTER ( ! BOUND(?var3) )
+    FILTER CONTAINS(LCASE(?var1Label), "librar")
+    FILTER ( LANG(?var1Label) = "en" )
+  }

@@ -1,0 +1,18 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label ?var2Label ?var3Label ?var4
+WHERE
+  { ?var1  wdt:P31  wde:Q5 ;
+           wdt:P21  wde:Q6581072
+    VALUES ?var5 { wde:Q858 wde:Q31942845 wde:Q219060 wde:Q810 }
+    ?var1  wdt:P19  ?var6 .
+    ?var6  wdt:P17  ?var7
+    VALUES ?var3 { wde:Q901 wde:Q82594 wde:Q81096 wde:Q39631 wde:Q593644 wde:Q864503 wde:Q14467526 wde:Q11631 wde:Q170790 wde:Q121594 wde:Q520549 wde:Q212980 }
+    ?var1  wdt:P106  ?var3
+    MINUS
+      { ?var1  wdt:P106  ?var8
+        FILTER ( ?var8 NOT IN (?var3) )
+      }
+  }
+ORDER BY ASC(?var1Label)

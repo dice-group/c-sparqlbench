@@ -1,0 +1,1 @@
+PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#> PREFIX ssb:<http://www.semantic-systems-biology.org/SSB#> PREFIX cco:<http://www.semantic-systems-biology.org/cco#>  SELECT ?term_label WHERE {     cco:CCO_P0000003 rdfs:label  ?term_label. }

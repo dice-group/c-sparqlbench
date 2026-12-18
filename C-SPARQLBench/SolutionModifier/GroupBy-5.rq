@@ -1,0 +1,17 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2Label (COUNT(?var3) AS ?var4)
+WHERE
+  { ?var3  wdt:P50     wde:Q7085 ;
+           wdt:P1433   ?var1 .
+    ?var1  rdfs:label  ?var5Label
+    FILTER ( LANG(?var5Label) = "en" )
+    OPTIONAL
+      { ?var1  wdt:P1813  ?var6 }
+    BIND(COALESCE(?var6, ?var5Label) AS ?var2Label)
+  }
+GROUP BY ?var1 ?var2Label
+ORDER BY DESC(?var4)

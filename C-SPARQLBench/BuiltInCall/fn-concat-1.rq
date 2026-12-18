@@ -1,0 +1,10 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { ?var1  wdt:P1559  ?var3 .
+    ?var1 wdt:P735/wdt:P1705 ?var4 .
+    ?var1 wdt:P734/wdt:P1705 ?var5
+    FILTER ( STR(?var3) = CONCAT(STR(?var4), " ", STR(?var5)) )
+  }

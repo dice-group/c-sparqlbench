@@ -1,0 +1,20 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1 ?var2 ?var3 (COUNT(?var2) AS ?var4)
+WHERE
+  { BIND(wde:Q132006 AS ?var5)
+    BIND(LANG(?var2) AS ?var3)
+    ?var6  url:description  ?var2 ;
+           wdt:P105         ?var7 .
+    ?var7  rdfs:label       ?var1
+    FILTER ( LANG(?var1) = "ar" )
+    ?var6  wdt:P31  wde:Q16521 .
+    ?var6 (wdt:P171)* ?var5
+  }
+GROUP BY ?var2 ?var3 ?var1
+ORDER BY DESC(?var4)
+LIMIT   100

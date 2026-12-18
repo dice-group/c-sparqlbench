@@ -1,0 +1,12 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1  wdt:P31  wde:Q5
+    OPTIONAL
+      { ?var1  wdt:P21  ?var2 }
+    BIND(xsd:integer(STRAFTER(STR(?var1), "Q")) AS ?var3)
+    FILTER ( ! bound(?var2) )
+  }

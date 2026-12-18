@@ -1,0 +1,9 @@
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { ?var1  wdt:P131  _:b0
+    OPTIONAL
+      { ?var1  wdt:P1116  ?var2 }
+    FILTER ( ! BOUND(?var2) )
+  }

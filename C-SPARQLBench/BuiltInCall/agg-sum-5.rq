@@ -1,0 +1,17 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (( ( MAX(?var2) / SUM(?var2) ) / COUNT(?var2) ) AS ?var3)
+WHERE
+  { { SELECT  ?var1 ?var4 (COUNT(?var4) AS ?var2)
+      WHERE
+        { ?var5  wdt:P31   wde:Q247073 ;
+                 wdt:P131  ?var6 ;
+                 wdt:P17   wde:Q36 ;
+                 ?var1     ?var4
+          FILTER ( ! ISIRI(?var4) )
+        }
+      GROUP BY ?var1 ?var4
+    }
+  }
+GROUP BY ?var1

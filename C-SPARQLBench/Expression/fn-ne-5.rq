@@ -1,0 +1,26 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  (COUNT(*) AS ?var1)
+WHERE
+  { SELECT  ?var2
+    WHERE
+      { ?var2  wdt:P31               wde:Q5 ;
+               <http://www.wikidata.org/prop/P39>  ?var3 .
+        ?var3  <http://www.wikidata.org/prop/statement/P39>  wde:Q3044918 ;
+               <http://www.wikidata.org/prop/qualifier/P2937>  ?var4
+        FILTER ( ?var4 != wde:Q3552944 )
+        ?var3  <http://www.wikidata.org/prop/qualifier/P580>  ?var5 ;
+               <http://www.wikidata.org/prop/qualifier/P582>  ?var6 ;
+               <http://www.wikidata.org/prop/qualifier/P768>  ?var7 .
+        ?var8  wdt:P31               wde:Q5 ;
+               <http://www.wikidata.org/prop/P39>  ?var9 .
+        ?var9  <http://www.wikidata.org/prop/statement/P39>  wde:Q3044918 ;
+               <http://www.wikidata.org/prop/qualifier/P2937>  ?var4 ;
+               <http://www.wikidata.org/prop/qualifier/P768>  ?var7 ;
+               <http://www.wikidata.org/prop/qualifier/P580>  ?var10
+        FILTER ( ?var5 < ?var10 )
+        FILTER ( ?var10 < ?var6 )
+      }
+    GROUP BY ?var2
+  }

@@ -1,0 +1,8 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P2002  ?var2
+    VALUES ?var2 { "string1" "IAST1" "string2" "string3" "presroi" "string4" "string5" "collabchem" "rmounce" "string6" "string7" "tuuliel" "EgrowJohn" "rafikneme" "string8" "hedgielib" "Herr_Flow" "jmcin9" "PaulLikeMe" "JopieNet" "string9" "string10" "palankarr" "zhulinlab" }
+  }

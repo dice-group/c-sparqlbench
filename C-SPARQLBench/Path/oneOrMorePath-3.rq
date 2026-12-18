@@ -1,0 +1,18 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2Label (LANG(?var2Label) AS ?var3) ?var4 ?var5
+WHERE
+  { ?var6 (wdt:P279)+ wde:Q7397 .
+    ?var1  wdt:P31     ?var6 ;
+           rdfs:label  ?var2Label
+    FILTER ( LANG(?var2Label) = "en" )
+    FILTER CONTAINS(LCASE(?var2Label), "sql")
+    OPTIONAL
+      { ?var1  wdt:P154  ?var5 }
+    BIND(STR(?var5) AS ?var4)
+  }
+ORDER BY ASC(?var2Label)
+LIMIT   20

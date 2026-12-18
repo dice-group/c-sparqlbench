@@ -1,0 +1,11 @@
+Category,Features,Covered Features,Queries,Weight(%)
+BuiltInCall,58,58,116,47.5
+Expression,17,17,32,13.9
+Property Path,7,6,14,5.7
+Query Form,4,4,17,3.3
+Service,2,2,2,1.6
+Solution Modifier,5,5,14,4.1
+Update,13,13,58,10.7
+SubQuery,1,1,1,0.8
+Miscellaneous,15,15,30,12.3
+Total,122,121,284,100.0

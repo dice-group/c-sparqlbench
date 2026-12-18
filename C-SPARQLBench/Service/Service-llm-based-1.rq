@@ -1,0 +1,20 @@
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX dbo:  <http://dbpedia.org/ontology/>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?country ?countryLabel ?population
+WHERE {
+  ?country wdt:P31 wd:Q6256 ;
+           wdt:P30 wd:Q46 ;
+           rdfs:label ?countryLabel .
+
+  FILTER(LANG(?countryLabel) = "en")
+
+  SERVICE <https://dbpedia.org/sparql> {
+    ?dbpediaCountry owl:sameAs ?country ;
+                    dbo:populationTotal ?population .
+  }
+}
+LIMIT 100

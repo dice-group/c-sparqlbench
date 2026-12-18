@@ -1,0 +1,14 @@
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2 ?var3 ?var4
+WHERE
+  { { ?var4  rdfs:label  "Ruurlo"@nl ;
+             wdt:P981    ?var2 ;
+             wdt:P1082   ?var3
+      FILTER ISLITERAL("Ruurlo"@nl)
+    }
+    OPTIONAL
+      { ?var4  wdt:P41  ?var1 }
+  }

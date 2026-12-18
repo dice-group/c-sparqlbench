@@ -1,0 +1,20 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  (COUNT(DISTINCT ?var1) AS ?var2)
+WHERE
+  { wde:Q7372694  ?var3             ?var4 .
+    ?var5     wikibase:directClaim  ?var3 ;
+              rdfs:label            ?var1
+      { ?var5  wdt:P31  wde:Q19847637 }
+    UNION
+      { ?var5  wdt:P31  wde:Q19595382 }
+    FILTER ( LANG(?var1) = "en" )
+    OPTIONAL
+      { ?var4  rdfs:label  ?var4Label
+        FILTER ( LANG(?var4Label) = "en" )
+      }
+  }

@@ -1,0 +1,14 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  {   { ?var1  wdt:P17  wde:Q252 .
+        ?var1 wdt:P31/(wdt:P279)* wde:Q34770
+      }
+    UNION
+      { ?var1  wdt:P17  wde:Q252 .
+        ?var1 (wdt:P279)* wde:Q34770
+      }
+    FILTER ( ! ISLITERAL(?var1) )
+  }

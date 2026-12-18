@@ -1,0 +1,8 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+SELECT  (AVG(?var1) AS ?var2)
+WHERE
+  { { ?var3 (<http://www.wikidata.org/prop/P31>/<http://www.wikidata.org/prop/statement/P31>)/(<http://www.wikidata.org/prop/direct/P279>)* wde:Q49084 }
+    ?var3  wikibase:identifiers  ?var1
+  }

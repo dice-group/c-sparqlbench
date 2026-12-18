@@ -1,0 +1,9 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1 wdt:P106/(wdt:P279)* wde:Q26270618
+    MINUS
+      { ?var1  wdt:P106  wde:Q13382576 }
+  }

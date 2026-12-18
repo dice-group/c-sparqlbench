@@ -1,0 +1,37 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var2 ?var3 ?var4 ?var5 ?var6 ?var7
+WHERE
+  { ?var8  wdt:P31    wde:Q5 ;
+           wdt:P1196  ?var9 ;
+           wdt:P569   ?var3 ;
+           wdt:P570   ?var4 ;
+           wdt:P27    ?var10 ;
+           wdt:P21    ?var11 ;
+           wdt:P106   ?var12
+    OPTIONAL
+      { ?var8  rdfs:label  ?var1
+        FILTER ( LANG(?var1) = "en" )
+      }
+    OPTIONAL
+      { ?var9  rdfs:label  ?var2
+        FILTER ( LANG(?var2) = "en" )
+      }
+    OPTIONAL
+      { ?var10  rdfs:label  ?var5
+        FILTER ( LANG(?var5) = "en" )
+      }
+    OPTIONAL
+      { ?var11  rdfs:label  ?var6
+        FILTER ( LANG(?var6) = "en" )
+      }
+    OPTIONAL
+      { ?var12  rdfs:label  ?var7
+        FILTER ( LANG(?var6) = "en" )
+      }
+    FILTER ( ( ( ( STR(?var2) = "suicide" ) || ( STR(?var2) = "homicide" ) ) || ( STR(?var2) = "string1" ) ) || ( STR(?var2) = "accident" ) )
+  }
+LIMIT   1000

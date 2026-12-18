@@ -1,0 +1,14 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?entity ?label ?number
+WHERE {
+    ?entity rdfs:label ?label .
+
+    FILTER(LANG(?label) = "en")
+    FILTER(CONTAINS(STR(?label), " "))
+
+    BIND(STRBEFORE(STR(?label), " ") AS ?number)
+
+    FILTER(REGEX(?number, "^[0-9]+$"))
+}
+LIMIT 6000

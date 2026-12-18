@@ -1,0 +1,1 @@
+PREFIX rdfs:<http://www.w3.org/2000/01/rdf-schema#> SELECT ?term_id ?term_name WHERE {   ?term_id     rdfs:label    ?term_name.  FILTER regex(str(?term_name), 'cell cycle')  }

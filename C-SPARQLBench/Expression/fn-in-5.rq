@@ -1,0 +1,13 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1
+WHERE
+  { ?var1  wdt:P31  ?var2 .
+    ?var2 (wdt:P279)* wde:Q486972 .
+    ?var1 (wdt:P131)* ?var3
+    MINUS
+      { ?var1  wdt:P31  wde:Q13406463 }
+    FILTER ( ?var3 IN (wde:Q145) )
+    FILTER ( ?var1 IN (wde:Q72911, wde:Q373119, wde:Q53939, wde:Q16870512, wde:Q1471089, wde:Q17609880, wde:Q132805, wde:Q208026, wde:Q77342, wde:Q466460, wde:Q5767696, wde:Q453919, wde:Q434694, wde:Q370310, wde:Q3430589, wde:Q1024118, wde:Q2160854, wde:Q3946332, wde:Q184337, wde:Q1472867, wde:Q23760249, wde:Q16059781, wde:Q21809907, wde:Q20220288, wde:Q2384359, wde:Q44137, wde:Q534502, wde:Q1617043, wde:Q101448, wde:Q5487111, wde:Q1291792, wde:Q18640157, wde:Q1569506, wde:Q5790356, wde:Q8013625, wde:Q751592, wde:Q101397, wde:Q2959316, wde:Q26621, wde:Q567029, wde:Q5203576, wde:Q6153386, wde:Q23688353, wde:Q21572165, wde:Q7340178, wde:Q995575, wde:Q3437083, wde:Q21014988, wde:Q3087612, wde:Q6237755) )
+  }

@@ -1,0 +1,9 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1
+WHERE
+  { VALUES ?var2 { wde:Q4022 wde:Q23397 wde:Q39594 wde:Q165 wde:Q9430 wde:Q355304 wde:Q131681 }
+    ?var1  wdt:P31  ?var3
+  }
+LIMIT   10

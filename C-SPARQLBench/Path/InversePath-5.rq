@@ -1,0 +1,14 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  { ?var1  wdt:P496  ?var2
+    MINUS
+      { ?var1  ?var3  ?var4 .
+        ?var3 ^<http://wikiba.se/ontology#directClaim> ?var5 .
+        ?var5 wdt:P31/(wdt:P279)* wde:Q18614948
+        FILTER ( ! ( ?var3 = wdt:P496 ) )
+      }
+  }
+LIMIT   3

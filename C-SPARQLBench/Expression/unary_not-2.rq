@@ -1,0 +1,18 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2
+WHERE
+  { ?var1  wdt:P31  wde:Q5 ;
+           wdt:P27  wde:Q38
+    OPTIONAL
+      { ?var1  rdfs:label  ?var2
+        FILTER ( LANG(?var2) = "en" )
+      }
+    FILTER STRSTARTS(?var2, "Mimmo")
+    OPTIONAL
+      { ?var1  wdt:P735  ?var3 }
+    FILTER ( ! bound(?var3) )
+  }

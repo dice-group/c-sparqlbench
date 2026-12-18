@@ -1,0 +1,6 @@
+PREFIX  wikibase: <http://wikiba.se/ontology#>
+
+DESCRIBE ?var1
+WHERE
+  { ?var2  wikibase:directClaim  ?var1 }
+LIMIT   1

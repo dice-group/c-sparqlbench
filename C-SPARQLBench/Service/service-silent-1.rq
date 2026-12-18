@@ -1,0 +1,11 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT ?item ?type
+WHERE {
+    VALUES ?item { wd:Q42 }
+
+    SERVICE SILENT <https://query.wikidata.org/sparql> {
+        ?item wdt:P31 ?type
+    }
+}

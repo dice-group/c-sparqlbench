@@ -1,0 +1,7 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?x1 ?x2 ?x3 WHERE {
+  ?x1 <http://www.wikidata.org/prop/direct/P17> <http://www.wikidata.org/entity/Q36> . ?x2 <http://www.wikidata.org/prop/direct/P19> ?x3 . ?x4 <http://www.wikidata.org/prop/direct/P2044> ?x5 . ?x2 <http://www.wikidata.org/prop/direct/P20> ?x4 .
+}

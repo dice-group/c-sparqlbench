@@ -1,0 +1,13 @@
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 (AVG(?var2) AS ?var3)
+WHERE
+  { { SELECT  ?var1 ?var4 (COUNT(?var5) AS ?var2)
+      WHERE
+        { ?var4  wdt:P17   ?var1 ;
+                 wdt:P190  ?var5
+        }
+      GROUP BY ?var1 ?var4
+    }
+  }
+GROUP BY ?var1

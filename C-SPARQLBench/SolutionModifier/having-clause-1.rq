@@ -1,0 +1,16 @@
+PREFIX wd:  <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?occupation ?occupationLabel (COUNT(?person) AS ?COUNT)
+WHERE {
+  ?person wdt:P31 wd:Q5 ;
+          wdt:P106 ?occupation .
+
+  ?occupation rdfs:label ?occupationLabel .
+  FILTER(LANG(?occupationLabel) = "en")
+}
+GROUP BY ?occupation ?occupationLabel
+HAVING (COUNT(?person) >= 100)
+ORDER BY DESC(?COUNT)
+LIMIT 100

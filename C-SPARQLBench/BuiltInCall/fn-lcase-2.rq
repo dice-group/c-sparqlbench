@@ -1,0 +1,21 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT DISTINCT  ?var1 ?var1Label ?var2 ?var3
+WHERE
+  { ?var1 wdt:P31/(wdt:P279)* wde:Q4830453
+    OPTIONAL
+      { ?var1  wdt:P249  ?var3
+        FILTER ( LCASE(STR(?var3)) = "nsu" )
+      }
+    OPTIONAL
+      { ?var1  <http://www.wikidata.org/prop/P414>  ?var2 .
+        ?var2  <http://www.wikidata.org/prop/statement/P414>  wde:Q13677 ;
+               <http://www.wikidata.org/prop/qualifier/P249>  ?var3
+        FILTER ( LCASE(STR(?var3)) = "nsu" )
+      }
+    ?var1  rdfs:label  ?var1Label
+    FILTER ( LANG(?var1Label) = "en" )
+  }

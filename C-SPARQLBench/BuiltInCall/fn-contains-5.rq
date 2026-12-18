@@ -1,0 +1,38 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var2Label
+WHERE
+  {   { ?var1  wdt:P971    wde:Q27 ;
+               rdfs:label  ?var2Label
+        FILTER ( ( LANG(?var2Label) = "en" ) && CONTAINS(?var2Label, "string1") )
+      }
+    UNION
+      { ?var1  wdt:P971    wde:Q784 ;
+               rdfs:label  ?var2Label
+        FILTER ( ( LANG(?var2Label) = "en" ) && CONTAINS(?var2Label, "string2") )
+      }
+    UNION
+      { ?var1  wdt:P971    wde:Q1032 ;
+               rdfs:label  ?var2Label
+        FILTER ( ( LANG(?var2Label) = "en" ) && CONTAINS(?var2Label, "Nigeria") )
+      }
+    UNION
+      { ?var1  wdt:P971    wde:Q683 ;
+               rdfs:label  ?var2Label
+        FILTER ( ( LANG(?var2Label) = "en" ) && CONTAINS(?var2Label, "string3") )
+      }
+    UNION
+      { ?var1  wdt:P971    wde:Q403 ;
+               rdfs:label  ?var2Label
+        FILTER ( ( LANG(?var2Label) = "en" ) && CONTAINS(?var2Label, "string4") )
+      }
+    UNION
+      { ?var1  wdt:P971    wde:Q229 ;
+               rdfs:label  ?var2Label
+        FILTER ( ( LANG(?var2Label) = "en" ) && CONTAINS(?var2Label, "string5") )
+      }
+  }
+LIMIT   500

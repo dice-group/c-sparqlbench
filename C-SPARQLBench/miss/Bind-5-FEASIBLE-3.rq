@@ -1,0 +1,10 @@
+PREFIX  rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX  url:  <http://schema.org/>
+
+SELECT  ?var1
+WHERE
+  { ?var2  rdf:type  url:Dataset
+      { BIND(?var2 AS ?var1) }
+    UNION
+      {  }
+  }

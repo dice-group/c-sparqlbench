@@ -1,0 +1,16 @@
+PREFIX  xsd:  <http://www.w3.org/2001/XMLSchema#>
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  ?var1 ?var1Label
+WHERE
+  { ?var1  wdt:P31  wde:Q8054
+    FILTER NOT EXISTS { ?var1  rdfs:label  ?var2Label
+                        FILTER ( LANG(?var1Label) = "bn" )
+                      }
+    FILTER EXISTS { ?var1  rdfs:label  ?var2Label
+                    FILTER REGEX(STR(?var1Label), "string1", "i")
+                  }
+  }
+LIMIT   10

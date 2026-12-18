@@ -1,0 +1,70 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix :      <http://www.wikidata.org/benchmark/sparql11/insert-data/manifest#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mf:    <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix qt:    <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
+@prefix ut:    <http://www.w3.org/2009/sparql/tests/test-update#> .
+@prefix dawgt: <http://www.w3.org/2001/sw/DataAccess/tests/test-dawg#> .
+
+<>  rdf:type mf:Manifest ;
+    rdfs:label "Wikidata INSERT DATA Tests" ;
+    rdfs:comment "Tests for SPARQL 1.1 UPDATE INSERT DATA against real Wikidata data" ;
+    mf:entries
+    ( 
+    :wkinsertdata01
+    :wkinsertdata02
+    :wkinsertdata03
+    :wkinsertdata04
+    ) .
+
+:wkinsertdata01 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata INSERT DATA 1" ;
+    rdfs:comment "Simple INSERT DATA of Wikidata triples to the default graph" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <insert-data-01.ru> ;
+                ut:data <insert-data-default.ttl> ;
+              ] ;
+    mf:result [ ut:data <insert-data-01-post.ttl> ;
+              ] .
+
+:wkinsertdata02 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata INSERT DATA 2" ;
+    rdfs:comment "Simple INSERT DATA of Wikidata triples into named graph" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <insert-data-named-01.ru> ;
+                ut:graphData [ ut:graph <g01.ttl> ;
+                               rdfs:label "http://example.org/g1" ]
+              ] ;
+    mf:result [ ut:graphData [ ut:graph <insert-data-named-01-post.ttl> ;
+                                rdfs:label "http://example.org/g1" ]
+              ] .
+
+:wkinsertdata03 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata INSERT DATA 3" ;
+    rdfs:comment "INSERT DATA of additional Wikidata triples into existing named graph" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <insert-data-named-02.ru> ;
+                ut:graphData [ ut:graph <g01.ttl> ;
+                               rdfs:label "http://example.org/g1" ]
+              ] ;
+    mf:result [ ut:graphData [ ut:graph <insert-data-named-02-post.ttl> ;
+                                rdfs:label "http://example.org/g1" ]
+              ] .
+
+:wkinsertdata04 rdf:type mf:UpdateEvaluationTest ;
+    mf:name "Wikidata INSERT DATA 4" ;
+    rdfs:comment "INSERT DATA of Wikidata triples into multiple graphs simultaneously" ;
+    dawgt:approval dawgt:Approved;
+    mf:action [ ut:request <insert-data-multi-graph.ru> ;
+                ut:data <insert-data-default.ttl> ;
+                ut:graphData [ ut:graph <g02.ttl> ;
+                               rdfs:label "http://example.org/g2" ] ;
+                ut:graphData [ ut:graph <g03.ttl> ;
+                               rdfs:label "http://example.org/g3" ]
+              ] ;
+    mf:result [ ut:data <insert-data-multi-graph-default-post.ttl> ;
+                ut:graphData [ ut:graph <insert-data-multi-graph-g2-post.ttl> ;
+                                rdfs:label "http://example.org/g2" ] ;
+                ut:graphData [ ut:graph <insert-data-multi-graph-g3-post.ttl> ;
+                                rdfs:label "http://example.org/g3" ]
+              ] .

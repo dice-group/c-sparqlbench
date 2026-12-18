@@ -1,0 +1,1 @@
+PREFIX :<http://purl.uniprot.org/core/> SELECT ?protein ?x WHERE { ?protein a :Protein . ?protein :modified "2011-11-16". } limit 200

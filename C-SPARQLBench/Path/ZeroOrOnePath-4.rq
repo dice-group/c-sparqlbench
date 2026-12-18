@@ -1,0 +1,55 @@
+PREFIX  wde:  <http://www.wikidata.org/entity/>
+PREFIX  wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT  *
+WHERE
+  {   { wde:Q7186  ?var1  wde:Q413 }
+    UNION
+      { wde:Q7186  ?var1   ?var2 .
+        ?var2     wdt:P31  wde:Q413
+      }
+    UNION
+      { wde:Q7186  ?var1    ?var2 .
+        ?var2     wdt:P279  wde:Q413
+      }
+    UNION
+      { wde:Q7186  ?var1    ?var2 .
+        ?var2     wdt:P31   ?var3 .
+        ?var3     wdt:P279  wde:Q413
+      }
+    UNION
+      { wde:Q7186  ?var1    ?var2 .
+        ?var2     wdt:P279  ?var3 .
+        ?var3     wdt:P279  wde:Q413
+      }
+    UNION
+      { wde:Q7186  ?var1    ?var2 .
+        ?var2     wdt:P31   ?var3 .
+        ?var3     wdt:P279  ?var4 .
+        ?var4     wdt:P279  wde:Q413
+      }
+    UNION
+      { wde:Q7186  ?var1    ?var2 .
+        ?var2     wdt:P279  ?var3 .
+        ?var3     wdt:P279  ?var4 .
+        ?var4     wdt:P279  wde:Q413
+      }
+    UNION
+      { wde:Q7186  ?var1    ?var2 .
+        ?var2     wdt:P31   ?var3 .
+        ?var3     wdt:P279  ?var4 .
+        ?var4     wdt:P279  ?var5 .
+        ?var5     wdt:P279  wde:Q413
+      }
+    UNION
+      { wde:Q7186  ?var1    ?var2 .
+        ?var2     wdt:P279  ?var3 .
+        ?var3     wdt:P279  ?var4 .
+        ?var4     wdt:P279  ?var5 .
+        ?var5     wdt:P279  wde:Q413
+      }
+    UNION
+      { wde:Q7186  ?var1  ?var6 .
+        ?var6 (wdt:P31)?/(wdt:P279)* wde:Q413
+      }
+  }

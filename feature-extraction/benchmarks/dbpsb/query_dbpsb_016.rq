@@ -1,0 +1,1 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT DISTINCT ?var  WHERE { ?var ?var4 ?var5 . OPTIONAL {?var5 rdfs:label ?var6} . FILTER(langMatches(LANG(?var6),'EN')||(! langMatches(LANG(?var6),'*'))) . FILTER(langMatches(LANG(?var5),'EN')||(! langMatches(LANG(?var5),'*'))) . OPTIONAL {?var4 rdfs:label ?var7}}

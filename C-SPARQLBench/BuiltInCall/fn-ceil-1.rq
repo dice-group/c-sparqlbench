@@ -1,0 +1,13 @@
+PREFIX wd:  <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT ?country (AVG(?population) AS ?avgPopulation)
+       (CEIL(AVG(?population)) AS ?roundedPopulation)
+WHERE {
+  ?country wdt:P31 wd:Q3624078 ;
+           wdt:P1082 ?population .
+}
+GROUP BY ?country
+HAVING (AVG(?population) > 1000000)
+ORDER BY DESC(?roundedPopulation)
+LIMIT 100
