@@ -1,7 +1,6 @@
 # C-SPARQLBench results website
 
-A static website that shows the per-query results of every triple store.
-It needs no server and can be hosted on GitHub Pages.
+WE ARE TRYING TO MAKE AVAILABLE THE RESULTS AS WEB PAGES FOR BETTER VISIBILITY
 
 ## Pages
 
