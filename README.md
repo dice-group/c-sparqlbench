@@ -1,14 +1,17 @@
 # C-SPARQLBench
 
-C-SPARQLBench is a benchmark for SPARQL 1.1 triple stores that covers **all
-122 SPARQL 1.1 features** of nine feature categories derived from the SPARQL 1.1
-grammar, its algebra and the W3C SPARQL 1.1 test suite. It runs on
-**Wikidata** and consists of **284 requests**:
+**A benchmark for comprehensive SPARQL 1.1 feature coverage in triple stores.**
 
-- **226 read-only queries**, most of them selected from the Wikidata query log
-  (via LSQ) with FEASIBLE, and
-- **58 update requests** (60 test cases) adapted from the W3C SPARQL 1.1 test
-  suite to Wikidata subgraphs.
+## What's inside
+- **226 queries**, most drawn from the real-world Wikidata query log and filtered with [FEASIBLE](https://github.com/dice-group/FEASIBLE) for structural diversity (triple patterns, projections, joins, etc.).
+- **58 update requests**, adapted from the W3C SPARQL 1.1 test suite.
+- **Nine categories** aligned with the SPARQL 1.1 specification, so you can evaluate individual query features and update operations separately.
+
+## Evaluated systems
+
+We used the benchmark to compare Apache Jena Fuseki, OpenLink Virtuoso, QLever, and Tentris, measuring execution time, timeouts, failures, and throughput. Their relative ranking differs from the one obtained with existing benchmarks, showing how much feature coverage affects benchmark results.
+
+
 
 | Category | Folder | Requests |
 |---|---|---:|
