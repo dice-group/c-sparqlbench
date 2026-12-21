@@ -11,6 +11,16 @@
 
 We used the benchmark to compare Apache Jena Fuseki, OpenLink Virtuoso, QLever, and Tentris, measuring execution time, timeouts, failures, and throughput. Their relative ranking differs from the one obtained with existing benchmarks, showing how much feature coverage affects benchmark results.
 
+### Triple Store References
+
+| System | Version | Repository | Paper | Key Features |
+|---|---|---|---|---|
+| **Apache Jena Fuseki** | 6.2.0 | [GitHub](https://github.com/apache/jena) | [Apache Jena](https://jena.apache.org/) | Java-based, TDB2 backend, SPARQL 1.1 compliant |
+| **OpenLink Virtuoso** | 7.2.18-dev | [GitHub](https://github.com/openlink/virtuoso-opensource) | [Virtuoso Paper](https://virtuoso.openlinksw.com/) | Native RDF triple store, SQL/SPARQL hybrid, High performance |
+| **QLever** | 0.6.0 | [GitHub](https://github.com/ad-searchengines/qlever) | [QLever: A SPARQL Engine for Large-Scale RDF Graphs](https://arxiv.org/abs/1801.08147) | Index-based SPARQL engine, Compressed index, Fast query execution |
+| **Tentris** | 1.4.0 | [GitHub](https://github.com/dice-group/tentris) | [Tentris: A Tensor-based Triple Store](https://arxiv.org/abs/1806.00531) | Tensor-based approach, DICE group, Efficient triple storage |
+
+
 
 
 ## SPARQL 1.1 Features Coverage
