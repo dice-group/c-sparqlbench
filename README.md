@@ -13,12 +13,12 @@ We used the benchmark to compare Apache Jena Fuseki, OpenLink Virtuoso, QLever, 
 
 ### Triple Store References
 
-| System | Version | Repository | Paper | Key Features |
+| System | Version | Repository | Key Features |
 |---|---|---|---|---|
-| **Apache Jena Fuseki** | 6.2.0 | [GitHub](https://github.com/apache/jena) | [Apache Jena](https://jena.apache.org/) | Java-based, TDB2 backend, SPARQL 1.1 compliant |
-| **OpenLink Virtuoso** | 7.2.18-dev | [GitHub](https://github.com/openlink/virtuoso-opensource) | [Virtuoso Paper](https://virtuoso.openlinksw.com/) | Native RDF triple store, SQL/SPARQL hybrid, High performance |
-| **QLever** | 0.6.0 | [GitHub](https://github.com/ad-freiburg/qlever) | [QLever: A SPARQL Engine for Large-Scale RDF Graphs](https://arxiv.org/abs/1801.08147) | Index-based SPARQL engine, Compressed index, Fast query execution |
-| **Tentris** | 1.4.0 | [GitHub](https://github.com/dice-group/tentris) | [Tentris: A Tensor-based Triple Store](https://arxiv.org/abs/1806.00531) | Tensor-based approach, DICE group, Efficient triple storage |
+| **Apache Jena Fuseki** | 6.2.0 | [GitHub](https://github.com/apache/jena) | Java-based, TDB2 backend, SPARQL 1.1 compliant |
+| **OpenLink Virtuoso** | 7.2.18-dev | [GitHub](https://github.com/openlink/virtuoso-opensource) | Native RDF triple store, SQL/SPARQL hybrid, High performance |
+| **QLever** | 0.6.0 | [GitHub](https://github.com/ad-freiburg/qlever) | Index-based SPARQL engine, Compressed index, Fast query execution |
+| **Tentris** | 1.4.0 | [GitHub](https://github.com/dice-group/tentris) | Tensor-based approach, DICE group, Efficient triple storage |
 
 
 
