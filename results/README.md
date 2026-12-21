@@ -8,4 +8,4 @@
 
 - [WatDiv-1-Billion](https://dsg.uwaterloo.ca/watdiv/) evaluation results [Link 3](link to be added)
 
-- RESULTS COUNT DETAILS + RUNTIME DETAILS + TIMEOUTS AND FAILED DETAILS all will be uploaded before 9:00 AM (any where on earth time) 
+- **RESULTS COUNT DETAILS + RUNTIME DETAILS + TIMEOUTS AND FAILED DETAILS all the experiments will be uploaded before 22.12.2026 , 18:00 CET .** 
