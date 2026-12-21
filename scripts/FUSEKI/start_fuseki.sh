@@ -1,6 +1,6 @@
-JAVA="/upb/users/h/hashim/profiles/unix/cs/jena-wikidata-truthy/java/bin/java"
+JAVA="/path/to/java"
 
-FUSEKI="/upb/users/h/hashim/profiles/unix/cs/jena-wikidata-truthy/apache-jena-fuseki-6.2.0"
+FUSEKI="/path/to/apache-jena-fuseki-6.2.0"
 
 nohup "$JAVA" \
   -Xms8G \
@@ -8,7 +8,7 @@ nohup "$JAVA" \
   -Dlog4j.configurationFile="$FUSEKI/log4j2.properties" \
   -cp "$FUSEKI/fuseki-server.jar" \
   org.apache.jena.fuseki.main.cmds.FusekiServerUICmd \
-  --loc=/upb/users/h/hashim/profiles/unix/cs/tdb2-wikidata-truthy \
+  --loc=/path/to/tdb2-wikidata-truthy \
   --port=3030 \
   --timeout=300000 \
   /wikidata \

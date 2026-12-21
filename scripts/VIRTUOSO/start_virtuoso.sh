@@ -2,11 +2,11 @@
 
 # Virtuoso installation
 
-BIN_DIR="/upb/users/h/hashim/profiles/unix/cs/vos7-develop7-install/bin"
-DB_DIR="/upb/users/h/hashim/profiles/unix/cs/virtuoso-develop7-test/database"
+BIN_DIR="/path/to/vos7-develop7-install/bin"
+DB_DIR="/path/to/virtuoso-develop7-test/database"
 
 # Configuration and log files
-INI_FILE="/upb/users/h/hashim/profiles/unix/cs/virtuoso-develop7-test/virtuoso.ini"
+INI_FILE="/path/to/virtuoso-develop7-test/virtuoso.ini"
 LOG_FILE="$DB_DIR/virtuoso.log"
 
 # Executable
