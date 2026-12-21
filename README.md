@@ -73,7 +73,7 @@ The benchmark was built in the following steps (Section 3 of the paper).
    - **R4 Executability**: every query returns a non-empty result on at least
      one of the evaluated triple stores.
 3. **Candidate queries from the Wikidata query log.** Candidates for each
-   feature were taken from the Wikidata query log in LSQ (844,256 unique
+   feature were taken from the Wikidata query log in [LSQ v2](https://arxiv.org/abs/1910.02957) ([public endpoint](https://lsq.lodlaunchpad.org/)) (844,256 unique
    queries), which annotates every query with the SPARQL features it uses.
 4. **Manual queries for missing features.** For features without suitable
    logged queries, one query per feature was written manually, based on the
