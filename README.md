@@ -13,18 +13,35 @@ We used the benchmark to compare Apache Jena Fuseki, OpenLink Virtuoso, QLever, 
 
 
 
-| Category | Folder | Requests |
+## SPARQL 1.1 Features Coverage
+
+| Category | Features | Count |
 |---|---|---:|
-| BuiltInCall (B) | `C-SPARQLBench/BuiltInCall` | 116 |
-| Expression (E) | `C-SPARQLBench/Expression` | 32 |
-| Miscellaneous (M) | `C-SPARQLBench/miss` | 30 |
-| Query Form (Q) | `C-SPARQLBench/QueryForm` | 17 |
-| Property Path (P) | `C-SPARQLBench/Path` | 14 |
-| Solution Modifier (SM) | `C-SPARQLBench/SolutionModifier` | 14 |
-| Service (S) | `C-SPARQLBench/Service` | 2 |
-| SubQuery (SQ) | `C-SPARQLBench/SubQuery` | 1 |
-| Update (U) | `C-SPARQLBench/Update` | 58 |
-| **Total** | | **284** |
+| **BuiltInCall (B)** | STR, LANG, LANGMATCHES, DATATYPE, BOUND, IRI, BNODE, RAND, ABS, CEIL, FLOOR, ROUND, CONCAT, STRLEN, UCASE, LCASE, ENCODE_FOR_URI, CONTAINS, STRSTARTS, STRENDS, STRBEFORE, STRAFTER, YEAR, MONTH, DAY, HOURS, MINUTES, SECONDS, TIMEZONE, TZ, NOW, UUID, STRUUID, MD5, SHA1, SHA256, SHA384, SHA512, COALESCE, IF, STRLANG, STRDT, sameTerm, isIRI, isBLANK, isLITERAL, REGEX, EXISTS, NOT EXISTS, SUBSTR, COUNT, SUM, MIN, MAX, AVG, SAMPLE, GROUP_CONCAT, REPLACE | 58 |
+| **Expression (E)** | ConditionalAND, ConditionalOR, Addition, Subtraction, Multiplication, Division, Equal, GreaterThan, GreaterThanOrEqual, notEqual, lessThan, lessThanOrEqual, unary_plus, unary_not, unary_minus, IN, NOT IN | 17 |
+| **Miscellaneous (M)** | Bind, Distinct, Filter, Named, Optional, Reduced, Union, Values, Minus, xsd_boolean, xsd_decimal, xsd_double, xsd_float, xsd_integer, xsd_string | 15 |
+| **Path (P)** | AltPath, InversePath, negated_path, oneOrMorePath, SeqPath, ZeroOrMorePath, ZeroOrOnePath | 7 |
+| **Solution Modifier (SM)** | GROUP BY, HAVING, ORDER BY, LIMIT, OFFSET | 5 |
+| **Query Form (Q)** | ASK, CONSTRUCT, DESCRIBE, SELECT | 4 |
+| **Service (S)** | service, service silent | 2 |
+| **SubQuery (SQ)** | subQuery | 1 |
+| **Update (U)** | LOAD, CLEAR, DROP, CREATE, ADD, MOVE, COPY, InsertData, DeleteData, DeleteWhere, delete using, insert using, insert with | 13 |
+| **Total** | | **122** |
+
+### Query Distribution by Category
+
+| Category | Requests |
+|---|---:|
+| BuiltInCall (B) | 116 |
+| Expression (E) | 32 |
+| Miscellaneous (M) | 30 |
+| Query Form (Q) | 17 |
+| Property Path (P) | 14 |
+| Solution Modifier (SM) | 14 |
+| Service (S) | 2 |
+| SubQuery (SQ) | 1 |
+| Update (U) | 58 |
+| **Total** | **284** |
 
 License: [MIT](LICENSE) · Results website: [`docs/`](docs/README.md)
 
@@ -32,8 +49,6 @@ License: [MIT](LICENSE) · Results website: [`docs/`](docs/README.md)
 
 ```
 c-sparqlbench/
-├── C-SPARQLBench/          # the benchmark: 226 queries (.rq) in 8 category folders,
-│                           #   58 update requests (.ru) in Update/
 ├── scripts/                # read-only query execution, one folder per triple store
 │   ├── FUSEKI/             #   start/stop script + run_fuseki_benchmark.py
 │   ├── VIRTUOSO/           #   start script + benchmark_with_virtuoso.py
@@ -126,6 +141,125 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+## 2.1 Triple Store Installation
+
+### Apache Jena Fuseki 6.2.0
+
+```bash
+# Download Fuseki 6.2.0
+cd /path/to/installation
+wget https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-6.2.0.zip
+unzip apache-jena-fuseki-6.2.0.zip
+
+# Load Wikidata Truthy dump into TDB2 (one-time setup)
+export JAVA_HOME=/path/to/java
+export JENA_HOME=/path/to/apache-jena-6.2.0
+cd /path/to/apache-jena-fuseki-6.2.0
+
+# Example: bulk load of RDF data
+$JENA_HOME/bin/tdbloader2 --loc=/path/to/tdb2-wikidata-truthy \
+  /path/to/wikidata-20240904-truthy.nt.gz
+```
+
+Configuration in `scripts/FUSEKI/start_fuseki.sh`:
+- Heap: 8 GB initial, 512 GB maximum
+- Port: 3030
+- Timeout: 300 seconds
+- Dataset location: TDB2 database directory
+
+### Virtuoso 7.2.18-dev
+
+```bash
+# Clone Virtuoso 7.2.18-dev (commit d166f17809)
+git clone https://github.com/openlink/virtuoso-opensource.git
+cd virtuoso-opensource
+git checkout d166f17809
+
+# Build and install
+./autogen.sh
+./configure --prefix=/path/to/vos7-develop7-install
+make -j$(nproc)
+make install
+
+# Prepare database directory and configuration
+mkdir -p /path/to/virtuoso-develop7-test
+cp scripts/virtuoso.ini /path/to/virtuoso-develop7-test/
+
+# Load Wikidata Truthy dump (via ISQL shell)
+cd /path/to/virtuoso-develop7-test
+/path/to/vos7-develop7-install/bin/isql
+# Then execute:
+# ld_dir('/path/to/wikidata-data/', '*.nt.gz', 'http://www.wikidata.org/');
+# rdf_loader_run();
+# checkpoint;
+```
+
+Configuration in `scripts/VIRTUOSO/virtuoso.ini`:
+- Database location: `/path/to/virtuoso-develop7-test/database`
+- Port: 1111 (default)
+- SPARQL endpoint: `http://127.0.0.1:8892/sparql`
+
+### QLever 0.6.0
+
+```bash
+# Install QLever 0.6.0
+# Option 1: Using Docker
+docker pull registry.gitlab.com/ad-searchengines/qlever:latest
+
+# Option 2: Build from source
+git clone https://github.com/ad-searchengines/qlever.git
+cd qlever
+git checkout v0.6.0  # or appropriate tag for 0.6.0
+mkdir build && cd build
+cmake ..
+make -j$(nproc)
+make install
+
+# Configure and index Wikidata Truthy
+mkdir -p /path/to/qlever-wikidata-truthy-retry
+cp scripts/QLEVER/Qleverfile /path/to/qlever-wikidata-truthy-retry/
+
+# Edit Qleverfile with paths to wikidata data:
+# INPUT_FILES = /path/to/wikidata-20240904-truthy.nt.gz
+# OUTPUT_FOLDER = /path/to/qlever-wikidata-truthy-retry
+
+# Build the index
+cd /path/to/qlever-wikidata-truthy-retry
+qlever build
+```
+
+Configuration in `scripts/QLEVER/Qleverfile`:
+- Port: 7001
+- Indexing options for performance optimization
+
+### Tentris 1.4.0
+
+```bash
+# Install Tentris 1.4.0
+# Option 1: Using pre-built binaries
+wget https://github.com/dice-group/tentris/releases/download/v1.4.0/tentris-linux-amd64.tar.gz
+tar -xzf tentris-linux-amd64.tar.gz -C /path/to/tentris-install
+
+# Option 2: Build from source
+git clone https://github.com/dice-group/tentris.git
+cd tentris
+git checkout v1.4.0
+mkdir build && cd build
+cmake ..
+make -j$(nproc)
+
+# Load Wikidata Truthy dump
+# Create index from RDF file (Tentris handles indexing internally)
+/path/to/tentris-install/bin/tentris \
+  --input /path/to/wikidata-20240904-truthy.nt.gz \
+  --output /path/to/tentris-index
+```
+
+Configuration in `scripts/TENTRIS/tentris-server-config.toml`:
+- Port: 9080
+- Index location
+- Performance tuning parameters
 
 ## 3. SPARQL 1.1 feature extraction and coverage (Table 1)
 
