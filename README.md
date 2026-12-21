@@ -28,14 +28,14 @@ We used the benchmark to compare Apache Jena Fuseki, OpenLink Virtuoso, QLever, 
 | Category | Features | Count |
 |---|---|---:|
 | **BuiltInCall (B)** | STR, LANG, LANGMATCHES, DATATYPE, BOUND, IRI, BNODE, RAND, ABS, CEIL, FLOOR, ROUND, CONCAT, STRLEN, UCASE, LCASE, ENCODE_FOR_URI, CONTAINS, STRSTARTS, STRENDS, STRBEFORE, STRAFTER, YEAR, MONTH, DAY, HOURS, MINUTES, SECONDS, TIMEZONE, TZ, NOW, UUID, STRUUID, MD5, SHA1, SHA256, SHA384, SHA512, COALESCE, IF, STRLANG, STRDT, sameTerm, isIRI, isBLANK, isLITERAL, REGEX, EXISTS, NOT EXISTS, SUBSTR, COUNT, SUM, MIN, MAX, AVG, SAMPLE, GROUP_CONCAT, REPLACE | 58 |
-| **Expression (E)** | ConditionalAND, ConditionalOR, Addition, Subtraction, Multiplication, Division, Equal, GreaterThan, GreaterThanOrEqual, notEqual, lessThan, lessThanOrEqual, unary_plus, unary_not, unary_minus, IN, NOT IN | 17 |
-| **Miscellaneous (M)** | Bind, Distinct, Filter, Named, Optional, Reduced, Union, Values, Minus, xsd_boolean, xsd_decimal, xsd_double, xsd_float, xsd_integer, xsd_string | 15 |
-| **Path (P)** | AltPath, InversePath, negated_path, oneOrMorePath, SeqPath, ZeroOrMorePath, ZeroOrOnePath | 7 |
+| **Expression (E)** | AND, OR, +, −, ×, ÷, =, >, ≥, ≠, <, ≤, unary +/−, IN, NOT IN | 17 |
+| **Miscellaneous (M)** | BIND, DISTINCT, FILTER, NAMED, OPTIONAL, REDUCED, UNION, VALUES, MINUS, xsd types | 15 |
+| **Path (P)** | AltPath, InversePath, NegPath, +, *, ? | 7 |
 | **Solution Modifier (SM)** | GROUP BY, HAVING, ORDER BY, LIMIT, OFFSET | 5 |
 | **Query Form (Q)** | ASK, CONSTRUCT, DESCRIBE, SELECT | 4 |
-| **Service (S)** | service, service silent | 2 |
-| **SubQuery (SQ)** | subQuery | 1 |
-| **Update (U)** | LOAD, CLEAR, DROP, CREATE, ADD, MOVE, COPY, InsertData, DeleteData, DeleteWhere, delete using, insert using, insert with | 13 |
+| **Service (S)** | SERVICE, SERVICE SILENT | 2 |
+| **SubQuery (SQ)** | SUBQUERY | 1 |
+| **Update (U)** | LOAD, CLEAR, DROP, CREATE, ADD, MOVE, COPY, INSERT DATA, DELETE DATA, DELETE WHERE, WITH/USING | 13 |
 | **Total** | | **122** |
 
 ### Query Distribution by Category
