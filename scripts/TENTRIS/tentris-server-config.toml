@@ -1,0 +1,30 @@
+umask = 63
+datastore-path = "/path/to/tentris-data"
+debug-log-path = "/path/to/tentris-debug-log.json"
+
+[serve]
+io-threads = 8
+query-eval-threads = 8
+query-eval-stream-serialization-chunk-size-start = 1024
+query-eval-stream-serialization-chunk-size = 4194304
+query-eval-stream-serialization-chunk-growth-steps = 4
+compression-min-size = 2048
+garbage-threshold = 1000000
+read-only = false
+auto-repair = true
+default-graph-mode = "standalone"
+default-online-update-mode = "strict"
+limit-query-and-update-request-body-size = 8290304
+limit-graph-store-request-body-size = "unlimited"
+limit-sparql-response-body-size = 4294967296
+limit-query-duration-secs = 300
+limit-concurrent-requests = "auto"
+limit-service-duration-secs = 300
+limit-versions = "unlimited"
+limit-snapshots = 1
+ui-header-html = "Wikidata-truthy"
+bind-address = "[::]:9080"
+
+[serve.auth]
+allow-guests = true
+session-expiration-secs = 86400

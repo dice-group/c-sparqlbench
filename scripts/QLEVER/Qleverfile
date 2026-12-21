@@ -1,0 +1,18 @@
+[DEFAULT]
+NAME = wikidata-truthy
+
+[data]
+DESCRIPTION = Wikidata truthy dataset
+
+[server]
+
+
+MEMORY_FOR_QUERIES = 200G
+CACHE_MAX_SIZE = 50G
+CACHE_MAX_SIZE_SINGLE_ENTRY = 20G
+PORT = 7001
+ACCESS_TOKEN = wikidata-truthy
+TIMEOUT = 300s
+
+[runtime]
+SYSTEM = native

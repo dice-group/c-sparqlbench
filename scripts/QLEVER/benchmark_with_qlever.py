@@ -13,8 +13,8 @@ HOME = os.path.expanduser("~")
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-# The read-only C-SPARQLBench queries (all categories except Update)
-QUERY_DIR = os.environ.get("QUERY_DIR", os.path.join(REPO_DIR, "C-SPARQLBench"))
+# The read-only benchmark queries (from c-sparql requests)
+QUERY_DIR = os.environ.get("QUERY_DIR", os.path.join(REPO_DIR, "benchmark-queries", "c-sparql", "requests"))
 
 JENA_HOME = os.environ.get(
     "JENA_HOME", os.path.join(HOME, "jena-wikidata-truthy/apache-jena-6.2.0")
