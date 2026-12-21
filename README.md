@@ -55,40 +55,6 @@ We used the benchmark to compare Apache Jena Fuseki, OpenLink Virtuoso, QLever, 
 
 License: [MIT](LICENSE) · Results website: [`docs/`](docs/README.md)
 
-## Repository layout
-
-```
-c-sparqlbench/
-├── scripts/                # read-only query execution, one folder per triple store
-│   ├── FUSEKI/             #   start/stop script + run_fuseki_benchmark.py
-│   ├── VIRTUOSO/           #   start script + benchmark_with_virtuoso.py
-│   ├── QLEVER/             #   start/stop script + benchmark_with_qlever.py
-│   ├── TENTRIS/            #   start script + benchmark_with_tentris.py
-│   └── extract_update_data.sh   # unpacks the update test graphs into update_runner/
-├── archives/               # update-data.tar.gz: initial/expected graphs of the update tests
-├── update_runner/          # update tests, one folder per triple store
-│   └── update_<store>/     #   <operation>/ with manifest.ttl, *.ru, initial/expected
-│                           #   graphs (*.ttl, unpacked), run_all_runtime.py and the
-│                           #   results CSV; run_all.sh, build_combined_csv.py, README.md
-├── benchmark-queries/      # queries of the benchmarks used for the ranking comparison
-│   ├── sparqloscope/       #   105 Sparqloscope queries for Wikidata Truthy
-│   └── watdiv/             #   75 WatDiv queries (WatDiv 1B)
-├── results/                # raw per-query results of the 226 queries (+ 8 removed ones)
-│   └── <store>.results.csv
-├── feature-extraction/     # SPARQL 1.1 feature extraction and coverage analysis
-│   ├── sparql_ast_extractor.py       # RDFLib-based feature extractor (122 features)
-│   ├── create_benchmark_coverage.py  # coverage of all benchmarks (Table 1)
-│   ├── categories/                   # the 122 features per category
-│   ├── benchmarks/                   # query sets of the 12 compared benchmarks
-│   └── output/                       # generated coverage CSVs
-├── analysis/               # scripts that compute the result tables from the raw CSVs
-│   └── output/             # generated CSVs
-├── docs/                   # static results website (GitHub Pages)
-├── CITATION.cff
-├── requirements.txt
-└── LICENSE
-```
-
 ## 1. How the benchmark was created
 
 The benchmark was built in the following steps (Section 3 of the paper).
