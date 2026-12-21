@@ -53,7 +53,7 @@ We used the benchmark to compare Apache Jena Fuseki, OpenLink Virtuoso, QLever, 
 | Update (U) | 58 |
 | **Total** | **284** |
 
-License: [MIT](LICENSE) · Results website: [`docs/`](docs/README.md)
+License: [MIT](LICENSE)
 
 ## 1. How the benchmark was created
 
@@ -346,7 +346,6 @@ and write CSV files to `analysis/output/`:
 ```bash
 python3 analysis/build_query_tables.py   # Tables 2, 3 and 4
 python3 analysis/build_update_table.py   # Table 5
-python3 analysis/build_results_site.py   # data of the results website in docs/data/
 ```
 
 | Output | Content |
