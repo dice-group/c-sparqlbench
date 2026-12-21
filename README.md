@@ -18,7 +18,7 @@ We used the benchmark to compare Apache Jena Fuseki, OpenLink Virtuoso, QLever, 
 | **Apache Jena Fuseki** | 6.2.0 | [GitHub](https://github.com/apache/jena) | Java-based, TDB2 backend, SPARQL 1.1 compliant |
 | **OpenLink Virtuoso** | 7.2.18-dev | [GitHub](https://github.com/openlink/virtuoso-opensource) | Native RDF triple store, SQL/SPARQL hybrid, High performance |
 | **QLever** | 0.6.0 | [GitHub](https://github.com/ad-freiburg/qlever) | Index-based SPARQL engine, Compressed index, Fast query execution |
-| **Tentris** | 1.4.0 | [GitHub](https://github.com/dice-group/tentris) | Tensor-based approach, DICE group, Efficient triple storage |
+| **Tentris** | 1.4.0 | [GitHub](https://github.com/dice-group/tentris) | Tensor-based approach, Efficient triple storage |
 
 
 
