@@ -1,0 +1,106 @@
+query_id,query_type,runtime_seconds,result_count,status,error
+date_day,SELECT,300.102,,TIMEOUT,Exceeded 300 seconds
+date_month,SELECT,300.062,,TIMEOUT,Exceeded 300 seconds
+date_year,SELECT,127.98,1,SUCCESS,
+distinct_count_object_high_multiplicity,SELECT,1.202,1,SUCCESS,
+distinct_count_object_low_multiplicity,SELECT,1.193,1,SUCCESS,
+distinct_count_object_wrong_sort_order,SELECT,1.205,1,SUCCESS,
+exists_join_2_large_large_with_large_result,SELECT,300.1,,TIMEOUT,Exceeded 300 seconds
+exists_join_2_large_large_with_small_join_result_1,SELECT,116.295,1,SUCCESS,
+exists_join_2_large_large_with_small_join_result_2,SELECT,61.71,1,SUCCESS,
+exists_join_3_chain_1,SELECT,300.042,,TIMEOUT,Exceeded 300 seconds
+exists_join_3_chain_2,SELECT,137.104,1,SUCCESS,
+exists_join_3_star_1,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+exists_join_3_star_2,SELECT,300.068,,TIMEOUT,Exceeded 300 seconds
+exists_join_large_large,SELECT,300.067,,TIMEOUT,Exceeded 300 seconds
+exists_join_large_small,SELECT,58.294,1,SUCCESS,
+exists_join_small_large,SELECT,1.207,1,SUCCESS,
+filter_few_results,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+filter_language_en,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+filter_many_results,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+group_by_complex_aggregate,SELECT,1.224,0,SUCCESS,
+group_by_count_object_high_multiplicity,SELECT,2.341,2,SUCCESS,
+group_by_count_object_low_multiplicity,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+group_by_count_object_wrong_sort_order,SELECT,29.336,0,SUCCESS,
+group_by_implicit_numeric_avg,SELECT,109.448,1,SUCCESS,
+group_by_implicit_numeric_baseline,SELECT,1.199,1,SUCCESS,
+group_by_implicit_numeric_max,SELECT,28.984,1,SUCCESS,
+group_by_implicit_numeric_min,SELECT,28.797,1,SUCCESS,
+group_by_implicit_numeric_sum,SELECT,38.972,1,SUCCESS,
+group_by_implicit_string_baseline,SELECT,1.203,1,SUCCESS,
+group_by_implicit_string_max,SELECT,300.098,,TIMEOUT,Exceeded 300 seconds
+group_by_implicit_string_min,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+group_by_string_groupconcat,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+join_2_large_large,SELECT,182.307,1,SUCCESS,
+join_2_large_large_with_large_result,SELECT,65.106,1,SUCCESS,
+join_2_large_large_with_small_result,SELECT,10.778,1,SUCCESS,
+join_2_large_small,SELECT,1.2,1,SUCCESS,
+join_2_largest_result,SELECT,93.835,1,SUCCESS,
+join_2_small_large,SELECT,1.195,1,SUCCESS,
+join_3_chain_largest_sum_of_join_sizes,SELECT,29.907,1,SUCCESS,
+join_3_star_largest_sum_of_join_sizes,SELECT,147.113,1,SUCCESS,
+join_xlarge_chain_on_small_predicates,SELECT,1.268,1,SUCCESS,
+join_xlarge_star_on_small_predicates,SELECT,1.196,1,SUCCESS,
+minus_join_2_large_large_with_large_result,SELECT,125.307,1,SUCCESS,
+minus_join_2_large_large_with_small_join_result_1,SELECT,13.364,1,SUCCESS,
+minus_join_2_large_large_with_small_join_result_2,SELECT,33.663,1,SUCCESS,
+minus_join_3_chain_1,SELECT,1.712,1,SUCCESS,
+minus_join_3_chain_2,SELECT,53.289,1,SUCCESS,
+minus_join_3_star_1,SELECT,106.735,1,SUCCESS,
+minus_join_3_star_2,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+minus_join_large_large,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+minus_join_large_small,SELECT,80.631,1,SUCCESS,
+minus_join_small_large,SELECT,1.182,1,SUCCESS,
+multicolumn_join_large,SELECT,300.043,,TIMEOUT,Exceeded 300 seconds
+multicolumn_join_small,SELECT,3.721,1,SUCCESS,
+number_of_blank_nodes,SELECT,196.85,1,SUCCESS,
+number_of_literals,SELECT,300.036,,TIMEOUT,Exceeded 300 seconds
+number_of_objects,SELECT,1.179,1,SUCCESS,
+number_of_predicates,SELECT,1.192,1,SUCCESS,
+number_of_subjects,SELECT,1.191,1,SUCCESS,
+number_of_triples,SELECT,1.193,1,SUCCESS,
+numeric_abs,SELECT,50.696,1,SUCCESS,
+numeric_add,SELECT,61.792,1,SUCCESS,
+numeric_baseline,SELECT,39.09,1,SUCCESS,
+numeric_ceil,SELECT,49.76,1,SUCCESS,
+numeric_filter_bin_search_fifty_fifty,SELECT,39.164,1,SUCCESS,
+numeric_filter_bin_search_ninetyfive_five,SELECT,27.553,1,SUCCESS,
+numeric_filter_bin_search_seventy_thirty,SELECT,28.385,1,SUCCESS,
+numeric_floor,SELECT,49.969,1,SUCCESS,
+numeric_greater,SELECT,21.524,1,SUCCESS,
+numeric_round,SELECT,49.186,1,SUCCESS,
+optional_join_2_large_large_with_large_result,SELECT,54.072,1,SUCCESS,
+optional_join_2_large_large_with_small_join_result_1,SELECT,7.953,1,SUCCESS,
+optional_join_2_large_large_with_small_join_result_2,SELECT,15.81,1,SUCCESS,
+optional_join_3_chain_1,SELECT,41.671,1,SUCCESS,
+optional_join_3_chain_2,SELECT,40.073,1,SUCCESS,
+optional_join_3_star_1,SELECT,75.134,1,SUCCESS,
+optional_join_3_star_2,SELECT,181.584,1,SUCCESS,
+optional_join_large_large,SELECT,71.929,1,SUCCESS,
+optional_join_large_small,SELECT,41.314,1,SUCCESS,
+optional_join_small_large,SELECT,1.215,1,SUCCESS,
+regex_3,SELECT,300.098,,TIMEOUT,Exceeded 300 seconds
+regex_3_contains,SELECT,300.018,,TIMEOUT,Exceeded 300 seconds
+regex_3_fixed,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+regex_prefix_1,SELECT,300.1,,TIMEOUT,Exceeded 300 seconds
+regex_prefix_2,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+regex_prefix_3,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+result_size_large,SELECT,14.25,1000000,SUCCESS,
+result_size_medium,SELECT,2.464,100000,SUCCESS,
+result_size_small,SELECT,1.26,1000,SUCCESS,
+result_size_tiny,SELECT,1.189,10,SUCCESS,
+result_size_xlarge,SELECT,113.043,10000000,SUCCESS,
+strafter,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+strbefore,SELECT,300.099,,TIMEOUT,Exceeded 300 seconds
+strends,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+strlen,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+strstarts,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+transitive_path_large_join_and_plus,SELECT,5.747,1,SUCCESS,
+transitive_path_plus,SELECT,9.865,1,SUCCESS,
+transitive_path_plus_fixed_subject,SELECT,1.19,1,SUCCESS,
+transitive_path_small_join_and_plus,SELECT,1.328,1,SUCCESS,
+union_constraint_filter_restrictive,SELECT,300.101,,TIMEOUT,Exceeded 300 seconds
+union_constraint_from_star,SELECT,161.416,1,SUCCESS,
+union_constraint_large_join,SELECT,83.931,1,SUCCESS,
+union_constraint_small_join,SELECT,44.975,1,SUCCESS,
+union_no_constraint,SELECT,1.229,1,SUCCESS,
