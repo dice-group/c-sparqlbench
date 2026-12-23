@@ -1,5 +1,5 @@
 
-## Results
+## The results are presented in Google Sheets, organised into three worksheets: **Runtime**, **Ranking**, and **Resultsets**, each providing detailed experimental results.
 
 
 - [Sparqloscope](https://github.com/ad-freiburg/sparqloscope) evaluation results [Link 1](https://docs.google.com/spreadsheets/d/1s1n-Uf9VctqjI3HJCozRKnrE3fDSnXnOlgEt7B3klVE/edit?usp=sharing)
