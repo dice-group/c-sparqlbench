@@ -179,30 +179,28 @@ Configuration in `scripts/VIRTUOSO/virtuoso.ini`:
 ### QLever 0.6.0
 
 ```bash
-# Install QLever 0.6.0
-# Option 1: Using Docker
-docker pull registry.gitlab.com/ad-searchengines/qlever:latest
-
-# Option 2: Build from source
-git clone https://github.com/ad-searchengines/qlever.git
+# Install QLever 0.6.0 - its helpful to read https://docs.qlever.dev/quickstart/
+git clone --recursive https://github.com/ad-freiburg/qlever.git
 cd qlever
 git checkout v0.6.0  # or appropriate tag for 0.6.0
+git submodule update --init --recursive
 mkdir build && cd build
-cmake ..
-make -j$(nproc)
-make install
+cmake -DCMAKE_BUILD_TYPE=Release ..
+cmake --build . -j$(nproc)
+sudo cmake --install .
 
-# Configure and index Wikidata Truthy
+# Configure and index Wikidata Truthy, here Qleverfile is the config file 
 mkdir -p /path/to/qlever-wikidata-truthy-retry
-cp scripts/QLEVER/Qleverfile /path/to/qlever-wikidata-truthy-retry/
+cp scripts/QLEVER/Qleverfile /path/to/qlever-wikidata-truthy-retry/ 
 
 # Edit Qleverfile with paths to wikidata data:
 # INPUT_FILES = /path/to/wikidata-20240904-truthy.nt.gz
 # OUTPUT_FOLDER = /path/to/qlever-wikidata-truthy-retry
 
-# Build the index
+# Build the index (will take some hours) then start the server according to the Qleverfile configrations
 cd /path/to/qlever-wikidata-truthy-retry
-qlever build
+qlever index  
+qlever start
 ```
 
 Configuration in `scripts/QLEVER/Qleverfile`:
