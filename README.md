@@ -197,7 +197,7 @@ cp scripts/QLEVER/Qleverfile /path/to/qlever-wikidata-truthy-retry/
 # INPUT_FILES = /path/to/wikidata-20240904-truthy.nt.gz
 # OUTPUT_FOLDER = /path/to/qlever-wikidata-truthy-retry
 
-# Build the index (will take some hours) then start the server according to the Qleverfile configrations
+# Build the index (will take some hours)
 cd /path/to/qlever-wikidata-truthy-retry
 qlever index  
 
