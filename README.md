@@ -200,12 +200,13 @@ cp scripts/QLEVER/Qleverfile /path/to/qlever-wikidata-truthy-retry/
 # Build the index (will take some hours) then start the server according to the Qleverfile configrations
 cd /path/to/qlever-wikidata-truthy-retry
 qlever index  
-qlever start
+
+# once the indexing completed then start the server
+start_qlever.sh
 ```
 
 Configuration in `scripts/QLEVER/Qleverfile`:
-- Port: 7001
-- Indexing options for performance optimization
+- Port: as mentioned in the Qleverfile
 
 ### Tentris 1.4.0
 
