@@ -162,6 +162,9 @@ make install
 mkdir -p /path/to/virtuoso-develop7-test
 cp scripts/virtuoso.ini /path/to/virtuoso-develop7-test/
 
+# start the instance 
+start_virtuoso.sh 
+
 # Load Wikidata Truthy dump (via ISQL shell)
 cd /path/to/virtuoso-develop7-test
 /path/to/vos7-develop7-install/bin/isql
