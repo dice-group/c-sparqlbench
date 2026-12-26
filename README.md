@@ -216,8 +216,8 @@ Configuration in `scripts/QLEVER/Qleverfile`:
 ```bash
 # Install Tentris 1.4.0
 # Option 1: Using pre-built binaries
-wget https://github.com/dice-group/tentris/releases/download/v1.4.0/tentris-linux-amd64.tar.gz
-tar -xzf tentris-linux-amd64.tar.gz -C /path/to/tentris-install
+wget https://github.com/tentris/tentris/releases/download/v1.4.0/tentris-v1.4.0-x86_64-linux.tar.gz
+tar -xzf tentris-v1.4.0-x86_64-linux.tar.gz -C /path/to/tentris-install
 
 # Option 2: Build from source
 git clone https://github.com/dice-group/tentris.git
