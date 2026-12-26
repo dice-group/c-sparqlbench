@@ -166,9 +166,9 @@ cp scripts/virtuoso.ini /path/to/virtuoso-develop7-test/
 cd /path/to/virtuoso-develop7-test
 /path/to/vos7-develop7-install/bin/isql
 # Then execute:
-# ld_dir('/path/to/wikidata-data/', '*.nt.gz', 'http://www.wikidata.org/');
-# rdf_loader_run();
-# checkpoint;
+ld_dir('/path/to/wikidata-data/', '*.nt.gz', 'http://www.wikidata.org/');
+rdf_loader_run();
+checkpoint;
 ```
 
 Configuration in `scripts/VIRTUOSO/virtuoso.ini`:
