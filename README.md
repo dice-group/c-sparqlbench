@@ -226,15 +226,18 @@ make -j$(nproc)
 
 # Load Wikidata Truthy dump
 # Create index from RDF file (Tentris handles indexing internally)
-/path/to/tentris-install/bin/tentris \
-  --input /path/to/wikidata-20240904-truthy.nt.gz \
-  --output /path/to/tentris-index
+/path/to/tentris-install/bin/tentris load /path/to/wikidata-20240904-truthy.nt.gz
 ```
 
 Configuration in `scripts/TENTRIS/tentris-server-config.toml`:
 - Port: 9080
 - Index location
 - Performance tuning parameters
+# After LOAD completes, then start the server
+```bash
+start_tentris.sh
+```
+
 
 ## 3. SPARQL 1.1 feature extraction and coverage (Table 1)
 
