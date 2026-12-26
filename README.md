@@ -4,8 +4,8 @@
 
 ## What's inside
 - **226 queries**, most drawn from the real-world Wikidata query log and filtered with [FEASIBLE](https://github.com/dice-group/FEASIBLE) for structural diversity (triple patterns, projections, joins, etc.).
-- **58 update requests**, adapted from the W3C SPARQL 1.1 test suite.
-- **Nine categories** aligned with the SPARQL 1.1 specification, so you can evaluate individual query features and update operations separately.
+- **58 update requests**, adapted from the [W3C SPARQL 1.1 test suite](https://github.com/w3c/rdf-tests/tree/main/sparql/sparql11).
+- **Nine categories** aligned with the [SPARQL 1.1 specification](https://www.w3.org/TR/2013/REC-sparql11-query-20130321/#sparqlGrammar), so you can evaluate individual query features and update operations separately.
 
 ## Evaluated systems
 
