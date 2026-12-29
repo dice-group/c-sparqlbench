@@ -236,7 +236,9 @@ Configuration in `scripts/TENTRIS/tentris-server-config.toml`:
 - Port: 9080
 - Index location
 - Performance tuning parameters
-# After LOAD completes, then start the server
+  
+After LOAD completes, then start the server
+
 ```bash
 start_tentris.sh
 ```
