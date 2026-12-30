@@ -102,21 +102,40 @@ The benchmark was built in the following steps (Section 3 of the paper).
 
 ## 2. Requirements
 
-- Python 3.8+ and `pip install -r requirements.txt` ([RDFLib](https://rdflib.readthedocs.io/en/stable/), used by the
-  feature extraction and the update runners).
-- Apache Jena 6.2.0 (`rsparql`, `riot`) and Java for the query runners.
-- The triple stores to be evaluated. In the paper: Virtuoso 7.2.18-dev
-  (commit `d166f17809`), Tentris 1.4.0, QLever 0.6.0 and Fuseki 6.2.0.
-- The Wikidata Truthy dump of 4 September 2024 (about 8.49 billion triples),
-  available from the
-  [DICE mirror](https://files.dice-research.org/datasets/Wikidata/wikidata-20240904-truthy-BETA/),
-  loaded into each triple store.
+The following software and datasets are required to run C-SPARQLBench:
+
+- **Python 3.8 or later** and `pip` (RDFLib is used for feature extraction and the update runners).
+- **Apache Jena 6.2.0** (`rsparql` and `riot`) and Java (required by the query runners).
+- **Triple stores:** Virtuoso 7.2.18-dev (commit `d166f17809`), Tentris 1.4.0, QLever 0.6.0, and Apache Jena Fuseki 6.2.0.
+- **Wikidata dataset:** The Truthy dump dated September 4, 2024, containing approximately 8.49 billion triples, available from the [DICE dataset mirror](https://files.dice-research.org/datasets/Wikidata/wikidata-20240904-truthy-BETA/). The dataset must be loaded into each triple store before running the experiments.
+
+### 2.1 Clone the Repository
+
+Clone the C-SPARQLBench repository and navigate to its root directory:
+
+```bash
+git clone https://github.com/dice-group/c-sparqlbench.git
+cd c-sparqlbench
+```
+
+### 2.2 Set Up the Python Environment
+
+Create and activate a Python virtual environment:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+Install the required Python dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
+
+### 2.3 Triple Store Installation
+
+Follow the installation instructions below to prepare the triple stores used in the experiments.
 
 ## 2.1 Triple Store Installation
 
