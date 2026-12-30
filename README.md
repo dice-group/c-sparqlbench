@@ -122,27 +122,63 @@ pip install -r requirements.txt
 
 ### Apache Jena Fuseki 6.2.0
 
+The following instructions install Apache Jena Fuseki 6.2.0 and prepare its TDB2 storage backend.
+
+**1. Download and extract Apache Jena and Fuseki**
+
 ```bash
-# Download Fuseki 6.2.0
-cd /path/to/installation
-wget https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-6.2.0.zip
-unzip apache-jena-fuseki-6.2.0.zip
+# Ensure that Java Development Kit (JDK) 21 or later is installed.
+java -version
 
-# Load Wikidata Truthy dump into TDB2 (one-time setup)
-export JAVA_HOME=/path/to/java
-export JENA_HOME=/path/to/apache-jena-6.2.0
-cd /path/to/apache-jena-fuseki-6.2.0
+# Download Apache Jena Fuseki 6.2.0
+wget https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-6.2.0.tar.gz
 
-# Example: bulk load of RDF data
-$JENA_HOME/bin/tdbloader2 --loc=/path/to/tdb2-wikidata-truthy \
-  /path/to/wikidata-20240904-truthy.nt.gz
+# Download Apache Jena 6.2.0
+wget https://archive.apache.org/dist/jena/binaries/apache-jena-6.2.0.tar.gz
+
+# Extract both archives
+tar -xzf apache-jena-6.2.0.tar.gz
+tar -xzf apache-jena-fuseki-6.2.0.tar.gz
+
+
+**2. Prepare the TDB2 database directory**
+
+Create a directory for the persistent TDB2 database:
+
+```bash
+mkdir -p data/fuseki-tdb2
 ```
 
-Configuration in `scripts/FUSEKI/start_fuseki.sh`:
-- Heap: 8 GB initial, 512 GB maximum
-- Port: 3030
-- Timeout: 300 seconds
-- Dataset location: TDB2 database directory
+**3. Prepare the Wikidata dataset**
+
+Download the Wikidata Truthy dump (2024-09-04) used in the experiments and place the extracted N-Triples file in the `datasets/` directory.
+
+The directory structure should look as follows:
+
+```text
+c-sparqlbench/
+├── apache-jena-6.2.0/
+├── apache-jena-fuseki-6.2.0/
+├── data/
+│   └── fuseki-tdb2/
+└── datasets/
+    └── wikidata-20240904-truthy-BETA.nt
+```
+
+**4. Load the Wikidata dataset into TDB2**
+
+Load the Wikidata Truthy dataset into the TDB2 database using the `tdb2.tdbloader` utility:
+
+```bash
+./apache-jena-6.2.0/bin/tdb2.tdbloader \
+    --loc=data/fuseki-tdb2 \
+    datasets/wikidata-20240904-truthy-BETA.nt
+```
+
+This operation creates the persistent TDB2 database and imports the RDF triples. It is a one-time operation; the dataset does not need to be loaded again when restarting Fuseki.
+
+
+
 
 ### Virtuoso 7.2.18-dev
 
