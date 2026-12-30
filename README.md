@@ -109,8 +109,6 @@ The following software and datasets are required to run C-SPARQLBench:
 - **Triple stores:** Virtuoso 7.2.18-dev (commit `d166f17809`), Tentris 1.4.0, QLever 0.6.0, and Apache Jena Fuseki 6.2.0.
 - **Wikidata dataset:** The Truthy dump dated September 4, 2024, containing approximately 8.49 billion triples, available from the [DICE dataset mirror](https://files.dice-research.org/datasets/Wikidata/wikidata-20240904-truthy-BETA/). The dataset must be loaded into each triple store before running the experiments.
 
-### 2.1 Clone the Repository
-
 Clone the C-SPARQLBench repository and navigate to its root directory:
 
 ```bash
