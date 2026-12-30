@@ -182,6 +182,48 @@ Use the `tdb2.tdbloader` utility to load the Wikidata dataset into the TDB2 data
 
 The loader creates the persistent TDB2 database and imports the RDF triples. This step only needs to be performed once. The database can be reused when restarting Fuseki without reloading the dataset.
 
+**5. Start the Fuseki server**
+
+The `start_fuseki.sh` script in the [`scripts/FUSEKI/`](https://github.com/dice-group/c-sparqlbench/tree/master/scripts/FUSEKI) directory starts the Fuseki server with the configuration used in our experiments.
+
+Before starting the server, update the `JAVA`, `FUSEKI`, and `--loc` paths in `start_fuseki.sh` to match your local installation and TDB2 database directory.
+
+Start the server from the root directory of the C-SPARQLBench repository:
+
+```bash
+bash scripts/FUSEKI/start_fuseki.sh
+```
+
+The script starts Fuseki in the background using `nohup` with the following configuration:
+
+- **Initial Java heap size:** 8 GB
+- **Maximum Java heap size:** 512 GB
+- **Port:** 3030
+- **Query timeout:** 300,000 ms (300 seconds)
+- **Dataset endpoint:** `/wikidata`
+
+The server log is written to `~/FUSEKI/fuseki-wikidata.log`. The script also prints the process ID (PID) of the newly started Fuseki server.
+
+**6. Verify the Fuseki server**
+
+Once the server has started, access the Fuseki web interface at:
+
+```text
+http://localhost:3030/
+```
+
+The SPARQL query endpoint for the Wikidata dataset is:
+
+```text
+http://localhost:3030/wikidata/sparql
+```
+
+To check whether the server is running, use:
+
+```bash
+ps -ef | grep '[F]usekiServer'
+```
+
 
 
 
