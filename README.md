@@ -127,7 +127,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install the required Python dependencies:
+### 2.3 Install the required Python dependencies:
 
 ```bash
 pip install -r requirements.txt
