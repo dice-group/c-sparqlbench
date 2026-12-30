@@ -116,8 +116,6 @@ git clone https://github.com/dice-group/c-sparqlbench.git
 cd c-sparqlbench
 ```
 
-### 2.2 Set Up the Python Environment
-
 Create and activate a Python virtual environment:
 
 ```bash
@@ -125,14 +123,14 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 2.3 Install the required Python dependencies:
+Install the required Python dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
 
-## 2.1 Triple Store Installation
+## 3 Triple Store Installation
 
 ### Apache Jena Fuseki 6.2.0
 
