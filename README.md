@@ -102,7 +102,7 @@ The benchmark was built in the following steps (Section 3 of the paper).
 
 ## 2. Requirements
 
-- Python 3.8+ and `pip install -r requirements.txt` (RDFLib, used by the
+- Python 3.8+ and `pip install -r requirements.txt` ([RDFLib](https://rdflib.readthedocs.io/en/stable/), used by the
   feature extraction and the update runners).
 - Apache Jena 6.2.0 (`rsparql`, `riot`) and Java for the query runners.
 - The triple stores to be evaluated. In the paper: Virtuoso 7.2.18-dev
