@@ -133,9 +133,6 @@ Install the required Python dependencies:
 pip install -r requirements.txt
 ```
 
-### 2.3 Triple Store Installation
-
-Follow the installation instructions below to prepare the triple stores used in the experiments.
 
 ## 2.1 Triple Store Installation
 
