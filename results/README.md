@@ -11,3 +11,5 @@
 - [Update_Fuseki_results](https://docs.google.com/spreadsheets/d/1385vZXeIQmvyQ31KGheOSbLj05684dU1w3MD-j8mpiQ/edit?usp=sharing)
 
 - [Update_QLever_results](https://docs.google.com/spreadsheets/d/1V2vM2p03Tp5b4EzSXRP6T6qxJvhQ9q30YWrMjKpqY4o/edit?usp=sharing)
+
+- [Update_Tentris_results](https://docs.google.com/spreadsheets/d/1Orl5VohiDytMTXiG2e7YoyEg1gh2NnefhX_8LCUM6_U/edit?usp=sharing)
