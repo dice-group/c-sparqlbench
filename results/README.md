@@ -7,3 +7,5 @@
 - [C-SPARQLBench](https://github.com/dice-group/c-sparqlbench/tree/master/benchmark-queries/c-sparql/requests) evaluation results [Link 2](https://docs.google.com/spreadsheets/d/14_M0856GXgMjaxTxW7Bw4MYLhrGv1hbNIwUmrUz2NV8/edit?usp=sharing)
 
 - [WatDiv-1-Billion](https://dsg.uwaterloo.ca/watdiv/) evaluation results [Link 3](https://docs.google.com/spreadsheets/d/1LHtvXxo7dQczg9RUKm0B3jy_4Q91pyUR6gcc6ucwcUI/edit?usp=sharing)
+
+- [Update_Fuseki_results](https://docs.google.com/spreadsheets/d/1385vZXeIQmvyQ31KGheOSbLj05684dU1w3MD-j8mpiQ/edit?usp=sharing)
