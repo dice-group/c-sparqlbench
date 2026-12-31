@@ -13,3 +13,5 @@
 - [Update_QLever_results](https://docs.google.com/spreadsheets/d/1V2vM2p03Tp5b4EzSXRP6T6qxJvhQ9q30YWrMjKpqY4o/edit?usp=sharing)
 
 - [Update_Tentris_results](https://docs.google.com/spreadsheets/d/1Orl5VohiDytMTXiG2e7YoyEg1gh2NnefhX_8LCUM6_U/edit?usp=sharing)
+
+- [Update_Virtuoso_results](https://docs.google.com/spreadsheets/d/1aggbmUmQtRm4SUfzVbM2KBRaaP5G_Qat8p41x3zmQX8/edit?usp=sharing)
