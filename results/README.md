@@ -9,3 +9,5 @@
 - [WatDiv-1-Billion](https://dsg.uwaterloo.ca/watdiv/) evaluation results [Link 3](https://docs.google.com/spreadsheets/d/1LHtvXxo7dQczg9RUKm0B3jy_4Q91pyUR6gcc6ucwcUI/edit?usp=sharing)
 
 - [Update_Fuseki_results](https://docs.google.com/spreadsheets/d/1385vZXeIQmvyQ31KGheOSbLj05684dU1w3MD-j8mpiQ/edit?usp=sharing)
+
+- [Update_QLever_results](https://docs.google.com/spreadsheets/d/1V2vM2p03Tp5b4EzSXRP6T6qxJvhQ9q30YWrMjKpqY4o/edit?usp=sharing)
